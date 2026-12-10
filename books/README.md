@@ -1,30 +1,31 @@
 # Les Katanomans — une suite de livres dont vous êtes le héros
 
-Trois livres-jeux à embranchements, en français, couvrant l'ensemble des katas
-Docker du dépôt. Chaque choix fait avancer l'aventure et rapporte ou coûte des
-cristaux (bonus/malus) ; la graduation finale dépend du score accumulé.
-
-Vous êtes **Yaal**, apprenti·e DevOps du vaisseau *Cetacea*.
+Trois livres-jeux à embranchements, en français, ancrés dans la vie réelle du
+développement logiciel : une agence web nantaise, une startup de réservation de
+tables, un audit sécurité avant un gros contrat. Chaque choix fait avancer
+l'histoire et rapporte ou coûte des cristaux (bonus/malus) ; la graduation finale
+dépend du score accumulé. Les concepts des katas Docker servent les objectifs de
+l'histoire — et l'ordre des réponses est mélangé à chaque partie.
 
 ## 🎮 Version interactive
 
 Le dossier [`web/`](web/) contient la version jouable :
 
 - [`web/index.html`](web/index.html) — la page unique, avec le thème intégré
-- [`web/engine.js`](web/engine.js) — le moteur du livre-jeu (graphe narratif, bonus/malus, graduation)
+- [`web/engine.js`](web/engine.js) — le moteur du livre-jeu (graphe narratif, mélange des réponses, bonus/malus, graduation)
 - [`web/workflow.json`](web/workflow.json) — les 3 livres au format JSON
 
-| Livre | Katas couverts | Épreuves |
+| Livre | Katas couverts | Histoire |
 |---|---|---|
-| **I — L'Éveil du Vaisseau** | `000` → `003` | Dockerfile, image/conteneur, binaire isolé, `FROM scratch`, service Redis |
-| **II — La Forge des Golems** | `004` → `007` | Volumes, Dockerfile Node, multi-stage .NET, Docker Compose |
-| **III — Les Murmures du Réseau** | `008`, `008bis`, `009` | Compose + Web API, structure solution, sécurité |
+| **I — Ça marche sur ma machine** | `000` → `003` | Chez Marée Studio, agence web : livrer une démo client vendredi alors que rien ne compile pareil, déployer sur le vieux serveur du client, accélérer le catalogue avec un cache — et survivre à l'image trouvée sur un forum |
+| **II — La nuit où la prod a tout oublié** | `004` → `007` | Chez Sardine, startup de réservation de tables : l'incident de garde à 2h du matin, la persistance des données, la conteneurisation de l'équipe, et la fin des commandes recopiées sur des post-it |
+| **III — L'audit** | `008`, `008bis`, `009` | Trois jours d'audit sécurité avant la signature avec une chaîne d'hôtels : compose, dépôt reconstruisible, dépendances, images maigres, moindre privilège |
 
 Chaque livre est un parcours à embranchements d'une dizaine de sections :
 chaque choix oriente l'histoire, gagne des cristaux (bonne décision, jusqu'à
 +15) ou en perd (mauvaise piste, jusqu'à −15), avec un feedback pédagogique à
-chaque fois. La graduation va de « ⚓ le vaisseau hésite… » à « 🏆 Maître DevOps
-du Cetacea ».
+chaque fois. La graduation finale dépend du score accumulé — de « ⚓ le contrat
+s'envole… » à « 🏆 le meilleur dénouement ».
 
 Comme le moteur charge `workflow.json` via `fetch`, servez le dossier `web/`
 plutôt que d'ouvrir le fichier directement, par exemple :
