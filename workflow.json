@@ -2,253 +2,224 @@
   "books": [
     {
       "id": "livre-1",
-      "title": "Livre I — Ça marche sur ma machine",
+      "title": "Livre I — Les Tacos de Tata Rosa",
       "katas": "000-starter-kit · 001-hello-world · 002-from-scratch · 003-run-redis-service",
-      "intro": "Vous venez d'être embauché·e comme développeur·euse chez Marée Studio, une petite agence web de Nantes. Leur client, La Poissonnerie du Port, attend une démo vendredi d'une appli de calcul des tournées de livraison. Problème : personne n'arrive à compiler le projet de la même façon. Chaque décision compte — les cristaux sont votre capital de confiance auprès de l'équipe.",
+      "intro": "Tata Rosa vient de vous léger son empire : douze food-trucks de tacos répartis dans tout le Mexique. Sa dernière volonté, lue par son notaire entre deux larmes : « Que mes tacos aient le même goût partout. » C'est là que vos ennuis commencent.",
       "start": "s1",
       "grades": [
-        { "min": 60, "label": "Alex vous propose de mener la démo vendredi", "emoji": "🏆" },
-        { "min": 35, "label": "L'équipe vous fait confiance — la démo passera", "emoji": "🥈" },
-        { "min": 10, "label": "Vous tenez la barre, mais Alex garde un œil sur vous", "emoji": "🥉" },
-        { "min": -999, "label": "Alex repart sur son vieux laptop… et son GCC d'origine", "emoji": "⚓" }
+        { "min": 55, "label": "Les tacos de Tata Rosa conquièrent le pays — l'empire est sauvé", "emoji": "🏆" },
+        { "min": 35, "label": "La clientèle reste fidèle — l'empire tient", "emoji": "🥈" },
+        { "min": 10, "label": "L'empire survit, mais la famille parle déjà de vendre", "emoji": "🥉" },
+        { "min": -999, "label": "Le notaire relit le testament : y a-t-il une clause de retour arrière ?", "emoji": "⚓" }
       ],
       "sections": {
         "s1": {
-          "text": "Premier jour. Alex, le lead dev, vous tend un dossier : « Notre outil de calcul des tournées est écrit en C. Il compile parfaitement sur mon laptop… et nulle part ailleurs. Chaque machine du bureau a une version différente du compilateur et des bibliothèques. La démo client est vendredi. » Que proposez-vous ?",
+          "text": "Premier conseil de famille. Chaque camion a sa façon de faire : celui de Monterey met trop de coriandre, celui d'Oaxaca « arrange » la recette selon son humeur, et le vôtre a appris en regardant des vidéos. Les critiques gastronomiques commencent à comparer. Que décidez-vous ?",
           "options": [
-            { "label": "Installer exactement la même version de GCC sur toutes les machines du bureau, à la main", "points": -5, "target": "s2", "feedback": "−5 — Alex a déjà essayé : deux semaines plus tard, une mise à jour système a tout recassé. L'enfer des dépendances ne se règle pas à la main." },
-            { "label": "Compiler dans un conteneur basé sur l'image officielle GCC : le même environnement de build partout", "points": 10, "target": "s2", "feedback": "+10 — Alex s'illumine : une image Docker, c'est le même compilateur et les mêmes bibliothèques sur tous les postes. Le problème « ça marche sur ma machine » disparaît." },
-            { "label": "Acheter à tout le monde le même modèle de laptop", "points": -10, "target": "s2", "feedback": "−10 — Coûteux, lent… et le problème n'est pas le matériel, c'est l'environnement logiciel. Alex sourit jaune." }
+            { "label": "Faire consigner LA recette officielle, précise et datée, imprimée à l'identique pour les douze camions : on exécute, on n'improvise plus", "points": 10, "target": "s2", "feedback": "+10 — Principe : une recette figée et versionnée, exécutée à l'identique partout. Le taco de Guadalajara aura exactement le goût de celui de Cancún." },
+            { "label": "Laisser chaque camion garder son petit flair : c'est le charme de la franchise", "points": -5, "target": "s2", "feedback": "−5 — C'est le charme du « ça dépend de la machine d'à côté » : des résultats différents partout, et des critiques qui le remarquent." },
+            { "label": "Racheter douze camions identiques au même fabricant, la cuisine finira bien par s'aligner", "points": -10, "target": "s2", "feedback": "−10 — Le problème n'est pas le matériel, c'est la méthode. Douze cuisines identiques improvisant douze recettes, ça fait toujours douze goûts différents." }
           ]
         },
         "s2": {
-          "text": "Le conteneur GCC est adopté. Sur votre machine, vous tapez la commande de build. Alex passe derrière vous et regarde votre écran. Quelle commande lui montrez-vous ?",
+          "text": "Mardi, catastrophe : le camion de Puebla tombe en panne au milieu du service. Le lendemain, le journal local titre « Les tacos de Tata Rosa ont perdu leur goût à Puebla ». La recette officielle n'a pas encore été imprimée. Que faites-vous ?",
           "options": [
-            { "label": "docker run --rm -v \"$PWD:/src\" -w /src gcc:13 gcc -o tournees main.c", "points": 10, "target": "s3", "feedback": "+10 — Les sources sont montées dans /src, le conteneur compile avec le GCC de l'image, et --rm nettoie après usage. L'exécutable atterrit dans votre dossier, identique sur toutes les machines." },
-            { "label": "docker run gcc:13", "points": -5, "target": "s3", "feedback": "−5 — Sans montage de volume, le conteneur ne voit pas vos sources : il ne trouve pas main.c. Alex pointe le --rm manquant du doigt." },
-            { "label": "gcc -o tournees main.c --container", "points": -5, "target": "s3", "feedback": "−5 — Ce drapeau n'existe pas : on passe par docker run, pas par une option magique du compilateur." }
+            { "label": "Envoyez un camion de réserve en pleine nuit, avec la même recette et les mêmes ingrédients : les clients du lendemain ne verront aucune différence", "points": 10, "target": "s3", "feedback": "+10 — Principe : l'instance est remplaçable, le modèle ne change pas. Un camion tombe en panne ? On en sort un autre qui exécute la même recette. Personne ne pleure un camion." },
+            { "label": "Fermer trois jours le temps de réparer le camion, les clients comprendront", "points": -5, "target": "s3", "feedback": "−5 — Trois jours de fermeture, c'est une leçon de « service non remplaçable ». Un modèle bien conservé permet de repartir immédiatement." },
+            { "label": "Demander au camion voisin de doubler la préparation « à sa façon » pour dépanner Puebla", "points": -10, "target": "s3", "feedback": "−10 — Dépanner avec une autre recette, c'est livrer autre chose sous le même nom : la critique gastronomique s'appelle déjà un échec de marque." }
           ]
         },
         "s3": {
-          "text": "Mercredi, nouveau rebondissement : le client veut aussi faire tourner l'outil sur un vieux serveur Linux minimaliste posé à l'arrière-boutique de la poissonnerie. Alex grimace : « Il n'y a rien installé dessus. Et je ne veux pas y casser quoi que ce soit. » Que faites-vous ?",
+          "text": "Votre cousin Marco, fier de lui, a « amélioré » la sauce de Monterrey : il emprunte chaque matin le piment de son voisin Ramón, « parce que le sien est meilleur ». Hier, Ramón était en vacances. Aujourd'hui, la sauce de Monterrey a un goût d'ailleurs. Que faites-vous ?",
           "options": [
-            { "label": "Compiler en statique (gcc -static) et livrer le binaire dans une image FROM scratch : rien d'autre que votre programme", "points": 10, "target": "s4", "feedback": "+10 — La compilation statique embarque toutes les bibliothèques dans le binaire ; l'image scratch ne contient que lui. Quelques mégaoctets, aucun risque pour le serveur du client." },
-            { "label": "Installer Ubuntu complet sur le serveur du client, avec tous les outils", "points": -5, "target": "s4", "feedback": "−5 — Le client n'a pas demandé un nouvel OS : vous risquez de casser ce serveur qui fait déjà tourner sa caisse." },
-            { "label": "Recopier à la main les bibliothèques manquantes sur le serveur, une par une", "points": -5, "target": "s4", "feedback": "−5 — Fastidieux et fragile : le static linking fait exactement ce travail, proprement et de façon reproductible." }
+            { "label": "Interdire les emprunts : la recette officielle embarque TOUT ce dont elle a besoin, jusqu'au piment. Un camion autonome, un camion qui a toujours le même goût", "points": 10, "target": "s4", "feedback": "+10 — Principe : l'autonomie complète. Ce qui dépend de l'extérieur finit toujours par manquer un matin — que ce soit un piment ou une bibliothèque." },
+            { "label": "Signer un contrat avec Ramón pour sécuriser l'emprunt de piment", "points": -5, "target": "s4", "feedback": "−5 — Un contrat rend la dépendance officielle, pas absente. Le jour où Ramón prend sa retraite, toute la sauce de Monterrey part avec lui." },
+            { "label": "C'est le charme local, laisser Marco faire", "points": -10, "target": "s4", "feedback": "−10 — Marco partira lui aussi un jour, et son charme avec lui. « Ça marche grâce au voisin de Marco » n'est pas une recette d'entreprise." }
           ]
         },
         "s4": {
-          "text": "Jeudi soir, veille de la démo. Léa, la stagiaire, a voulu aider : elle a reconstruit l'image du serveur… mais avec un binaire compilé SANS -static, lié dynamiquement. Vendredi matin, test sur le serveur de la poissonnerie. Que se passe-t-il ?",
+          "text": "Le grand concours de sauces de Guadalajara approche. Règle du concours : vous cuisinez dans UNE cuisine vide mise à disposition, strictement rien d'autre que votre chaudron. Marco propose sa « sauce du terroir », pleine d'emprunts au village. Que présentez-vous ?",
           "options": [
-            { "label": "Le conteneur crashe au démarrage : no such file or directory — les bibliothèques dynamiques n'existent pas dans l'image vide", "points": 5, "target": "s5", "feedback": "+5 — Bon diagnostic : dans FROM scratch, il n'y a rien auquel se lier. Un binaire dynamique ne peut pas démarrer. Heureusement, il reste deux heures avant la démo." },
-            { "label": "Tout fonctionne : Docker corrige automatiquement les bibliothèques manquantes", "points": -10, "target": "s5", "feedback": "−10 — Docker ne crée rien : l'image vide reste vide. Le crash est là, et il faut le comprendre vite — la démo est dans deux heures." },
-            { "label": "C'est la faute du serveur du client, réclamer un plus récent", "points": -5, "target": "s5", "feedback": "−5 — Chercher une excuse matérielle à un problème logiciel vous coûte du temps précieux : le diagnostic, c'est la liaison dynamique dans une image vide." }
+            { "label": "La sauce officielle : autonome, complète, elle ne suppose rien de la cuisine où elle cuit. Elle rendra à Guadalajara le goût exact qu'elle rend partout", "points": 10, "target": "s5", "feedback": "+10 — Principe : la cuisine vide ne pardonne rien à ce qui n'est pas autonome. Ce qui embarque tout peut vivre n'importe où — même dans le vide." },
+            { "label": "La sauce de Marco, en espérant que la cuisine du concours ressemble au village de Monterrey", "points": -5, "target": "s5", "feedback": "−5 — Espérer que l'environnement ressemble à la maison, c'est exactement ce que le concours (et la vie) punissent. Le jury de Guadalajara goûtera un goût d'ailleurs — et pas le bon." },
+            { "label": "Les deux, on verra bien laquelle plaît au jury", "points": 0, "target": "s5", "feedback": "Présenter deux sauces, c'est avouer qu'on n'a pas de recette officielle. Le jury note l'incohérence ; la sauce autonome sauve l'honneur, de justesse." }
           ]
         },
         "s5": {
-          "text": "Vous corrigez dans la foulée : recompilation avec -static, rebuild de l'image, le serveur de la poissonnerie fait enfin tourner l'outil. Mais Alex revient avec un dernier problème : « L'affichage du catalogue de la démo met trois secondes à charger — la base est relancée à chaque rafraîchissement. Le client va trouver ça lent. » Que proposez-vous ?",
+          "text": "Votre camion de Cancún cartonne, mais la file d'attente explose : chaque client demande le menu, et le commis court le redemander en cuisine à chaque fois. Trois minutes par client, des clients qui fuient vers le stand de churros. Que faites-vous ?",
           "options": [
-            { "label": "Ralentir la démo en ne cliquant qu'une fois, pour que ça passe inaperçu", "points": -10, "target": "s6", "feedback": "−10 — Camoufler un problème technique pendant une démo client : ça finit toujours par se voir. Alex ne validera jamais ça." },
-            { "label": "Mettre le catalogue en cache dans Redis, lancé en conteneur : docker run -d -p 6379:6379 --name cache-catalogue redis:alpine", "points": 10, "target": "s6", "feedback": "+10 — Un cache en mémoire clé-valeur, lancé en service d'arrière-plan (-d), exposé sur son port. Trois secondes vont tomber à quelques millisecondes." },
-            { "label": "Demander au client d'acheter un serveur plus puissant", "points": -5, "target": "s6", "feedback": "−5 — Le problème n'est pas la puissance : c'est le recalcul à chaque affichage. Un cache règle ça pour quelques dizaines de kilooctets de RAM." }
+            { "label": "Installer une grande ardoise à l'avant, tenue à jour en continu : le menu et les prix s'y affichent instantanément, sans déranger la cuisine. Le commis prend les commandes sans quitter le comptoir", "points": 10, "target": "s6", "feedback": "+10 — Principe : un panneau d'affichage rapide, tenu à jour en permanence par la cuisine en tâche de fond, qui répond à la place du four. Le client obtient sa réponse à la vitesse de l'ardoise, pas à celle du four." },
+            { "label": "Embauer un deuxième commis qui courra aussi en cuisine, mais deux fois plus vite", "points": -5, "target": "s6", "feedback": "−5 — Deux commis qui courent, c'est toujours un goulot d'étranglement — en plus coûteux. Le problème n'est pas la vitesse de la course, c'est la course elle-même." },
+            { "label": "Raccourcir le menu à trois tacos pour que la cuisine réponde plus vite", "points": -5, "target": "s6", "feedback": "−5 — Réduire l'offre pour compenser un problème d'affichage : vous soignez le symptôme en amputant le menu. L'ardoise réglait ça sans rien sacrifier." }
           ]
         },
         "s6": {
-          "text": "Le conteneur Redis tourne en arrière-plan. Reste à prouver que le cache répond, avant que le client n'arrive dans une heure. Comment testez-vous ?",
+          "text": "Veille du grand festival de Mexico. Un vendeur inconnu propose à vos camions des « sauces mystères » à un prix imbattable, « recommandées par un ami d'un ami, 400 camions les utilisent déjà ». Votre commis de Cancún a déjà accepté un échantillon géant pour le service de demain. Que faites-vous ?",
           "options": [
-            { "label": "docker exec -it cache-catalogue redis-cli, puis SET demo:catalogue ok / GET demo:catalogue", "points": 10, "target": "s7", "feedback": "+10 — exec ouvre une session dans le conteneur, SET écrit une clé de test, GET la relit : le cache répond en une milliseconde. L'affichage du catalogue passera à la vitesse de l'éclair." },
-            { "label": "Redémarrer le conteneur Redis et espérer que le catalogue se mette en cache tout seul", "points": -5, "target": "s7", "feedback": "−5 — Un cache ne fait rien tout seul : c'est l'application qui doit lui parler. Un test manuel avec redis-cli prouve que la voie est libre." },
-            { "label": "Attendre la démo pour voir en conditions réelles", "points": -5, "target": "s7", "feedback": "−5 — Tester en direct devant le client, c'est le meilleur moyen de découvrir un problème devant lui. Toujours vérifier avant." }
+            { "label": "Faire tester la sauce mystère en cuisine séparée, loin des clients, avant tout service — et servir la recette officielle tant que le verdict n'est pas tombé", "points": 15, "target": "s7", "feedback": "+15 — Principe : rien n'entre en service sans avoir été vérifié à part. La popularité d'un vendeur inconnu n'est pas un contrôle qualité. Le lendemain, le test révèle une sauce avariée : le festival a eu lieu, sans incident." },
+            { "label": "La servir demain : 400 camions ne peuvent pas se tromper", "points": -15, "target": "s7", "feedback": "−15 — Principe (à l'envers) : la popularité n'est pas une vérification. Le lendemain, le festival goûte la sauce avariée, la presse titrera sur l'intoxication, et l'ami de l'ami a disparu avec la recette." },
+            { "label": "La stocker dans le camion « pour plus tard », sans la servir ni la tester", "points": -5, "target": "s7", "feedback": "−5 — Stockée sans test, elle finira servie un soir de fatigue — le genre de « plus tard » qui arrive toujours au pire moment. Tester maintenant coûtait une assiette." }
           ]
         },
         "s7": {
-          "text": "Une heure avant la démo, Léa revient, gênée : « Pour la comm', j'ai chargé une image de fond d'écran trouvée sur un forum… Je l'ai construite avec un Dockerfile du même forum. » Alex blêmit. Que faites-vous ?",
-          "options": [
-            { "label": "Scanner l'image avec le scan intégré de Docker (ou Trivy), et la remplacer par une image officielle vérifiée", "points": 15, "target": "s8", "feedback": "+15 — Le scan révèle une couche suspecte. Image purgée, remplacée par une source officielle : la démo aura bien lieu, sans cadeau empoisonné pour le client." },
-            { "label": "La garder : le forum avait beaucoup de téléchargements positifs", "points": -15, "target": "s8", "feedback": "−15 — La popularité d'un forum n'est pas un contrôle de sécurité. L'image embarque un script douteux — Alex le découvre à la démo, devant le client. Très mauvais pour la réputation de l'agence." },
-            { "label": "L'utiliser, mais seulement pour la démo, et l'auditer ensuite", "points": -5, "target": "s8", "feedback": "−5 — « Après » rime souvent avec « jamais » : ce qui part en démo finit en production. Scanner maintenant coûte deux minutes." }
-          ]
-        },
-        "s8": {
           "ending": "win",
-          "text": "15h00. Le patron de la poissonnerie regarde l'appli calculer ses tournées en une seconde, le catalogue s'afficher instantanément, et l'outil tourner sur son vieux serveur d'arrière-boutique sans rien casser. Alex vous tape sur l'épaule : « La semaine prochaine, on s'attaque à la mise en prod. » Le contrat tombe le lundi suivant."
+          "text": "Dimanche soir, festival de Mexico. La file de Cancún file à la vitesse de l'ardoise, la sauce officielle goûte pareil partout, un camion tombé en panne a été remplacé en pleine nuit sans que personne y voie quoi que ce soit. Le critique du Mexico Gastronómico écrit : « Même taco à Cancún et à Puebla. On croirait une machine. » Tata Rosa, quelque part, sourit : c'était exactement l'insulte qu'elle attendait."
         }
       }
     },
     {
       "id": "livre-2",
-      "title": "Livre II — La nuit où la prod a tout oublié",
+      "title": "Livre II — Le Festival de Sainte-Ardoise",
       "katas": "004-run-sqlsrv-service · 005-host-node-app · 006-create-web-api · 007-create-node-app-with-docker-compose",
-      "intro": "Six mois plus tard. Vous travaillez maintenant chez Sardine, une startup de réservation de tables pour les restaurants du Vieux-Port. L'appli cartonne un vendredi soir… jusqu'à ce que la base de données des réservations se vide toute seule à 2h du matin. Vous êtes de garde. Les réservations des clients s'évaporent — et les restorerateurs appellent.",
+      "intro": "Vous voilà directeur·rice logistique du Festival de Sainte-Ardoise, trois jours de musique dans un champ du Finistère, 8 000 festivaliers attendus, un maire nerveux et 200 bénévoles qui déboulent de tout le département. Et, paraît-il, un orage prévu vendredi soir.",
       "start": "s1",
       "grades": [
-        { "min": 75, "label": "Le CTO vous confie la plateforme de prod", "emoji": "🏆" },
-        { "min": 45, "label": "Garde réussie — l'équipe vous doit une bière", "emoji": "🥈" },
-        { "min": 15, "label": "L'incident est clos, mais l'équipe a eu chaud", "emoji": "🥉" },
-        { "min": -999, "label": "Le CTO repasse en mode firefighting ce week-end…", "emoji": "⚓" }
+        { "min": 55, "label": "Le maire vous décore : Sainte-Ardoise aura son édition l'an prochain", "emoji": "🏆" },
+        { "min": 35, "label": "Le festival a eu lieu, les bénévoles reviendront", "emoji": "🥈" },
+        { "min": 10, "label": "L'édition s'en sort, mais le maire garde la date du bilan dans son agenda", "emoji": "🥉" },
+        { "min": -999, "label": "Le champ est vide lundi matin, et pas que du mobilier", "emoji": "⚓" }
       ],
       "sections": {
         "s1": {
-          "text": "2h07. Le téléphone sonne : un restaurateur hurle que toutes ses réservations du samedi ont disparu. Vous consultez les logs : le conteneur de la base a redémarré à 1h58 (manque de mémoire), et… il est revenu vide. Pourquoi les données ont-elles disparu ?",
+          "text": "Vendredi, 23h40, l'orage annoncé. Les tentes de stockage du stand de merchandising — T-shirts, patches, caisse — étaient posées dans le hangar démontable du bas du champ. Le hangar vient de partir en vrac dans la boue. Les bénévoles de l'accueil réclament le stock des T-shirts pour le service de demain 8h. Que faites-vous ?",
           "options": [
-            { "label": "La base a un bug : elle efface tout à chaque redémarrage", "points": -5, "target": "s2", "feedback": "−5 — La base n'a aucun bug : elle écrit juste dans le système de fichiers de son conteneur — qui est éphémère par défaut. Ce qui meurt avec le conteneur, c'est tout ce qui y a été écrit." },
-            { "label": "Par défaut, les données d'un conteneur ne sont pas persistées : un redémarrage complet (re-création) perd tout ce qui n'est pas dans un volume", "points": 10, "target": "s2", "feedback": "+10 — Exact. Le conteneur a été recréé par l'orchestrateur, avec un système de fichiers neuf. Sans volume, aucune donnée ne survit. L'incident est diagnostiqué à 2h15." }
+            { "label": "Tout ce qui ne doit pas disparaître vit désormais dans le local en pierre de la ferme, qui ne bouge pas, quels que soient les démontages du site", "points": 10, "target": "s2", "feedback": "+10 — Principe : ce qui doit durer vit hors des structures jetables. Le site entier peut être démonté par un orage : le local en pierre, lui, reste. Les T-shirts de demain sont déjà là-bas, au sec, depuis jeudi." },
+            { "label": "Refaire le stock de T-shirts à l'aube, on verra ce qu'on sauve de la boue", "points": -10, "target": "s2", "feedback": "−10 — Racher à la hâte ce qui aurait simplement survécu dans le local en pierre : le samedi 8h risque d'arriver avant les T-shirts." },
+            { "label": "Remonter un hangar démontable plus solide, promis, celui-là tiendra", "points": -5, "target": "s2", "feedback": "−5 — Le problème n'est pas la solidité du hangar, c'est l'idée de stocker ce qui doit durer dans ce qui est conçu pour être démonté." }
           ]
         },
         "s2": {
-          "text": "2h20. Il faut restaurer le service ET garantir que ça n'arrive plus. Comment relancez-vous la base des réservations ?",
+          "text": "Samedi matin. Montage de la seconde scène, et ça part en cacophonie : personne ne sait dans quel ordre monter le toit, le plancher et la régie. Le vieux Gildas, qui monte cette scène « de mémoire » depuis quinze ans, commence à donner des instructions à voix haute. Or Gildas part en 4x4 dans dix minutes pour chercher des frites. Que faites-vous ?",
           "options": [
-            { "label": "docker run -d -p 1433:1433 -v sardine-sql:/var/opt/mssql --name sql-resa mcr.microsoft.com/azure-sql-edge", "points": 10, "target": "s3", "feedback": "+10 — Le volume nommé sardine-sql range les données dans la zone gérée par Docker : au prochain redémarrage — ou à la prochaine recréation — les réservations seront toujours là." },
-            { "label": "docker run -d -p 1433:1433 --name sql-resa mcr.microsoft.com/azure-sql-edge, et on recréera les données perdues", "points": -5, "target": "s3", "feedback": "−5 — Recréer les données à la main à 2h du matin, c'est une nuit blanche… et le même crash la nuit suivante. Sans volume, rien ne change." },
-            { "label": "Faire une sauvegarde du conteneur avec docker cp toutes les heures", "points": -5, "target": "s3", "feedback": "−5 — Un rituel de sauvegarde manuel à heure fixe, tenu par un humain fatigué : c'est exactement le genre de solution qui lâche un vendredi soir. Le volume existe pour ça." }
+            { "label": "Faire écrire par Gildas, avant son départ, le mode d'emploi pas à pas de la scène, daté, signé, affiché au pied du mât : n'importe quel bénévole pourra le suivre à la lettre", "points": 10, "target": "s3", "feedback": "+10 — Principe : la procédure écrite, une fois pour toutes, bat la mémoire d'un homme seul. « Ça marche quand Gildas est là » n'est pas une organisation, c'est une dépendance à une seule personne." },
+            { "label": "Retenir Gildas trois heures de plus, le temps du montage, tant pis pour les frites", "points": -5, "target": "s3", "feedback": "−5 — Ça marche ce samedi… si Gildas reste. Mais demain, et l'an prochain ? La connaissance dans la tête d'un seul ne passe pas l'épreuve du temps — ni des frites." },
+            { "label": "Laisser les bénévoles se débrouiller, ils sont vingt-cinq sur le coup", "points": -10, "target": "s3", "feedback": "−10 — Vingt-cinq bonnes volontés sans procédure = vingt-cinq versions différentes du montage. Le toit montera avant le plancher, et le toit n'aime pas ça." }
           ]
         },
         "s3": {
-          "text": "3h00. La base est relancée avec son volume, la dernière sauvegarde du soir est restaurée : la plupart des réservations sont de retour. Le CTO, réveillé par l'incident, pose une question qui fâche : « Et si ça re-crash, on re-perd tout ? » Que répondez-vous ?",
+          "text": "L'atelier de décors de Quimper livre la sculpture géante de la scène principale. Le camion arrive avec la sculpture — et le menuisier exige de livrer aussi tout son atelier : scies, soudeuse, échafaudages, chutes de bois. « On ne sait jamais, si la sculpture casse, je répare sur place ! » Que faites-vous ?",
           "options": [
-            { "label": "Non : maintenant, les données vivent dans le volume sardine-sql, hors du conteneur — recréer le conteneur ne les effacera plus", "points": 10, "target": "s4", "feedback": "+10 — C'est toute la différence entre conteneur (jetable) et volume (durable). Vous pouvez détruire et recréer le conteneur à volonté : les réservations restent." },
-            { "label": "Si, probablement — on ne peut rien garantir avant une refonte complète", "points": -5, "target": "s4", "feedback": "−5 — Trop pessimiste : le volume résout précisément ça. Savoir expliquer ce qui est désormais garanti fait partie du métier." },
-            { "label": "On saura vendredi prochain, en conditions réelles", "points": -5, "target": "s4", "feedback": "−5 — « On saura en production » n'est pas une réponse d'ingénieur : un test de destruction/recréation du conteneur le prouve en deux minutes." }
+            { "label": "Livrer uniquement la sculpture finie : l'atelier — scies, soudeuse et chutes — reste à Quimper. Le public ne voit que l'œuvre, pas l'outillage", "points": 10, "target": "s4", "feedback": "+10 — Principe : on construit dans l'atelier, on livre l'œuvre seule. L'outillage est indispensable pour FABRIQUER, pas pour EXISTER. Ce qui part au public est achevé — plus léger, plus propre, plus sûr." },
+            { "label": "Accepter l'atelier complet sur scène : en cas de casse, on répare devant tout le monde, c'est du spectacle", "points": -10, "target": "s4", "feedback": "−10 — Le public contemple des chutes de bois, la scie traîne dans le champ de 8 000 personnes, et la pluie s'invite dans la soudeuse. On a livré l'atelier au lieu de l'œuvre." },
+            { "label": "Compromis : juste la scie, sous le plancher, discrètement", "points": -5, "target": "s4", "feedback": "−5 — La scie sous le plancher « au cas où » : c'est exactement le genre d'outil oublié qui traîne des années et blesse un bénévole un matin de démontage." }
           ]
         },
         "s4": {
-          "text": "Lundi, réunion post-incident. L'équipe décide de conteneuriser aussi l'appli de réservation (celle qui tourne encore à la main sur le serveur du bureau, et que personne n'ose toucher). Karim, le dev principal, écrit le Dockerfile. Première ligne ?",
+          "text": "Dimanche, dernier jour, 5h30. Le maire débarque : 300 bénévoles vont arriver dans le noir pour tout monter. Derrière lui, le mur de la régie est couvert de post-it : « Frigos : interroger Gildas », « Bar : voir avec la ferme (demander à Yann… ou Hugo ?) », « Mät de la sono : vérifier ce que Gildas a dit hier ». Le service du petit déjeuner ouvre dans deux heures. Que faites-vous ?",
           "options": [
-            { "label": "FROM node:20-slim — version fixée, variante légère", "points": 10, "target": "s5", "feedback": "+10 — Tag précis (pas de latest), variante slim : image plus petite, moins de dépendances à maintenir, base connue de toute l'équipe." },
-            { "label": "FROM ubuntu:latest, et installer Node à la main dans le Dockerfile", "points": -5, "target": "s5", "feedback": "−5 — Réinventer l'image officielle node à chaque build : plus long, plus fragile, et latest finira par tout casser un matin sans prévenir." },
-            { "label": "FROM scratch, comme la dernière fois", "points": -5, "target": "s5", "feedback": "−5 — Scratch était bon pour un binaire statique ; une appli Node a besoin de son runtime. Chaque image à sa base." }
+            { "label": "Un seul grand document de montage : chaque stand, qui le monte, avec quoi, dans quel ordre, et où son stock se trouve — affiché, relu par tous les responsables, suivi mot à mot", "points": 10, "target": "s5", "feedback": "+10 — Principe : tout le site décrit dans un unique document partagé, relu et suivi. Un seul texte de référence, pas trente post-it contradictoires : le site se monte comme il est écrit, pas comme on s'en souvient." },
+            { "label": "Rallonger le mur de post-it : un post-it par stand, c'est déjà de l'organisation", "points": -5, "target": "s5", "feedback": "−5 — Un mur de post-it, c'est une liste d'intentions, pas un plan : « interroger Gildas » n'est pas une procédure, et Gildas dort." },
+            { "label": "Confier chaque stand à son responsable, qui montera « comme il sent », ils sont rodés", "points": -10, "target": "s5", "feedback": "−10 — Chaque responsable « sent » différemment, et le stand de frigos démarre sans électricité pendant que la sono attend le plancher qui n'existe pas encore. L'absence de plan commun se paie toujours en cascade." }
           ]
         },
         "s5": {
-          "text": "Karim vous montre son Dockerfile : WORKDIR /app, COPY package*.json ./, RUN npm ci… puis il hésite entre deux instructions pour démarrer l'appli. Que lui conseillez-vous ?",
+          "text": "Le stand de galettes-saucisses téléphone en panique : « Où est le stock de secours ? On a un nom sur le mur : « la cave » — mais la cave de qui ? » La ferme du site en compte trois. Que répondez-vous ?",
           "options": [
-            { "label": "RUN node server.js — pour lancer l'appli dès la construction", "points": -5, "target": "s6", "feedback": "−5 — RUN s'exécute au build : l'appli tournerait PENDANT la construction de l'image, et le conteneur final partirait vide." },
-            { "label": "CMD [\"node\", \"server.js\"] — l'appli démarre quand le conteneur démarre", "points": 10, "target": "s6", "feedback": "+10 — CMD définit la commande de lancement du conteneur. Le build prépare, le run exécute : chacun son rôle." }
+            { "label": "« LA cave » est le nom unique et officiel du local en pierre, indiqué dans le document de montage : il n'y a qu'une seule cave de Sainte-Ardoise, et elle est indiquée partout sous ce nom", "points": 10, "target": "s6", "feedback": "+10 — Principe : un nom unique, stable, public, plutôt qu'une adresse descriptive ambiguë (« 3e porte après le hangar, en arrivant par la D-241 »). Quiconque connaît le nom trouve la cave, quel que soit le tour des chemins." },
+            { "label": "« C'est la troisième à gauche en arrivant par la route D-241, vous ne pouvez pas la rater »", "points": -5, "target": "s6", "feedback": "−5 — Une direction descriptive, ça marche… tant que le hangar qui sert de repère n'a pas été démonté par l'orage de vendredi. Le nom officiel, lui, survit à tous les remue-ménages du site." }
           ]
         },
         "s6": {
-          "text": "L'appli est construite, le conteneur démarre. Reste à l'ouvrir au monde : l'équipe veut y accéder depuis les navigateurs du bureau et depuis les tests automatisés. Karim tape la commande de lancement ?",
+          "text": "11h, le maire court au stand du maquillage enfant : « Pourquoi les enfants sont déguisés en silence ? » Le stand était prêt — mais son animatrice attend le groupe électrogène qui alimente aussi le gonflable géant… lequel n'est pas encore monté. Tout le stand attend le gonflable. Que faites-vous ?",
           "options": [
-            { "label": "docker run -d --name resa-app sardine-resa", "points": -5, "target": "s7", "feedback": "−5 — Sans -p, le port écoute à l'intérieur du conteneur uniquement : personne n'atteint l'appli depuis l'extérieur." },
-            { "label": "docker run -d -p 8080:8080 --name resa-app sardine-resa", "points": 10, "target": "s7", "feedback": "+10 — -p publie le port du conteneur sur la machine : navigateurs et tests accèdent à l'appli sur localhost:8080. Karim grave la commande dans le README." }
+            { "label": "Rappeler dans le document de montage l'ordre de montage : le groupe électrogène démarre AVANT que le gonflable ne soit gonflé, précisément pour que le maquillage ne dépende jamais du gonflable", "points": 10, "target": "s7", "feedback": "+10 — Principe : les dépendances se déclarent dans un ordre précis — ce qui fournit l'énergie démarre avant ce qui la consomme. Le maquillage respire, les enfants hurlent (de joie), le gonflable gonfle en paix." },
+            { "label": "Gonfler le gonflable en urgence, avec toute l'équipe, pendant que les enfants patientent", "points": -5, "target": "s7", "feedback": "−5 — Soigner les symptômes à la main plutôt que corriger l'ordre de montage : la prochaine dépendance mal ordonnée attend déjà son tour." }
           ]
         },
         "s7": {
-          "text": "La semaine suivante, l'équipe intégrée à la comptabilité livre son API de facturation — un projet .NET que Julie a écrit dans Visual Studio. Il faut le conteneuriser aussi, mais l'image ne doit pas embarquer tout l'atelier. Quelle approche ?",
+          "text": "Lundi, 18h. Le site est démonté, les 300 bénévoles rentrés, et le maire vous soulève le moral d'une phrase : « L'an prochain, on refait ça dans le champ de Plonévez. Vous serez là ? » Sauf que l'an prochain, vous serez en Inde. Que répondez-vous ?",
           "options": [
-            { "label": "Générer le Dockerfile depuis Visual Studio (Add → Docker Support) : un Dockerfile multi-étages, SDK pour compiler, runtime pour exécuter", "points": 10, "target": "s8", "feedback": "+10 — L'étage sdk:8.0 compile et publie ; l'étage aspnet:8.0 (base) ne fait qu'exécuter. L'image finale contient l'API, pas les outils : plus légère, plus sûre." },
-            { "label": "Un Dockerfile d'un seul bloc avec le SDK complet, plus simple à lire", "points": -5, "target": "s8", "feedback": "−5 — L'image finale embarquerait des centaines de mégaoctets d'outils inutiles au runtime. Le multi-stage n'est pas plus compliqué — et il est là pour ça." },
-            { "label": "Ne pas conteneuriser l'API, elle tourne déjà bien sur le poste de Julie", "points": -10, "target": "s8", "feedback": "−10 — « Le poste de Julie » n'est pas une plateforme de prod. L'API doit tourner comme les autres services : dans un conteneur reproductible." }
+            { "label": "« Sans moi, et sans problème : tout est dans le document — la cave, le nom des stands, l'ordre du montage, le mode d'emploi de la scène. Un nouveau directeur, un nouveau champ, la même recette. »", "points": 10, "target": "s8", "feedback": "+10 — Principe final : ce qui est vraiment écrit, daté et partagé se reconstruit de zéro, sans personne d'indispensable. Le festival de Sainte-Ardoise survivra à son directeur — c'est la plus belle preuve de fiabilité." },
+            { "label": "« Annulez tout, ou bien attendez mon retour »", "points": -10, "target": "s8", "feedback": "−10 — Après une édition réussie, avouer que rien ne survit à votre départ : le maire comprendra que le festival tenait à un homme, pas à un plan. Un bien mauvais héritage." },
+            { "label": "« Je vous laisserai mon numéro, appelez-moi si besoin »", "points": -5, "target": "s8", "feedback": "−5 — « Appelez-moi si besoin » à 6 000 km et sept fuseaux horaires : ce n'est pas un plan de secours, c'est une déclaration d'improvisation." }
           ]
         },
         "s8": {
-          "text": "Vendredi, la plateforme compte trois conteneurs lancés à la main : l'appli de résa, la base SQL, l'API de facturation. Et ce matin, le nouveau stagiaire a relancé la base SANS le volume (il a copié la commande sur un vieux post-it). L'incident failli se reproduire. Que décidez-vous ?",
-          "options": [
-            { "label": "Tout décrire dans un docker-compose.yml : services, ports, volumes — une seule commande pour lancer la plateforme entière", "points": 10, "target": "s9", "feedback": "+10 — Plus de post-it, plus de commandes recopiées à la main : le fichier compose est versionné dans le dépôt git, relu en revue de code, et lance tout d'un docker compose up -d." },
-            { "label": "Imprimer un post-it corrigé et plus visible", "points": -10, "target": "s9", "feedback": "−10 — La solution post-it vient de provoquer l'incident. Un fichier versionné dans le dépôt, relu en revue, bat n'importe quel post-it." },
-            { "label": "Interdire au stagiaire de relancer les conteneurs", "points": -5, "target": "s9", "feedback": "−5 — Le problème n'est pas le stagiaire : c'est le rituel fragile. Rendre la procédure infaillible vaut mieux que blâmer les gens." }
-          ]
-        },
-        "s9": {
-          "text": "Le compose.yml prend forme. Julie demande : « Mon API de facturation doit joindre la base SQL — j'écris quoi comme nom d'hôte dans ma chaîne de connexion ? »",
-          "options": [
-            { "label": "localhost — tout tourne sur la même machine", "points": -5, "target": "s10", "feedback": "−5 — localhost, dans le conteneur de l'API, désigne le conteneur de l'API : il ne verra jamais la base. Chaque conteneur a son propre monde." },
-            { "label": "Le nom du service dans le compose.yml — Compose crée un réseau où les services se joignent par leur nom", "points": 10, "target": "s10", "feedback": "+10 — Server=sql-resa dans la chaîne de connexion : le nom du service est stable, contrairement aux adresses IP qui changent à chaque lancement." }
-          ]
-        },
-        "s10": {
-          "text": "Dernier choix avant le test complet : la nouvelle plateforme Compose est prête, mais c'est la pause déjeuner, et Karim hésite à lancer le test. Que faites-vous ?",
-          "options": [
-            { "label": "docker compose up -d --build, puis vérifier chaque service : appli, base, facturation — et détruire/recréer la base pour prouver que les données tiennent", "points": 10, "target": "s11", "feedback": "+10 — Une commande pour tout lancer, et le test de destruction/recréation prouve que l'incident de vendredi dernier ne peut plus se reproduire. Karim joint le résultat au ticket." },
-            { "label": "Attendre lundi pour tester, à tête reposée", "points": -5, "target": "s11", "feedback": "−5 — Le risque de lundi : personne ne teste, et le premier « test » se fera en prod. Un test maintenant prend dix minutes." },
-            { "label": "Lancer, mais sans --build, avec les vieilles images qui traînent", "points": -5, "target": "s11", "feedback": "−5 — Sans --build, vous testez d'anciennes images : le test ne prouvera rien sur le travail actuel de l'équipe." }
-          ]
-        },
-        "s11": {
           "ending": "win",
-          "text": "Le test passe : la plateforme entière se lance d'une commande, la base survit à une destruction/recréation, l'API facture, l'appli répond. Le CTO clôt l'incident de vendredi avec cette note : « La prod ne peut plus 'tout oublier'. » Et le stagiaire, lui, a enfin supprimé le post-it."
+          "text": "L'an suivant, depuis un cybercafé de Jaipur, vous recevez une photo : le champ de Plonévez, la foule, la sculpture de Quimper, et une banderole — « Festival de Sainte-Ardoise, 2e édition ». Le maire a écrit au dos : « Monté en suivant le document. Personne n'a eu besoin de toi. » Vous n'avez jamais reçu un plus beau compliment."
         }
       }
     },
     {
       "id": "livre-3",
-      "title": "Livre III — L'audit",
+      "title": "Livre III — Le Manoir des Kavanagh",
       "katas": "008-create-web-api-with-docker-compose · 008bis-dissociate-project-and-solution · 009-chroot-node-app-and-security",
-      "intro": "Sardine signe enfin avec un gros client : une chaîne d'hôtels qui veut réserver des tables dans tous ses restaurants. Mais avant de signer, leur équipe sécurité passe la plateforme à la loupe — audit en trois jours. Chaque négligence comptera ; chaque bonne pratique rapporte. La liste des points est longue, et le temps court.",
+      "intro": "Vous voilà nouveau·elle régisseur·e du manoir des Kavanagh, en Irlande : 40 chambres, un fantôme officiel, 60 000 visiteurs par an, et un Conseil des Guides qui passe tout au peigne fin avant la saison touristique. Le fantôme, soit dit en passant, a une fâcheuse tendance à disparaître avec l'argenterie.",
       "start": "s1",
       "grades": [
-        { "min": 75, "label": "Audit passé sans réserve — le contrat est signé", "emoji": "🏆" },
-        { "min": 45, "label": "Audit passé avec réserves mineures — le contrat tient", "emoji": "🥈" },
-        { "min": 15, "label": "Audit ajourné : reprise dans un mois", "emoji": "🥉" },
-        { "min": -999, "label": "La chaîne d'hôtels signe chez le concurrent…", "emoji": "⚓" }
+        { "min": 60, "label": "Audit du Conseil réussi — le manoir ouvre la saison sous votre nom", "emoji": "🏆" },
+        { "min": 40, "label": "Le Conseil valide avec quelques réserves — la saison aura lieu", "emoji": "🥈" },
+        { "min": 15, "label": "Le Conseil ajourne : vous repassez en septembre, avec le fantôme", "emoji": "🥉" },
+        { "min": -999, "label": "Le Conseil reprend les clés… et le fantôme avec", "emoji": "⚓" }
       ],
       "sections": {
         "s1": {
-          "text": "Jour 1, 9h. L'auditrice, Nadia, pose la première question : « Montrez-moi comment votre plateforme démarre. » Karim ouvre le dépôt : tout est dans le compose.yml, sauf la nouvelle API des cartes de fidélité — Julie l'a construite à la main, hors du fichier, parce que « l'image n'était pas encore prête sur le registre ». Que faites-vous ?",
+          "text": "Première semaine. Vous demandez à voir les procédures d'ouverture du manoir. On vous conduit dans le grand hall, où elles sont mélangées dans des cadres dorés au milieu de tableaux du XIXe siècle. La procédure « ouverture boutique » est accrochée à l'étage, celle « alarme de l'aile est » dans la bibliothèque, et trois autres, dit-on, sont « dans la tête de Mairead, la gouvernante ». Le Conseil des Guides arrive dans deux semaines. Que faites-vous ?",
           "options": [
-            { "label": "Ajouter le service au compose.yml avec build: . — l'API se construit depuis son Dockerfile, au même titre que les autres", "points": 10, "target": "s2", "feedback": "+10 — build: construit l'image depuis le contexte du Dockerfile ; image: ne fait que tirer une image existante. Toute la plateforme tient maintenant dans un seul fichier versionné." },
-            { "label": "Pousser l'image sur le registre en urgence, puis la référencer avec image:, sans toucher au compose.yml", "points": -5, "target": "s2", "feedback": "−5 — Ça peut se faire, mais en urgence à 9h devant l'auditrice, c'est une décision à la va-vite — et le fichier compose restera incomplet." },
-            { "label": "Expliquer à Nadia que cette API est « un cas particulier » qui démarre à la main", "points": -10, "target": "s2", "feedback": "−10 — Pour un auditeur sécurité, « un service qui démarre à la main » est exactement ce qu'il cherche : une procédure non maîtrisée, non reproductible." }
+            { "label": "Réorganiser : chaque procédure rangée à sa place dans un classeur officiel unique et lisible par quiconque — et vérifier une à une que les pages décrivent bien la réalité du manoir", "points": 10, "target": "s2", "feedback": "+10 — Principe : ce qui doit être suivi par d'autres doit être rangé, accessible et conforme à la réalité — pas accroché entre deux tableaux ni enfermé dans une tête. Le Conseil pourra vérifier chaque procédure de zéro." },
+            { "label": "Photocopier toutes les procédures en trois exemplaires, dispersés dans le manoir, comme ça il y en aura toujours une sous la main", "points": -10, "target": "s2", "feedback": "−10 — Trois exemplaires dispersés, c'est trois versions qui finiront par se contredire — et celle qui traîne au fond du coffre à pain sera celle que quelqu'un suivra. Le désordre multiplié reste du désordre." },
+            { "label": "Demander à Mairead de tout garder en tête : quinze ans de manoir, elle connaît mieux que quiconque", "points": -10, "target": "s2", "feedback": "−10 — « C'est dans la tête de Mairead » est exactement ce qu'un auditeur note en rouge : une procédure qui disparaît avec une personne. Et les gouvernantes partent en vacances, même en Irlande." }
           ]
         },
         "s2": {
-          "text": "Nadia pointe l'écran : « Votre API de fidélité est en .NET 8 — elle écoute en interne sur le port 8080. Vous publiez quoi, et sur quoi ? » Karim regarde la section ports: du compose.yml.",
+          "text": "Chaque matin, le manoir s'ouvre en sept étapes : alarme, boutique, billetterie, aile ouest, aile est, jardin, café. Chaque équipe ouvre sa partie à sa façon, du moment que « ça soit ouvert à 9h ». Résultat : mardi, le café a ouvert à 9h20 parce que personne ne savait qui montait les chaises. Le Conseil déteste ça. Que faites-vous ?",
           "options": [
-            { "label": "\"8080:8080\" — même port dedans et dehors, et la base est jointe au nom du service, pas par une IP codée en dur", "points": 10, "target": "s3", "feedback": "+10 — Publication claire et résolution par nom de service : Nadia coche la case « configuration maîtrisée ». (Un mappage externe différent serait possible, mais pas d'IP en dur.)" },
-            { "label": "\"8080:3000\", en espérant que Docker s'adapte", "points": -5, "target": "s3", "feedback": "−5 — Le format est hôte:conteneur : ici vous publierez le port interne… sur le mauvais port externe. Devant un auditeur, mieux vaut être sûr de l'ordre." },
-            { "label": "Aucun port publié : Nadia n'a qu'à se connecter depuis l'intérieur du réseau", "points": -5, "target": "s3", "feedback": "−5 — L'API doit être joignable par les clients : ne rien publier n'est pas une réponse d'audit, c'est un service caché." }
+            { "label": "Une ouverture maîtresse, affichée à la régie : les sept étapes dans l'ordre, qui ouvre quoi, et l'heure cible de chacune — chaque équipe s'y réfère, le matin venu", "points": 10, "target": "s3", "feedback": "+10 — Principe : une seule procédure maîtresse qui décrit l'ensemble et l'ordre — pas sept habitudes séparées. Quand tout est décrit au même endroit, plus personne ne monte les chaises deux fois, ni zéro fois." },
+            { "label": "Nommer un responsable des chaises, spécialement pour le café", "points": -5, "target": "s3", "feedback": "−5 — Un responsable par chaise manquante : on soigne le symptôme du jour. Mercredi, il manquera autre chose, et il faudra un autre responsable." },
+            { "label": "Avancer l'ouverture à 8h30 pour laisser une marge d'improvisation", "points": -5, "target": "s3", "feedback": "−5 — Institutionnaliser l'improvisation en lui donnant une demi-heure officielle : le Conseil des Guides n'aura jamais vu ça passer pour de l'organisation." }
           ]
         },
         "s3": {
-          "text": "Jour 1, 16h. Nadia découvre le dépôt : le projet de fidélité est au milieu de la solution, mélangé avec les scripts d'exploitation, et son .csproj n'est plus là où le fichier de solution (.sln) le croit. « Comment reconstruisez-vous tout ça de zéro ? » Julie avoue qu'elle déplace souvent ses projets et corrige à la main. Que faites-vous ?",
+          "text": "Le fantôme. Mercredi, l'argenterie du grand salon a disparu — encore. Or voilà le détail qui chiffonne : Mairead, la gouvernante, possède LE trousseau complet du manoir. Toutes les portes. La cave aux trésors, la salle des cartes, les chambres fermées, le grenier interdit. Le fantôme, paraît-il, adore prendre l'apparence des gens de maison. Que faites-vous ?",
           "options": [
-            { "label": "Réorganiser proprement : déplacer le projet dans son propre dossier, retirer le lien mort dans la solution (Remove), le rattacher (Add → Existing Project…), et vérifier le chemin relatif dans le .sln", "points": 10, "target": "s4", "feedback": "+10 — Un dépôt que n'importe qui peut reconstruire de zéro : c'est précisément ce que l'audit évalue. Le .sln n'est qu'un fichier texte — on vérifie ses chemins, pas seulement « ça marche chez Julie »." },
-            { "label": "Copier le projet aux deux endroits pour que tout le monde trouve son chemin", "points": -10, "target": "s4", "feedback": "−10 — Deux copies, deux vérités divergentes : Nadia note aussitôt « sources non maîtrisées » dans son rapport." },
-            { "label": "Laisser tel quel : Julie sait où sont les fichiers, elle", "points": -10, "target": "s4", "feedback": "−10 — « Ça marche chez Julie » est l'anti-pattern exact que l'audit traque. Le dépôt doit se reconstruire sans la présence d'une personne précise." }
+            { "label": "Un trousseau par rôle, et rien de plus : la femme de ménage n'ouvre que les chambres, le serveur du café n'ouvre que le café, personne ne porte le trousseau complet — pas même vous", "points": 15, "target": "s4", "feedback": "+15 — Principe : le moindre privilège — chacun n'a accès qu'à ce dont son rôle a besoin. Le fantôme qui prend l'apparence de la femme de ménage hérite de ses clés — et plus de la cave aux trésors." },
+            { "label": "Garder le trousseau complet pour la gouvernante : quinze ans de maison, elle est au-dessus de tout soupçon", "points": -15, "target": "s4", "feedback": "−15 — Ce n'est pas une question de confiance en Mairead, c'est une question de surface d'attaque : qui que ce soit qui imite Mairead — fantôme ou cambrioleur — hérite du manoir entier. Le moindre privilège protège les gens honnêtes autant que le reste." },
+            { "label": "Changer les serrures de la cave aux trésors, et garder le reste en l'état", "points": -5, "target": "s4", "feedback": "−5 — Une serrure neuve sur une porte, mais un trousseau complet qui ouvre tout : le problème n'est pas la serrure, c'est l'étendue des clés." }
           ]
         },
         "s4": {
-          "text": "Jour 2, 10h. Les dépendances npm de l'appli de réservation datent de dix-huit mois. Nadia lance son propre outil d'analyse : trois vulnérabilités connues, dont une critique dans une librairie de gestion des sessions. Que faites-vous ?",
+          "text": "Inventaire des accès. Le manoir compte 47 portes et 112 clés en circulation. La moitié ouvrent des communs condamnés depuis 1997, trois ouvrent des passages dont personne ne se sert, et personne ne sait à quoi correspond la clé n°88. Le Conseil compte justement les portes. Que faites-vous ?",
           "options": [
-            { "label": "Mettre à jour les dépendances, vérifier avec npm audit que les vulnérabilités disparaissent, et rebâtir l'image", "points": 10, "target": "s5", "feedback": "+10 — Une dépendance vulnérable, c'est une porte connue et cataloguée (CVE) : les attaquants la trouvent avant vous. Mise à jour + audit = porte fermée." },
-            { "label": "Attendre la prochaine maintenance planifiée, dans six semaines", "points": -15, "target": "s5", "feedback": "−15 — Une vulnérabilité critique sur les sessions, cible nº1 des attaquants. Six semaines en exposure devant un audit sécurité : Nadia le notera en rouge." },
-            { "label": "La downgrader vers une version plus ancienne « qui n'avait pas ce problème »", "points": -5, "target": "s5", "feedback": "−5 — Une version plus ancienne a presque toujours ses propres vulnérabilités — mieux cataloguées encore. On met à jour, on ne recule pas." }
+            { "label": "Réduire au strict nécessaire : on scelle ce qui ne sert pas, on retire les clés orphelines. Moins de portes, moins de serrures, moins de choses à surveiller", "points": 10, "target": "s5", "feedback": "+10 — Principe : la surface d'attaque se réduit avec le superflu. Chaque porte inutile est une porte à surveiller, une clé à perdre, un fantôme à accueillir. Ce qui n'existe pas ne peut pas être forcé." },
+            { "label": "Garder les 112 clés : on ne sait jamais, un jour une communs pourrait servir", "points": -5, "target": "s5", "feedback": "−5 — « On ne sait jamais » est le superflu préféré des auditeurs : 28 ans de communs condamnés, ça n'ouvre jamais rien, sauf des questions." },
+            { "label": "Numéroter proprement les 112 clés et tenir un registre à jour", "points": -5, "target": "s5", "feedback": "−5 — Cataloguer soigneusement le superflu reste du superflu : le registre a beau être propre, il décrit 47 portes de trop." }
           ]
         },
         "s5": {
-          "text": "Jour 2, 14h. Nadia scanne les images de la plateforme. L'image de l'appli de réservation contient tout un tas d'outils de build (compilateurs, SDK, gestionnaires de paquets) qui ne servent plus à rien au runtime. Que faites-vous ?",
+          "text": "Le fournisseur. Un nouveau vendeur de provisions propose son thé, sa farine et son jambon à un prix imbattable, recommandé par « le cousin d'un ami du garde-chasse ». Il livre dès demain matin, pour le café. La cuisinière a déjà bon espoir. Que faites-vous ?",
           "options": [
-            { "label": "Réécrire le Dockerfile en multi-stage : le premier étage compile avec le SDK, le second ne contient que le runtime et l'appli", "points": 10, "target": "s6", "feedback": "+10 — Construire lourd, livrer léger : l'image finale maigrit de plusieurs centaines de mégaoctets, et chaque outil supprimé est une faille en moins." },
-            { "label": "Garder les outils : on ne sait jamais si l'équipe en aura besoin pour déboguer en prod", "points": -10, "target": "s6", "feedback": "−10 — Déboguer en prod avec les outils de build embarqués est une pratique que tout auditeur sécurité déconseille : c'est une attaque assistée." },
-            { "label": "Supprimer les outils à la main dans le conteneur après le build", "points": -5, "target": "s6", "feedback": "−5 — Impossible de « nettoyer » un conteneur en production : il est immuable. Le nettoyage se fait à la construction — d'où le multi-stage." }
+            { "label": "Références exigées, échantillons testés en cuisine séparée, et à part : le café sert la provende officielle tant que le verdict n'est pas tombé", "points": 10, "target": "s6", "feedback": "+10 — Principe : rien n'entre au service des visiteurs sans vérification à part — la popularité d'une recommandation n'est pas un contrôle qualité. « Le cousin d'un ami » n'est pas un certificat." },
+            { "label": "Commander : le garde-chasse est un homme sérieux, et le prix est imbattable", "points": -15, "target": "s6", "feedback": "−15 — Principe (à l'envers) : une chaîne de confiance de trois maillons (« le cousin d'un ami ») n'en vaut aucun. Le jambon de samedi donnera à 200 visiteurs un souvenir durable du manoir — mais pas des touristes." },
+            { "label": "Accepter le jambon seulement, le temps de voir", "points": -5, "target": "s6", "feedback": "−5 — Un « essai partiel » en pleine saison, servi aux visiteurs : ce n'est pas un test à part, c'est le test en production." }
           ]
         },
         "s6": {
-          "text": "Jour 2, 17h. Nadia jette un œil à la base de l'image : l'appli hérite d'une distribution complète, avec des dizaines de paquets système jamais utilisés. Que choisissez-vous pour la prochaine image ?",
+          "text": "La cuisinière revient de Kenmare avec le coffre du frigo vide : « Le sucre vient d'O'Sullivan, la farine de la ferme de Nora, le beurre du cousin de Mairead — chacun me fait sa faveur, mais vendredi, Nora était à l'abattoir et O'Sullivan livrait à Dingle. Pas de farine, pas de gâteau. » Le Conseil déjeune au café du manoir. Que faites-vous ?",
           "options": [
-            { "label": "Une base minimale (variante slim) : moins de paquets, moins de surface d'attaque", "points": 10, "target": "s7", "feedback": "+10 — Chaque paquet inutile est une vulnérabilité potentière de plus à surveiller et patcher. La base minimale réduit le problème à l'essentiel." },
-            { "label": "La distribution complète : Nadia peut scroller plus vite avec tout d'installé", "points": -5, "target": "s7", "feedback": "−5 — Elle scrollera en effet — et y trouvera plus de vulnérabilités à noter. La richesse de la base se paie en surface d'attaque." }
+            { "label": "Une liste officielle d'approvisionnement, vérifiée, avec des sources fiables qui tiennent — le manoir ne dépend plus de la faveur de personne, et le gâteau de vendredi est garanti", "points": 10, "target": "s7", "feedback": "+10 — Principe : maîtriser ses dépendances, c'est les connaître, les vérifier et les rendre fiables — pas les emprunter au fil de l'eau à des faveurs. Le gâteau du Conseil sera là, vendredi comme toujours." },
+            { "label": "Demander à Nora de prévenir la prochaine fois qu'elle va à l'abattoir", "points": -5, "target": "s7", "feedback": "−5 — Une courtoisie en plus, mais toujours une dépendance en l'état : le gâteau du manoir ne doit pas reposer sur le courrier de Nora." },
+            { "label": "Préparer vous-même le gâteau de vendredi, pour cette fois", "points": -5, "target": "s7", "feedback": "−5 — Sauver un vendredi à la main : le suivant, il manquera la crème, et la main sera occupée ailleurs. Le problème est la liste, pas le gâteau." }
           ]
         },
         "s7": {
-          "text": "Jour 3, 11h. Le dernier point de l'audit, et le plus embarrassant : l'appli de réservation tourne en root dans son conteneur. « Si quelqu'un compromet votre appli, il a les droits maximaux du conteneur », résume Nadia. Comment corrigez-vous ?",
+          "text": "Le rapport du Conseil des Guides — reçu en avance, par un courrier mal adressé — mentionne une dernière remarque : « La fenêtre du troisième étage, condamnée depuis des années, a été retrouvée ouverte. Le régisseur précédent gardait là-haut ses outils de peinture. » Le fantôme entre et sort par là, paraît-il. Que faites-vous ?",
           "options": [
-            { "label": "Ajouter USER node dans le Dockerfile : l'appli tourne avec un utilisateur dédié, sans droits superflus", "points": 15, "target": "s8", "feedback": "+15 — Le principe du moindre privilège appliqué aux conteneurs : l'attaquant qui entre n'obtient que les droits de l'appli, pas la couronne. Nadia coche sa dernière case." },
-            { "label": "Laisser root : c'est plus simple, et de toute façon « c'est un conteneur »", "points": -15, "target": "s8", "feedback": "−15 — « C'est un conteneur » ne protège de rien : root dans un conteneur reste un utilisateur tout-puissant dans son monde. Nadia note : refus d'appliquer le moindre privilège." },
-            { "label": "Changer le mot de passe root dans l'image", "points": -5, "target": "s8", "feedback": "−5 — Le problème n'est pas le mot de passe, c'est l'identité : l'appli ne doit pas ÊTRE root, point." }
+            { "label": "Sceller la fenêtre et vider le troisième étage de tout ce qui ne sert plus au service du manoir : ce qui n'est pas utile au manoir d'aujourd'hui n'a rien à faire dans le manoir d'aujourd'hui", "points": 10, "target": "s8", "feedback": "+10 — Principe : après le chantier, on retire l'outillage — les outils qui ont servi à construire n'ont rien à faire dans le résultat fini. Chaque fenêtre condamnée est une entrée de fantôme en moins." },
+            { "label": "Laisser les outils au cas où : on repeindra bien une chambre un jour", "points": -5, "target": "s8", "feedback": "−5 — Un « au cas où » au troisième étage, et c'est la porte du fantôme. Ce qui ne sert pas au service du manoir d'aujourd'hui sert toujours quelqu'un d'autre — rarement vous." },
+            { "label": "Installer une alarme à la fenêtre pour être prévenu si elle s'ouvre", "points": -5, "target": "s8", "feedback": "−5 — Surveiller une entrée qui ne devrait pas exister : une alarme sur une fenêtre condamnée, c'est de la vigilance au service du superflu. Le Conseil des Guides n'aime que l'une des deux." }
           ]
         },
         "s8": {
-          "text": "Jour 3, 17h. Nadia ferme son ordinateur et résume : dépendances à jour, image multi-stage maigre, base minimale, utilisateur non-root, dépôt reconstruisible de zéro, plateforme entièrement décrite dans le compose.yml. Reste une question, la dernière, qu'elle pose en regardant Julie : « Votre base SQL est relancée par le pipeline chaque nuit. Où vivent les données ? »",
+          "text": "Jour de l'audit du Conseil des Guides. L'inspectrice Fleming passe le manoir au peigne fin : classeur des procédures à jour, ouverture maîtresse affichée, trousseaux par rôle, 22 portes au lieu de 47, fournisseurs vérifiés, troisième étage vide et scellé. Elle referme son carnet et vous demande : « Et le fantôme ? Il ne disparaît plus avec l'argenterie ? » Que répondez-vous ?",
           "options": [
-            { "label": "Dans un volume nommé, déclaré dans le compose.yml — le pipeline peut recréer le conteneur, les données restent", "points": 10, "target": "s9", "feedback": "+10 — La leçon du Livre II, versionnée dans le dépôt : le volume est déclaré dans le compose.yml, relu en revue de code, et testé par la destruction/recréation. Nadia sourit pour la première fois de l'audit." },
-            { "label": "Dans le conteneur : le pipeline ne le recrée jamais complètement", "points": -10, "target": "s9", "feedback": "−10 — « Il ne le recrée jamais » : trois mots qui déclenchent exactement le genre d'incident qu'un audit doit prévenir. Nadia fronce les sourcils." },
-            { "label": "Sur le poste de Julie, sauvegardé chaque soir", "points": -10, "target": "s9", "feedback": "−10 — Les données de production sur un poste de travail : c'est une piste dans le rapport d'audit, et pas dans la bonne colonne." }
+            { "label": "« Il n'a plus aucune porte à lui. Vendredi, il a rempli une carte de fidélité au café — il revient surtout pour le gâteau, désormais »", "points": 10, "target": "s9", "feedback": "+10 — Dernier principe, le plus satisfaisant : sans portes superflues, sans trousseau complet, sans dépendance à faveur, il ne reste plus rien à détourner. Le fantôme qui n'a plus de porte à ouvrir devient un client comme les autres." },
+            { "label": "« Pas encore attrapé, mais il n'a volé que deux cuillères depuis février »", "points": -5, "target": "s9", "feedback": "−5 — « Moins volé qu'avant » n'est pas une conclusion d'audit : le Conseil ne mesure pas les fantômes aux cuillères près, il regarde les portes qui restent ouvertes." },
+            { "label": "« On l'a vu dans la cave, on a changé la serrure de la cave »", "points": -5, "target": "s9", "feedback": "−5 — Une serrure de plus sur une porte qui devait être scellée depuis le début : le Conseil verra l'arbre, pas la forêt qu'il cherchait." }
           ]
         },
         "s9": {
           "ending": "win",
-          "text": "Vendredi, le rapport d'audit tombe : aucune réserve bloquante. La chaîne d'hôtels signe le contrat, et son service sécurité cite la plateforme Sardine en exemple interne. Le CTO imprime la première page et l'affiche au mur de la salle de pause. Le post-it, lui, a bel et bien disparu."
+          "text": "Le rapport du Conseil des Guides arrive une semaine plus tard : « Manoir des Kavanagh — saison ouverte sans réserve. Procédures exemplaires. » Et en post-scriptum, de la main de l'inspectrice Fleming : « Le fantôme a demandé si la carte de fidélité donnait droit au gâteau du vendredi. On lui a répondu oui. » Le manoir n'a jamais été aussi bien gardé — ni aussi fréquenté."
         }
       }
     }
