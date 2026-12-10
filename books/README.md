@@ -1,11 +1,12 @@
 # Les Katanomans — une suite de livres dont vous êtes le héros
 
-Trois livres-jeux à embranchements, en français, ancrés dans la vie réelle du
-développement logiciel : une agence web nantaise, une startup de réservation de
-tables, un audit sécurité avant un gros contrat. Chaque choix fait avancer
-l'histoire et rapporte ou coûte des cristaux (bonus/malus) ; la graduation finale
-dépend du score accumulé. Les concepts des katas Docker servent les objectifs de
-l'histoire — et l'ordre des réponses est mélangé à chaque partie.
+Trois livres-jeux à embranchements, en français, aux histoires complètement
+décorrélées des exemples des katas : une franchise de tacos mexicaine, un
+festival de musique breton, un manoir hanté irlandais. Seuls les **principes**
+des katas Docker migrent dans les histoires (recette figée, instance jetable,
+reproductibilité, persistance, orchestration, moindre privilège…) — chaque
+choix rapporte ou coûte des cristaux, et l'ordre des réponses est mélangé à
+chaque partie.
 
 ## 🎮 Version interactive
 
@@ -15,11 +16,11 @@ Le dossier [`web/`](web/) contient la version jouable :
 - [`web/engine.js`](web/engine.js) — le moteur du livre-jeu (graphe narratif, mélange des réponses, bonus/malus, graduation)
 - [`web/workflow.json`](web/workflow.json) — les 3 livres au format JSON
 
-| Livre | Katas couverts | Histoire |
+| Livre | Katas sources | Histoire |
 |---|---|---|
-| **I — Ça marche sur ma machine** | `000` → `003` | Chez Marée Studio, agence web : livrer une démo client vendredi alors que rien ne compile pareil, déployer sur le vieux serveur du client, accélérer le catalogue avec un cache — et survivre à l'image trouvée sur un forum |
-| **II — La nuit où la prod a tout oublié** | `004` → `007` | Chez Sardine, startup de réservation de tables : l'incident de garde à 2h du matin, la persistance des données, la conteneurisation de l'équipe, et la fin des commandes recopiées sur des post-it |
-| **III — L'audit** | `008`, `008bis`, `009` | Trois jours d'audit sécurité avant la signature avec une chaîne d'hôtels : compose, dépôt reconstruisible, dépendances, images maigres, moindre privilège |
+| **I — Les Tacos de Tata Rosa** | `000` → `003` | Douze food-trucks hérités, une recette à garder identique partout, une sauce qui ne doit rien emprunter, une ardoise plus rapide que le four, et des « sauces mystères » d'un vendeur inconnu. Principes : image/conteneur, build reproductible, autonomie (static), service d'arrière-plan et cache, images non vérifiées |
+| **II — Le Festival de Sainte-Ardoise** | `004` → `007` | Un orage, 300 bénévoles, un mode d'emploi à écrire avant que Gildas parte chercher des frites, une sculpture livrée sans son atelier, et un festival à remonter de zéro l'an prochain, sans vous. Principes : persistance, procédure écrite, multi-stage (atelier/œuvre), compose, noms stables, ordre de montage |
+| **III — Le Manoir des Kavanagh** | `008`, `008bis`, `009` | Un manoir hanté audité avant la saison touristique : 112 clés en circulation, un trousseau complet trop partagé, un fournisseur recommandé par le cousin d'un ami, et un fantôme qui finit par remplir une carte de fidélité. Principes : structure reconstruisible, procédure maîtresse, moindre privilège, surface d'attaque, dépendances vérifiées |
 
 Chaque livre est un parcours à embranchements d'une dizaine de sections :
 chaque choix oriente l'histoire, gagne des cristaux (bonne décision, jusqu'à
