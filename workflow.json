@@ -1,0 +1,389 @@
+{
+  "grades": [
+    { "min": 100, "label": "Maître DevOps du Cetacea", "emoji": "🏆" },
+    { "min": 75, "label": "Artisan Docker confirmé", "emoji": "🥈" },
+    { "min": 50, "label": "Apprenti prometteur", "emoji": "🥉" },
+    { "min": 0, "label": "Apprenti à retravailler — les katas t'attendent", "emoji": "⚓" }
+  ],
+  "books": [
+    {
+      "id": "tome-0",
+      "title": "Tome 0 — La Chambre des Images",
+      "kata": "000-starter-kit",
+      "intro": "Vous êtes Yaal, apprenti·e DevOps du vaisseau Cetacea. L'Intendante vous convoque dans la Chambre des Images : des milliers de cocons cristallins flottent dans la brume azurée. Chaque cocon est un modèle immuable ; celui que l'on active devient une instance vivante, isolée des autres.",
+      "steps": [
+        {
+          "text": "« Chaque cocon est un modèle immuable », explique l'Intendante. « Celui que tu actives devient une instance vivante et isolée. » Comment nomme-t-on, dans le vocabulaire Docker, le modèle — puis l'instance activée ?",
+          "options": [
+            { "label": "L'image pour le modèle, le conteneur pour l'instance", "correct": true, "points": 10, "feedback": "Exact. L'image est le modèle figé ; le conteneur est une instance exécutable de cette image. Plusieurs conteneurs peuvent naître de la même image et courent indépendamment." },
+            { "label": "Le conteneur pour le modèle, l'image pour l'instance", "correct": false, "feedback": "C'est inversé : le modèle immuable est l'image, l'instance vivante est le conteneur." },
+            { "label": "Une machine virtuelle et son hyperviseur", "correct": false, "feedback": "Non : un conteneur n'est pas une VM. Il ne contient pas d'OS complet, il réutilise le noyau de la machine hôte — d'où sa légèreté." }
+          ]
+        },
+        {
+          "text": "L'Intendante vous tend une dalle de pierre gravée d'une série d'instructions : FROM, RUN, COPY, CMD… Quel est ce texte qui décrit comment construire une image ?",
+          "options": [
+            { "label": "Un Dockerfile", "correct": true, "points": 10, "feedback": "Exact. Le Dockerfile est un script d'instructions qui automatise la construction d'une image : copier des fichiers, installer des logiciels, fixer des variables." },
+            { "label": "Un docker-compose.yml", "correct": false, "feedback": "Compose orchestre plusieurs conteneurs (image, ports, volumes…) ; il ne décrit pas la construction d'une image, il l'invoque via build:." },
+            { "label": "Un Makefile", "correct": false, "feedback": "Un Makefile automatise des commandes shell, pas la construction d'images — même si un projet peut en utiliser un pour appeler docker build." }
+          ]
+        },
+        {
+          "text": "Un marchand ambiant vous apostrophe : « Image exotique ! Pas chère ! » Où l'Intendante vous conseille-t-elle de chercher l'image officielle ubuntu, et avec quelle prudence ?",
+          "options": [
+            { "label": "Sur le Docker Hub, l'image officielle library/ubuntu — en se méfiant des images communautaires non vérifiées", "correct": true, "points": 10, "feedback": "Exact. Les images officielles portent la marque library. Les images communautaires peuvent contenir des malwares : vérifiez toujours la provenance." },
+            { "label": "Chez le marchand, sans vérifier : une image est une image", "correct": false, "feedback": "Danger : une image communautaire non vérifiée peut contenir un malware. Le Docker Hub héberge du meilleur comme du pire." },
+            { "label": "Nulle part : les images doivent toutes être construites à la main", "correct": false, "feedback": "Trop d'effort : les registres (Docker Hub, GitHub, Azure) existent précisément pour partager des images — dont les officielles." }
+          ]
+        }
+      ],
+      "ending": "Le cycle complet — Dockerfile → image → registre → conteneur — n'a plus de secret pour vous. La Chambre des Images vous sourit."
+    },
+    {
+      "id": "tome-1",
+      "title": "Tome 1 — La Boussole du Compilateur",
+      "kata": "001-hello-world",
+      "intro": "Un parchemin est épinglé sur la porte de votre cabine : un programme C qui n'attend qu'une chose — imprimer Hello, World! Le vieux Mekao, forgeron de binaires, accepte de vous aider.",
+      "steps": [
+        {
+          "text": "« Ce programme, pour le faire naître, il faut un compilateur », dit Mekao. « Ton camarade sous Windows compile avec cl, toi sous Linux avec gcc — et vos exécutables ne se ressemblent pas. » Quelle forge choisissez-vous pour compiler toujours pareil, quelle que soit votre machine ?",
+          "options": [
+            { "label": "L'image officielle GCC du Docker Hub, dans un conteneur", "correct": true, "points": 10, "feedback": "Exact. Le conteneur fournit un environnement isolé et identique partout : le GCC de l'image compile de la même façon sur toutes les machines." },
+            { "label": "Installer GCC directement sur le vaisseau", "correct": false, "feedback": "L'enfer des dépendances : le voisin installera une autre version, et votre forge ne reproduira plus les mêmes binaires." },
+            { "label": "Attendre qu'un exécutable universel existe", "correct": false, "feedback": "Il n'existe pas : chaque OS forge et consomme ses propres binaires. C'est l'environnement isolé du conteneur qui apporte la cohérence." }
+          ]
+        },
+        {
+          "text": "Dans votre terminal runique, quelle incantation compile le parchemin avec l'image GCC, en montant vos sources ?",
+          "code": "gcc -o hello main.c",
+          "options": [
+            { "label": "docker run --rm -v \"$PWD:/src\" -w /src gcc:latest gcc -o hello main.c", "correct": true, "points": 10, "feedback": "Exact. Les sources sont montées dans /src, le compilateur tourne dans le conteneur, et --rm nettoie le conteneur après usage. L'exécutable reste dans votre répertoire." },
+            { "label": "docker run gcc:latest", "correct": false, "feedback": "Le conteneur ne voit pas vos sources : sans montage de volume, le compilateur ne trouve pas main.c." },
+            { "label": "gcc -o hello main.c --container", "correct": false, "feedback": "Ce drapeau n'existe pas : Docker s'utilise via docker run, pas via une option magique du compilateur." }
+          ]
+        },
+        {
+          "text": "L'exécutable hello est né dans la forge du conteneur. Que faites-vous ?",
+          "options": [
+            { "label": "Je l'exécute : ./hello — et Hello, World! s'affiche", "correct": true, "points": 10, "feedback": "Exact. L'artisan teste son œuvre : compilé dans l'environnement du conteneur, le binaire se comporte de façon identique sur toutes les terres Linux." },
+            { "label": "Je l'archive sans le tester", "correct": false, "feedback": "Trois mois plus tard, l'archive refusera de tourner : l'artisan teste toujours son œuvre avant de la livrer." }
+          ]
+        }
+      ],
+      "ending": "Hello, World! scintille sur l'écran. Mekao hoche la tête : vous savez utiliser un binaire via Docker."
+    },
+    {
+      "id": "tome-2",
+      "title": "Tome 2 — Le Poids du Vide",
+      "kata": "002-from-scratch",
+      "intro": "Mekao vous confie une mission délicate : « Forge le conteneur le plus léger du vaisseau. Une image si pure qu'elle ne contient rien d'autre que ton programme. »",
+      "steps": [
+        {
+          "text": "Dans l'atelier, deux moules se font face : l'un épais et confortable, rempli d'un système entier ; l'autre est vide, étiqueté scratch. Quelle base choisissez-vous pour votre Dockerfile ?",
+          "options": [
+            { "label": "FROM scratch — l'image vide, sans système", "correct": true, "points": 10, "feedback": "Sage choix : l'image la plus légère qui soit. Mais votre exécutable devra porter tout seul ce dont il a besoin." },
+            { "label": "Une image de base habituelle, remplie de bibliothèques", "correct": false, "feedback": "Confortable, mais boursouflé : des centaines de moctets pour dire bonjour. Scratch existe pour ça." },
+            { "label": "FROM scratch est interdit, aucune image n'est vraiment vide", "correct": false, "feedback": "Si : scratch est une image officielle vide. Elle n'interdit rien — elle ne contient simplement rien." }
+          ]
+        },
+        {
+          "text": "Vous copiez dans l'image vide un binaire compilé avec gcc -o hello main.c. Le conteneur démarre… et meurt avec no such file or directory. Comment forger un binaire qui survit dans le vide ?",
+          "options": [
+            { "label": "gcc -o hello main.c -static", "correct": true, "points": 10, "feedback": "Exact. La compilation par défaut est dynamique : le binaire dépend de bibliothèques absentes de scratch. Le drapeau -static embarque tout : plus gros, mais autonome." },
+            { "label": "gcc -o hello main.c --tout-embarquer", "correct": false, "feedback": "Cette option n'existe pas — pas d'incantation inventée. Le bon drapeau est -static." },
+            { "label": "Recopier les bibliothèques du vaisseau dans scratch à la main", "correct": false, "feedback": "Réinventer la roue, fragile et fastidieux : le static linking fait exactement ce travail, proprement." }
+          ]
+        },
+        {
+          "text": "Le conteneur le plus léger du Cetacea tourne. Mekao pèse les deux moules sur sa balance de cristal. Que montre-t-elle ?",
+          "options": [
+            { "label": "L'image FROM scratch est minuscule : moins d'encombrement, moins de surface d'attaque, démarrage instantané", "correct": true, "points": 10, "feedback": "Exact. Quelques moctets contre des centaines : c'est tout l'intérêt du vide — à condition que le binaire soit statique et compilé pour la bonne architecture." },
+            { "label": "Les deux images pèsent pareil : le contenu du conteneur compte, pas l'image", "correct": false, "feedback": "L'image EST le contenu du conteneur : scratch ne contenant rien, elle est minuscule." },
+            { "label": "L'image pleine est plus rapide, donc meilleure", "correct": false, "feedback": "Plus lente à démarrer, plus grosse à tirer, plus exposée. Le vide gagne sur tous les plans ici." }
+          ]
+        }
+      ],
+      "ending": "La balance rend son verdict : le vide l'emporte. Vous maîtrisez scratch et la compilation statique."
+    },
+    {
+      "id": "tome-3",
+      "title": "Tome 3 — Les Clés de la Mémoire",
+      "kata": "003-run-redis-service",
+      "intro": "La Grande Bibliothécaire vous attend devant une porte scellée. « Derrière cette porte sommeille Redis, l'esprit de mémoire vive. Il garde des clés et des valeurs, et notre cache en a grand besoin. Réveille-le dans un conteneur, et écoute-le sur le port 1337. »",
+      "steps": [
+        {
+          "text": "Quelle incantation réveille l'esprit Redis en service d'arrière-plan, joignable depuis le vaisseau sur le port 1337 ?",
+          "options": [
+            { "label": "docker run -d -p 1337:6379 --name my-redis redis:alpine", "correct": true, "points": 10, "feedback": "Exact. -d le fait vivre en arrière-plan, -p 1337:6379 relie le port du vaisseau (1337) au port de l'esprit (6379), --name le nomme my-redis." },
+            { "label": "docker run redis", "correct": false, "feedback": "Sans -d ni -p : l'esprit occupe votre terminal, meurt à la fermeture de la fenêtre, et personne ne peut l'atteindre depuis le vaisseau." },
+            { "label": "docker pull redis puis rien d'autre", "correct": false, "feedback": "L'image est là, mais l'esprit dort : pull ne lance aucun service. Il faut run." }
+          ]
+        },
+        {
+          "text": "Le conteneur vit en arrière-plan. Comment lui parler ?",
+          "options": [
+            { "label": "docker exec -it my-redis redis-cli", "correct": true, "points": 10, "feedback": "Exact. exec ouvre une session interactive dans le conteneur my-redis, et redis-cli est l'interface de l'esprit." },
+            { "label": "En criant depuis le vaisseau : le conteneur entend tout", "correct": false, "feedback": "Les murmures ne traversent pas les cloisons de Docker : il faut exec pour entrer, ou un client parlant au port exposé." },
+            { "label": "En détruisant et relançant le conteneur à chaque question", "correct": false, "feedback": "Lourd et inutile : une session exec suffit pour dialoguer avec l'esprit vivant." }
+          ]
+        },
+        {
+          "text": "Face à l'esprit, vous tentez vos premières formules. Laquelle prouve que le cache répond ?",
+          "code": "SET kata:tome \"Les Katanomans\"\nGET kata:tome",
+          "options": [
+            { "label": "SET stocke la clé, GET la relit : \"Les Katanomans\" jaillit du néant", "correct": true, "points": 10, "feedback": "Exact. Redis en usage simple clé-valeur : SET écrit, GET lit. Le cache du Cetacea vit." },
+            { "label": "GET puis SET, dans cet ordre", "correct": false, "feedback": "On ne peut pas lire une clé qui n'existe pas encore : on écrit d'abord, on lit ensuite." },
+            { "label": "Aucune : Redis ne stocke rien par défaut", "correct": false, "feedback": "Redis est une base en mémoire : il stocke très bien — tant que le conteneur vit. (La persistance, c'est un autre tome.)" }
+          ]
+        }
+      ],
+      "ending": "Le cache du Cetacea vit dans son conteneur, joignable sur le port 1337. La Bibliothécaire sourit."
+    },
+    {
+      "id": "tome-4",
+      "title": "Tome 4 — La Mémoire Perdue",
+      "kata": "004-run-sqlsrv-service",
+      "intro": "Catastrophe : le grand livre de comptes du Cetacea, gardé par l'esprit SQL Edge, a perdu toutes ses pages. On a relancé le conteneur, et pouf, plus rien. L'Intendante grince des dents : pourquoi — et comment ne plus jamais perdre une page ?",
+      "steps": [
+        {
+          "text": "Pourquoi les données ont-elles disparu au redémarrage du conteneur ?",
+          "options": [
+            { "label": "Par défaut, les données d'un conteneur ne sont pas persistées", "correct": true, "points": 10, "feedback": "Exact. Tout ce qui s'écrit dans le système de fichiers du conteneur meurt avec lui. Pour survivre, il faut un volume." },
+            { "label": "L'esprit SQL est ventripotent et les a mangées", "correct": false, "feedback": "L'esprit SQL proteste avec dignité : le coupable est l'absence de persistance par défaut, pas son appétit." },
+            { "label": "Le conteneur a été mal nommé", "correct": false, "feedback": "Le nom n'y change rien : c'est la couche d'écriture du conteneur, éphémère, qui est en cause." }
+          ]
+        },
+        {
+          "text": "Deux remèdes existent. Premier service, sur le port 1433 : quelles options persistent les données dans un volume Docker nommé sqldata ?",
+          "options": [
+            { "label": "docker run -d -p 1433:1433 -v sqldata:/var/opt/mssql --name sql1 mcr.microsoft.com/azure-sql-edge", "correct": true, "points": 10, "feedback": "Exact. -v sqldata:/var/opt/mssql range les données de SQL Edge dans un volume nommé, géré par Docker, accessible seulement depuis Docker." },
+            { "label": "docker run -d -p 1433:1433 --name sql1 mcr.microsoft.com/azure-sql-edge", "correct": false, "feedback": "Aucun volume : à la mort du conteneur, les pages s'évaporent à nouveau." },
+            { "label": "Copier les fichiers dans le conteneur avec docker cp chaque soir", "correct": false, "feedback": "Rituel épuisant et fragile : le volume existe précisément pour éviter ça." }
+          ]
+        },
+        {
+          "text": "Second service, sur le port 1434 : la consigne exige cette fois un répertoire monté depuis l'hôte. Quelle différence avec le volume nommé ?",
+          "options": [
+            { "label": "-v /chemin/vers/rep:/var/opt/mssql monte un répertoire de l'hôte, visible et accessible depuis l'hôte lui-même", "correct": true, "points": 10, "feedback": "Exact. Le volume nommé vit dans la zone gérée par Docker ; le répertoire monté vit sur l'hôte, où vous pouvez le voir et le sauvegarder directement." },
+            { "label": "Aucune différence, les deux sont identiques", "correct": false, "feedback": "Même effet de persistance, mais pas la même demeure : zone Docker fermée contre système de fichiers de l'hôte, visible." },
+            { "label": "Le répertoire monté est plus rapide, donc meilleur pour SQL", "correct": false, "feedback": "La performance n'est pas la question ici : c'est l'emplacement et l'accessibilité des données qui changent." }
+          ]
+        },
+        {
+          "text": "L'épreuve du feu : vous inscrivez une page, détruisez les conteneurs, les relancez avec les mêmes options. Que constatez-vous ?",
+          "options": [
+            { "label": "Les pages sont toujours là : volume et montage ont survécu à la mort des conteneurs", "correct": true, "points": 10, "feedback": "Exact. Les données vivent hors des conteneurs. C'est tout l'art de la persistance Docker." },
+            { "label": "Tout a disparu, la persistance est un mythe", "correct": false, "feedback": "Seul ce qui vit DANS le conteneur disparaît. Ce qui vit dans le volume ou le répertoire monté lui, reste." },
+            { "label": "Il faut redéclarer les volumes dans un fichier à part", "correct": false, "feedback": "Relancer avec les mêmes options -v suffit : Docker retrouve le volume nommé ou le répertoire déjà peuplés." }
+          ]
+        }
+      ],
+      "ending": "Conteneurs repartis, pages préservées. L'Intendante raye votre nom du registre des suspect·es."
+    },
+    {
+      "id": "tome-5",
+      "title": "Tome 5 — Le Golem de Node",
+      "kata": "005-host-node-app",
+      "intro": "L'Archiviste dépose sur votre établi un app.js vivant — une petite application Node qui geint d'être captive d'une machine. « Façonne-lui un golem : un Dockerfile, une image, un conteneur. Et qu'il soit joignable depuis le vaisseau. »",
+      "steps": [
+        {
+          "text": "Première pierre du Dockerfile : par quoi commencez-vous, et pourquoi ?",
+          "options": [
+            { "label": "FROM node:20-slim — la version 20, variante slim, plus légère avec moins de dépendances", "correct": true, "points": 10, "feedback": "Exact. Les tags portent version et variante : slim est plus petite que l'image complète, idéale pour la production." },
+            { "label": "FROM ubuntu:20.04 puis installation manuelle de Node", "correct": false, "feedback": "Golem boursouflé : l'image officielle node fait déjà ce travail parfaitement." },
+            { "label": "FROM scratch, comme au tome 2", "correct": false, "feedback": "Node n'est pas un binaire statique : il lui faut son runtime. Scratch était bon pour un binaire C autonome, pas pour une app Node." }
+          ]
+        },
+        {
+          "text": "Deuxième et troisième pierres : faire entrer l'app dans le golem, puis lui ordonner de vivre. Quelles instructions ?",
+          "options": [
+            { "label": "WORKDIR /app, COPY app.js ., puis CMD [\"node\", \"app.js\"]", "correct": true, "points": 10, "feedback": "Exact. WORKDIR fixe la demeure, COPY amène l'app, CMD ordonne au golem de vivre au démarrage du conteneur." },
+            { "label": "RUN node app.js pour lancer l'app", "correct": false, "feedback": "RUN s'exécute à la CONSTRUCTION de l'image, pas au démarrage du conteneur : le golem naîtrait vide et immobile." },
+            { "label": "ADD puis CMD, sans WORKDIR", "correct": false, "feedback": "Sans WORKDIR, les fichiers atterrissent on ne sait où ; et ADD n'apporte rien que COPY ne fasse mieux ici." }
+          ]
+        },
+        {
+          "text": "Le golem respire dans son atelier. Comment le réveiller pour que le vaisseau entier puisse lui parler sur le port 3000 ?",
+          "options": [
+            { "label": "docker run -d -p 3000:3000 --name golem-node mon-image-node", "correct": true, "points": 10, "feedback": "Exact. -d pour vivre en arrière-plan, -p pour ouvrir le port au vaisseau. Retenez l'ordre des pierres : FROM, WORKDIR, COPY, CMD, puis run -p." },
+            { "label": "docker run -d --name golem-node mon-image-node", "correct": false, "feedback": "Sans -p, le port est muré à l'intérieur du conteneur : golem muet." },
+            { "label": "En ouvrant le port 3000 du pare-feu du vaisseau", "correct": false, "feedback": "Le problème n'est pas le pare-feu : c'est Docker qui doit publier le port du conteneur vers l'hôte avec -p." }
+          ]
+        }
+      ],
+      "ending": "L'application répond sur le port 3000. L'Archiviste frappe le golem du plat de la main : « Not bad, apprenti·e. »"
+    },
+    {
+      "id": "tome-6",
+      "title": "Tome 6 — Le Sceptre .NET",
+      "kata": "006-create-web-api",
+      "intro": "La Guilde des Orfèvres vous mène à l'atelier Visuel : sur l'établi repose un sceptre .NET 8.0 — une Web API toute neuve qui refuse de quitter l'atelier. « Donne-lui le support Docker, et fais-le en trois coups de burin : un Dockerfile à étages. »",
+      "steps": [
+        {
+          "text": "Dans l'atelier, comment ajoutez-vous le Dockerfile au projet ?",
+          "options": [
+            { "label": "Clic droit sur le projet → Add → Docker Support, et on laisse l'atelier générer le multi-stage", "correct": true, "points": 10, "feedback": "Exact. Visual Studio génère un Dockerfile multi-étages adapté au projet, en vous laissant choisir OS cible, distribution, projet et framework." },
+            { "label": "Un Dockerfile d'un seul bloc, avec le SDK complet dedans", "correct": false, "feedback": "Sceptre plombé : le SDK entier dans l'image finale, des centaines de moctets d'outils inutiles au runtime." },
+            { "label": "Un script de lancement .bat qui appelle dotnet run", "correct": false, "feedback": "Rien n'est conteneurisé ainsi : le support Docker passe par un Dockerfile." }
+          ]
+        },
+        {
+          "text": "Premier étage : FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS base. Deuxième : FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build. À quoi servent ces deux étages ?",
+          "options": [
+            { "label": "base est le socle d'exécution minimal ; build est l'atelier avec le SDK pour compiler et publier", "correct": true, "points": 10, "feedback": "Exact. Le runtime aspnet sert à faire tourner ; le SDK sert à construire. On construit lourd dans build, on livre léger depuis base." },
+            { "label": "Les deux étages sont fusionnés dans l'image finale", "correct": false, "feedback": "Non : chaque étage est indépendant, et l'image finale n'embarque que l'étage désigné — le SDK reste sur l'établi." },
+            { "label": "base compile et build exécute", "correct": false, "feedback": "Inversé : aspnet est le runtime seul, sdk contient les outils de compilation." }
+          ]
+        },
+        {
+          "text": "Pourquoi ce découpage en étages — socle d'un côté, atelier de l'autre ?",
+          "options": [
+            { "label": "L'image finale est plus petite : pas de SDK, pas de sources, seulement le nécessaire pour tourner", "correct": true, "points": 10, "feedback": "Exact. Construire lourd, livrer léger : taille, sécurité et vitesse de déploiement gagnent à chaque étage." },
+            { "label": "C'est une tradition de la Guilde, sans autre intérêt", "correct": false, "feedback": "La tradition a un intérêt bien concret : image finale plus petite, surface d'attaque réduite, déploiements plus rapides." },
+            { "label": "Le multi-stage est obligatoire, Docker refuse le reste", "correct": false, "feedback": "Il n'est pas obligatoire — simplement excellent. Un Dockerfile d'un seul bloc fonctionne, mais plombe l'image finale." }
+          ]
+        }
+      ],
+      "ending": "Le sceptre rayonne depuis son conteneur. La Guilde vous remet la lime d'argent : orfèvre DevOps, tu sais construire lourd et livrer léger."
+    },
+    {
+      "id": "tome-7",
+      "title": "Tome 7 — L'Orchestre Immobile",
+      "kata": "007-create-node-app-with-docker-compose",
+      "intro": "Le maître de chapelle déplie une partition à deux voix : une application Node et son esprit de mémoire Redis. « Deux musiciens, un pupitre unique. Écris la partition une bonne fois pour toutes. »",
+      "steps": [
+        {
+          "text": "Jusqu'ici, vous réveilliez les musiciens à la main, un docker run par voix. Comment écrire l'ensemble ?",
+          "options": [
+            { "label": "Un fichier docker-compose.yml qui décrit les services, puis docker compose up -d", "correct": true, "points": 10, "feedback": "Exact. Compose crée et démarre TOUS les services de la partition d'une seule commande — réseau inclus." },
+            { "label": "Un script Bash de dix lignes qui enchaîne les docker run", "correct": false, "feedback": "Chef de chœur épuisé : ordre à respecter, options à ressaisir, aucune garantie de cohérence entre deux machines." },
+            { "label": "Autant de terminaux ouverts que de musiciens", "correct": false, "feedback": "Ingérable : un seul down, un seul ps, une seule partition — voilà l'intérêt de Compose." }
+          ]
+        },
+        {
+          "text": "Dans la partition, à quel nom votre application Node joint-elle l'esprit Redis ?",
+          "options": [
+            { "label": "Au nom du service redis — Compose crée un réseau où les services se résolvent par leur nom", "correct": true, "points": 10, "feedback": "Exact. redis://redis:6379 : le nom du service est stable d'un lever de rideau à l'autre, contrairement aux adresses IP." },
+            { "label": "À localhost — tout est dans la même machine après tout", "correct": false, "feedback": "localhost, dans le conteneur de l'app, désigne le conteneur de l'app : on ne se parle pas à soi-même. Chaque service a son propre monde." },
+            { "label": "À une adresse IP codée en dur, trouvée à la main", "correct": false, "feedback": "Les IP changent à chaque lever de rideau ; le nom du service, lui, est stable." }
+          ]
+        },
+        {
+          "text": "Que fait depends_on dans la partition ?",
+          "options": [
+            { "label": "Il garantit que redis démarre avant app", "correct": true, "points": 10, "feedback": "Exact. depends_on impose l'ordre de démarrage — pour des garanties de santé, utilisez condition: service_healthy." },
+            { "label": "Il lie les cycles de vie : si redis meurt, app est tuée", "correct": false, "feedback": "Non : depends_on ne fait QUE l'ordre de démarrage, pas la surveillance de vie." },
+            { "label": "Il force les deux conteneurs à partager le même volume", "correct": false, "feedback": "Rien à voir : depends_on ne touche ni aux volumes ni aux réseaux, seulement à l'ordre." }
+          ]
+        }
+      ],
+      "ending": "Les deux voix s'élèvent ensemble. Le maître baisse sa baguette : un pupitre, un fichier, une commande — pour vingt musiciens si l'œuvre l'exige."
+    },
+    {
+      "id": "tome-8",
+      "title": "Tome 8 — Le Vase de Sothis",
+      "kata": "008-create-web-api-with-docker-compose",
+      "intro": "Le vase de Sothis, relique .NET, doit être exposé au vaisseau entier — mais par la partition Compose, pas à la main. Le tome 6 vous a appris le Dockerfile multi-étages ; le tome 7, la partition. Fusionnez les deux.",
+      "steps": [
+        {
+          "text": "Dans votre compose.yml, l'image du vase n'existe sur aucun registre : il faut la construire depuis le Dockerfile du projet. Quelle entrée ?",
+          "options": [
+            { "label": "build: . — Compose construira l'image depuis le Dockerfile du contexte", "correct": true, "points": 10, "feedback": "Exact. build: ne fait que construire ; image: ne fait que tirer une image existante." },
+            { "label": "image: sothis:latest, en espérant qu'elle existe quelque part", "correct": false, "feedback": "Vase introuvable dans les registres : image: ne construit rien." },
+            { "label": "dockerfile: . avec le chemin du Dockerfile", "correct": false, "feedback": "Presque — mais l'entrée s'appelle build: et désigne un contexte de build, pas un fichier direct." }
+          ]
+        },
+        {
+          "text": "Le vase écoute en interne sur le port 8080 (.NET 8) ; le vaisseau doit l'atteindre sur le port 3000. Quel mappage, et quel hôte pour joindre la base SQL du service db ?",
+          "options": [
+            { "label": "ports: \"3000:8080\", et la base est joignable au nom de service db", "correct": true, "points": 10, "feedback": "Exact. Mappage hôte:conteneur, et résolution par nom de service via le réseau Compose : Server=db dans la chaîne de connexion." },
+            { "label": "ports: \"8080:3000\", et la base joignable à localhost", "correct": false, "feedback": "Mappage inversé (hôte:conteneur !) et localhost désigne le conteneur du vase lui-même, pas la base." },
+            { "label": "Aucun port à publier : Compose publie tout automatiquement", "correct": false, "feedback": "Compose ne publie rien sans ports: — sans lui, le vase reste muré dans le réseau interne." }
+          ]
+        },
+        {
+          "text": "Comment dressez-vous le vase et sa base d'un seul geste ?",
+          "options": [
+            { "label": "docker compose up -d --build", "correct": true, "points": 10, "feedback": "Exact. Une commande : construction, réseau, ports, volumes, ordre de démarrage — tout le rituel." },
+            { "label": "docker build puis docker run, un par un, à la main", "correct": false, "feedback": "Ça fonctionne une fois. Mais aucune partition n'est gravée : rien de reproductible pour l'équipage suivant." },
+            { "label": "docker compose ps suffit pour tout démarrer", "correct": false, "feedback": "ps ne fait que regarder : c'est up qui construit et réveille l'orchestre." }
+          ]
+        }
+      ],
+      "ending": "Une visite à localhost:3000 le confirme : le vase de Sothis rayonne. Dockerfile multi-étages + partition Compose, la fusion est accomplie."
+    },
+    {
+      "id": "tome-8bis",
+      "title": "Tome 8 bis — L'Énigme du Ziggourat",
+      "kata": "008bis-dissociate-project-and-solution",
+      "intro": "Le ziggourat de la solution .NET s'effrite : le projet Web API doit déménager dans sa propre aile — sans briser la solution, ni le Dockerfile, ni le compose.yml.",
+      "steps": [
+        {
+          "text": "Première épreuve : déplacer le projet vers sa nouvelle aile. Que faites-vous dans Visual Studio une fois le dossier déplacé ?",
+          "options": [
+            { "label": "Retirer l'ancien lien (Remove), puis Add → Existing Project… depuis le nouvel emplacement", "correct": true, "points": 10, "feedback": "Exact. La solution pointe vers l'ancienne aile : on retire le lien mort, on rattache le projet existant à sa nouvelle adresse." },
+            { "label": "Copier le projet aux deux endroits, pour être sûr·e", "correct": false, "feedback": "Deux copies, deux vérités divergentes. Un projet n'a qu'une seule demeure." },
+            { "label": "Renommer l'ancien dossier en AncienAile_Backup_2 et espérer", "correct": false, "feedback": "Renommer ne corrige pas le lien : la solution cherche encore l'ancien chemin, désormais introuvable." }
+          ]
+        },
+        {
+          "text": "La prêtresse vous tend le .sln ouvert dans un éditeur de texte, avec son chemin relatif vers le .csproj. Que vérifiez-vous ?",
+          "options": [
+            { "label": "Que le chemin relatif du projet pointe vers le nouvel emplacement", "correct": true, "points": 10, "feedback": "Exact. Le .sln n'est qu'un fichier texte : le chemin doit rejoindre la nouvelle aile. Visual Studio le recoud souvent tout seul — mais on peut et on doit savoir vérifier à la main." },
+            { "label": "Rien : Visual Studio a toujours raison", "correct": false, "feedback": "Foi aveuglante : l'outil recoud le plus souvent le lien, pas toujours — et le .sln reste un simple fichier texte vérifiable." },
+            { "label": "Que le GUID du projet a changé", "correct": false, "feedback": "Le GUID n'a pas de raison de changer : c'est le chemin, pas l'identité du projet, qui déménage." }
+          ]
+        },
+        {
+          "text": "Le mur final : le Dockerfile et le compose.yml référencent l'ancien contexte de build. Que faites-vous ?",
+          "options": [
+            { "label": "J'ajuste le contexte build: du compose.yml et les chemins COPY du Dockerfile", "correct": true, "points": 10, "feedback": "Exact. Déplacer un projet, c'est recoudre TOUS les liens : .sln, Dockerfile, Compose. Rien ne se répare tout seul en DevOps." },
+            { "label": "J'attends : ils se répareront tout seuls", "correct": false, "feedback": "Les chemins d'origine pointent dans le vide : le build échouera avec fichier introuvable. Murmures dans les couloirs." },
+            { "label": "Je supprime le Dockerfile et je recommence de zéro", "correct": false, "feedback": "Martinet inutile : quelques chemins à recoudre suffisent, l'ouvrage reste bon." }
+          ]
+        }
+      ],
+      "ending": "Projet dans son aile, solution intacte, conteneurs dressés. La prêtresse grave votre nom dans la pierre du ziggourat."
+    },
+    {
+      "id": "tome-9",
+      "title": "Tome 9 — Les Murmures du Réseau",
+      "kata": "009-chroot-node-app-and-security",
+      "intro": "Des murmures rongent le réseau du Cetacea : une ombre glisse entre les conteneurs. Le Conseil vous mandate : auditez le golem de Node du tome 5, et rétorquez-le pour qu'aucune ombre ne puisse plus l'habiter.",
+      "steps": [
+        {
+          "text": "Première écoute : les dépendances de l'application murmurent. Que faites-vous ?",
+          "options": [
+            { "label": "Je les mets à jour et je traque les vulnérabilités connues (npm audit, mises à jour)", "correct": true, "points": 10, "feedback": "Exact. Une dépendance vulnérable, c'est une porte laissée ouverte : les attaquants murmurent dans les bibliothèques négligées." },
+            { "label": "Je les laisse telles quelles : elles fonctionnent", "correct": false, "feedback": "L'ombre a trouvé la porte. « Ça fonctionne » n'est pas un rempart." },
+            { "label": "Je supprime toutes les dépendances de l'app", "correct": false, "feedback": "Jeter l'eau du bain avec le golem : on met à jour et on scanne, on ne s'ampute pas." }
+          ]
+        },
+        {
+          "text": "Deuxième écoute : l'image elle-même. Comment traquer ses failles ?",
+          "options": [
+            { "label": "Un scan dédié — Trivy, Clair, ou le scan intégré de Docker", "correct": true, "points": 10, "feedback": "Exact. Les vulnérabilités connues sont cataloguées (CVE) ; les outils croisent ces catalogues avec les versions exactes de votre image." },
+            { "label": "Je lis le Dockerfile à voix basse et je conclus qu'il va bien", "correct": false, "feedback": "Confiance sans contrôle : une lecture à voix basse ne remplace pas un scan automatisé." },
+            { "label": "J'attends qu'un incident frappe pour découvrir les failles", "correct": false, "feedback": "Stratégie du pigeon : la CVE arrive toujours avant la honte, si on la cherche." }
+          ]
+        },
+        {
+          "text": "Troisième murmure : la base du golem est trop riche. Que choisissez-vous ?",
+          "options": [
+            { "label": "node:20-slim — une base minimale qui réduit la surface d'attaque", "correct": true, "points": 10, "feedback": "Exact. Moins de logiciels embarqués, moins de prises pour l'ombre. La surface d'attaque se réduit avec l'image." },
+            { "label": "node:20 complet — on ne sait jamais ce qu'il faudra plus tard", "correct": false, "feedback": "Plus une image embarque de logiciels, plus elle offre de prises à l'ombre." }
+          ]
+        },
+        {
+          "text": "Dernier murmure, le plus grave : dans le conteneur, l'application tourne en root. Si l'ombre prend l'app, elle prend la couronne. Que faites-vous ?",
+          "options": [
+            { "label": "USER node — un utilisateur dédié non-root, avec les droits sur ses seuls répertoires", "correct": true, "points": 10, "feedback": "Exact. Le multi-stage du Dockerfile nettoie le tailleur ; USER node lui retire la couronne. L'ombre ne trouve plus de prise." },
+            { "label": "Je laisse root : c'est plus simple pour les permissions", "correct": false, "feedback": "Root dans le conteneur, c'est la couronne offerte à quiconque franchit la porte. La simplicité ne justifie pas le risque." },
+            { "label": "Je retire le mot de passe de root dans l'image", "correct": false, "feedback": "Brutal et insuffisant : la bonne pratique est un utilisateur dédié, pas un root amputé." }
+          ]
+        }
+      ],
+      "ending": "Dépendances à jour, image scannée, base slim, multi-stage, utilisateur non-root : l'ombre glisse sur le golem réfigé et ne trouve plus aucune prise. Le réseau se tait."
+    }
+  ]
+}
