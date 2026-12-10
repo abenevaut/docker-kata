@@ -1,12 +1,10 @@
 # Les Katanomans — une suite de livres dont vous êtes le héros
 
-Trois livres-jeux à embranchements, en français, aux histoires complètement
-décorrélées des exemples des katas : une franchise de tacos mexicaine, un
-festival de musique breton, un manoir hanté irlandais. Seuls les **principes**
-des katas Docker migrent dans les histoires (recette figée, instance jetable,
-reproductibilité, persistance, orchestration, moindre privilège…) — chaque
-choix rapporte ou coûte des cristaux, et l'ordre des réponses est mélangé à
-chaque partie.
+Trois livres-jeux à embranchements, en français : des contextes applicatifs
+**différents de ceux des katas** (Go, Python, Java — pas Node ni .NET), mais des
+questions qui portent sur de **vraies commandes et décisions Docker** propres à
+chaque histoire. Chaque choix rapporte ou coûte des cristaux, l'ordre des
+réponses est mélangé à chaque partie, et la graduation finale dépend du score.
 
 ## 🎮 Version interactive
 
@@ -18,9 +16,14 @@ Le dossier [`web/`](web/) contient la version jouable :
 
 | Livre | Katas sources | Histoire |
 |---|---|---|
-| **I — Les Tacos de Tata Rosa** | `000` → `003` | Douze food-trucks hérités, une recette à garder identique partout, une sauce qui ne doit rien emprunter, une ardoise plus rapide que le four, et des « sauces mystères » d'un vendeur inconnu. Principes : image/conteneur, build reproductible, autonomie (static), service d'arrière-plan et cache, images non vérifiées |
-| **II — Le Festival de Sainte-Ardoise** | `004` → `007` | Un orage, 300 bénévoles, un mode d'emploi à écrire avant que Gildas parte chercher des frites, une sculpture livrée sans son atelier, et un festival à remonter de zéro l'an prochain, sans vous. Principes : persistance, procédure écrite, multi-stage (atelier/œuvre), compose, noms stables, ordre de montage |
-| **III — Le Manoir des Kavanagh** | `008`, `008bis`, `009` | Un manoir hanté audité avant la saison touristique : 112 clés en circulation, un trousseau complet trop partagé, un fournisseur recommandé par le cousin d'un ami, et un fantôme qui finit par remplir une carte de fidélité. Principes : structure reconstruisible, procédure maîtresse, moindre privilège, surface d'attaque, dépendances vérifiées |
+| **I — La Criée de Concarneau** | `000` → `003` | Une criée de poisson modernise sa prédiction des marées en Go, distribue un binaire dans une image `FROM scratch`, monte un cache Memcached pour les enchères — et survit à l'image d'un consultant venu d'un forum |
+| **II — La Nuit de la Coop Balise** | `004` → `007` | Une coopérative de coursiers à vélo, un incident PostgreSQL à 2h47, un Dockerfile FastAPI, un multi-stage Python, et la fin du mur de post-its grâce à Compose |
+| **III — L'Audit de Ciné Ravel** | `008`, `008bis`, `009` | Une chaîne de cinémas, une API Spring Boot, un investisseur et son auditeur : build dans le compose, chemins recousus après réorga du dépôt, dépendances à jour, image maigre multi-stage, `USER` non-root |
+
+Les concepts des katas sont bien là — `docker run -d -p`, `CMD` vs `RUN`, `EXPOSE`
+vs `-p`, volumes, multi-stage, noms de services, `USER` — mais appliqués à des
+situations qui n'existent que dans les livres, avec leurs propres ports, noms et
+paramètres.
 
 Chaque livre est un parcours à embranchements d'une dizaine de sections :
 chaque choix oriente l'histoire, gagne des cristaux (bonne décision, jusqu'à
