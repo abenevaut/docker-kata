@@ -1,11 +1,35 @@
 # Les Katanomans — une suite de livres dont vous êtes le héros
 
 Une série de livres-jeux en français, un par kata Docker du dépôt. Chaque aventure
-reprend le concept pédagogique du kata correspondant : les bons choix sont les
-bonnes commandes Docker, les mauvais choix mènent à des fins… instructives.
+reprend le concept pédagogique du kata correspondant : les bonnes réponses sont
+les bonnes commandes Docker, et chaque étape rapporte des points.
 
-Vous êtes **Yaal**, apprenti·e DevOps du vaisseau *Cetacea*. Relisez bien chaque
-paragraphe avant de choisir : aucun hasard là-dedans, que du `--help`.
+Vous êtes **Yaal**, apprenti·e DevOps du vaisseau *Cetacea*.
+
+## 🎮 Version interactive
+
+Le dossier [`web/`](web/) contient la version jouable :
+
+- [`web/index.html`](web/index.html) — la page unique, avec le thème intégré
+- [`web/engine.js`](web/engine.js) — le moteur du workflow (texte → réponses → points → graduation)
+- [`web/workflow.json`](web/workflow.json) — les 11 aventures au format JSON
+
+Chaque tome est un parcours guidé : une narration, une question par étape, des
+points pour la bonne réponse (avec une explication pédagogique en cas d'erreur),
+et une graduation finale selon le score — de « ⚓ Apprenti à retravailler » à
+« 🏆 Maître DevOps du Cetacea ».
+
+Comme le moteur charge `workflow.json` via `fetch`, servez le dossier `web/`
+plutôt que d'ouvrir le fichier directement, par exemple :
+
+```shell
+cd web
+python3 -m http.server 8000
+```
+
+puis ouvrez <http://localhost:8000>.
+
+## 📖 Version Markdown (source)
 
 | Livre | Kata inspiré | Concept travaillé |
 |---|---|---|
@@ -21,9 +45,5 @@ paragraphe avant de choisir : aucun hasard là-dedans, que du `--help`.
 | [Tome 8 bis — L'Énigme du Ziggourat](008bis-l-enigme-du-ziggourat.md) | `008bis-dissociate-project-and-solution` | Dissocier projet et solution |
 | [Tome 9 — Les Murmures du Réseau](009-les-murmures-du-reseau.md) | `009-chroot-node-app-and-security` | Sécurité, utilisateur non-root, scan |
 
-## Comment jouer
-
-- Commencez au **paragraphe 1** du tome choisi.
-- À la fin de chaque paragraphe, choisissez et rendez-vous au paragraphe indiqué.
-- Une *FIN* n'est jamais honteuse : elle vous explique quel concept Docker vous a trahi.
-- Les katas correspondants (dans les dossiers `000-` à `009-`) sont la solution de secours officielle.
+Les katas correspondants (dans les dossiers `000-` à `009-` du dépôt) restent
+la solution de secours officielle.

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les Katanomans — livres dont vous êtes le héros</title>
+<style>
+:root {
+  --bg: #0d1b2a; --panel: #13263c; --text: #e8eef5; --muted: #8fa5ba;
+  --accent: #3fb6c9; --win: #4cc57e; --lose: #e0635c; --border: #24405e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: Georgia, serif; background: var(--bg); color: var(--text);
+  line-height: 1.65;
+}
+header { text-align: center; padding: 1.5rem 1rem 0.5rem; }
+h1 { margin: 0.4rem 0 0.2rem; font-size: 1.6rem; letter-spacing: 0.02em; }
+.subtitle { color: var(--muted); margin: 0; font-style: italic; }
+.hud {
+  display: flex; justify-content: space-between; gap: 1rem;
+  font-family: system-ui, sans-serif; font-size: 0.85rem; color: var(--muted);
+  max-width: 42rem; margin: 0.8rem auto 0; padding: 0 1.25rem;
+}
+.hud strong { color: var(--accent); }
+main { max-width: 42rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; }
+.card {
+  background: var(--panel); border-radius: 10px; padding: 1.25rem 1.5rem;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+}
+.card + .card { margin-top: 1rem; }
+.kata-tag { color: var(--muted); font-style: italic; font-size: 0.9rem; margin: 0 0 0.8rem; }
+.intro { font-style: italic; }
+.step-text { margin: 0; }
+pre {
+  background: #0a1422; border: 1px solid var(--border); border-radius: 8px;
+  padding: 0.9rem 1rem; overflow-x: auto;
+}
+pre code { font-family: ui-monospace, Consolas, monospace; font-size: 0.85em; }
+#options { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 1.25rem; }
+button { font: inherit; }
+.choice {
+  text-align: left; background: #1b3350; color: var(--text);
+  border: 1px solid #2c4a70; border-radius: 8px; padding: 0.8rem 1rem;
+  cursor: pointer; transition: background 0.15s, transform 0.1s;
+}
+.choice:hover { background: #23436a; transform: translateX(4px); }
+.choice:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+.choice.rejected { border-color: var(--lose); opacity: 0.5; }
+.choice.continue { border-color: var(--accent); color: var(--accent); font-weight: bold; }
+.feedback {
+  margin: 1rem 0 0; padding: 0.75rem 1rem; border-radius: 8px;
+  font-family: system-ui, sans-serif; font-size: 0.95rem;
+}
+.feedback.right { background: rgba(76,197,126,0.15); border: 1px solid var(--win); color: var(--win); }
+.feedback.wrong { background: rgba(224,99,92,0.12); border: 1px solid var(--lose); color: var(--lose); }
+#ending {
+  display: flex; flex-direction: column; align-items: center; gap: 0.3rem;
+  text-align: center; margin-top: 1rem; padding: 1.25rem;
+  background: rgba(63,182,201,0.1); border: 1px solid var(--accent); border-radius: 10px;
+  font-family: system-ui, sans-serif;
+}
+#ending .emoji { font-size: 2.2rem; }
+#ending span:last-child { color: var(--muted); }
+#menu { display: flex; flex-direction: column; gap: 0.8rem; max-width: 46rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; }
+.book {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+  background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+  padding: 0.9rem 1.2rem; text-decoration: none; color: var(--text);
+  transition: border-color 0.15s, transform 0.1s;
+}
+.book:hover { border-color: var(--accent); transform: translateX(6px); }
+.book .num { color: var(--accent); font-family: system-ui, sans-serif; }
+.book .kata-ref { color: var(--muted); font-size: 0.85rem; font-style: italic; }
+.error { color: var(--lose); }
+[hidden] { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>⚓ Les Katanomans</h1>
+  <p class="subtitle">Une suite de livres dont vous êtes le héros, inspirée des katas Docker du vaisseau <em>Cetacea</em></p>
+  <p class="subtitle">Les bonnes réponses sont les bonnes commandes Docker — chaque étape rapporte des points.</p>
+</header>
+
+<div class="hud">
+  <span id="progress"></span>
+  <span id="score"></span>
+</div>
+
+<nav id="menu" aria-label="Bibliothèque des tomes"></nav>
+
+<main id="game" hidden>
+  <div class="card">
+    <h2 id="book-title"></h2>
+    <p class="kata-tag" id="book-kata"></p>
+    <p class="intro" id="intro"></p>
+  </div>
+  <div class="card">
+    <p class="step-text" id="step-text"></p>
+    <pre id="step-code" hidden><code></code></pre>
+    <div id="options"></div>
+    <div id="feedback" class="feedback" hidden></div>
+    <div id="ending" hidden></div>
+  </div>
+</main>
+
+<script src="engine.js"></script>
+</body>
+</html>
