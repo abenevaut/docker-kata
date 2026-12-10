@@ -63,6 +63,17 @@
     goto(book.start);
   }
 
+  function shuffle(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
+    }
+    return copy;
+  }
+
   function goto(id) {
     state.current = id;
     var sec = state.book.sections[id];
@@ -78,7 +89,7 @@
     if (sec.ending) {
       renderEnding(sec);
     } else {
-      sec.options.forEach(function (opt) {
+      shuffle(sec.options).forEach(function (opt) {
         var btn = h('button', 'choice', opt.label);
         btn.addEventListener('click', function () { choose(opt); });
         elOptions.appendChild(btn);

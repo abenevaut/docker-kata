@@ -2,263 +2,253 @@
   "books": [
     {
       "id": "livre-1",
-      "title": "Livre I — L'Éveil du Vaisseau",
+      "title": "Livre I — Ça marche sur ma machine",
       "katas": "000-starter-kit · 001-hello-world · 002-from-scratch · 003-run-redis-service",
-      "intro": "Vous êtes Yaal, apprenti·e DevOps du vaisseau-monde Cetacea. L'Intendante vous convoque dans la Chambre des Images : des cocons cristallins flottent dans la brume. Votre éveil commence ici — chaque choix compte, et les cristaux (vos points) se gagnent… ou se perdent.",
+      "intro": "Vous venez d'être embauché·e comme développeur·euse chez Marée Studio, une petite agence web de Nantes. Leur client, La Poissonnerie du Port, attend une démo vendredi d'une appli de calcul des tournées de livraison. Problème : personne n'arrive à compiler le projet de la même façon. Chaque décision compte — les cristaux sont votre capital de confiance auprès de l'équipe.",
       "start": "s1",
       "grades": [
-        { "min": 75, "label": "L'Intendante vous confie la Chambre des Images", "emoji": "🏆" },
-        { "min": 45, "label": "Apprenti·e prometteur — l'éveil est bien amorcé", "emoji": "🥈" },
-        { "min": 15, "label": "Apprenti·e chancelant·e — les concepts murmurent encore", "emoji": "🥉" },
-        { "min": -999, "label": "Le vaisseau hésite à vous ouvrir ses portes…", "emoji": "⚓" }
+        { "min": 60, "label": "Alex vous propose de mener la démo vendredi", "emoji": "🏆" },
+        { "min": 35, "label": "L'équipe vous fait confiance — la démo passera", "emoji": "🥈" },
+        { "min": 10, "label": "Vous tenez la barre, mais Alex garde un œil sur vous", "emoji": "🥉" },
+        { "min": -999, "label": "Alex repart sur son vieux laptop… et son GCC d'origine", "emoji": "⚓" }
       ],
       "sections": {
         "s1": {
-          "text": "L'Intendante vous tend une dalle de pierre gravée d'une suite d'instructions : FROM, RUN, COPY, CMD… « Voici comment naît une image », dit-elle. Derrière vous, un marchand ambiant chuchote : « Image exotique, prête à l'emploi, pas chère… » Que faites-vous ?",
+          "text": "Premier jour. Alex, le lead dev, vous tend un dossier : « Notre outil de calcul des tournées est écrit en C. Il compile parfaitement sur mon laptop… et nulle part ailleurs. Chaque machine du bureau a une version différente du compilateur et des bibliothèques. La démo client est vendredi. » Que proposez-vous ?",
           "options": [
-            { "label": "Étudier la dalle : un Dockerfile, la recette officielle pour bâtir une image", "points": 10, "target": "s2", "feedback": "+10 — Bien vu. Le Dockerfile est la série d'instructions qui construit une image : copier, installer, configurer." },
-            { "label": "Acheter l'image du marchand, gain de temps", "points": -10, "target": "s2", "feedback": "−10 — Les images communautaires non vérifiées peuvent cacher des malwares. L'Intendante fronce les sourcils : ce préjudice vous coûtera des cristaux." }
+            { "label": "Installer exactement la même version de GCC sur toutes les machines du bureau, à la main", "points": -5, "target": "s2", "feedback": "−5 — Alex a déjà essayé : deux semaines plus tard, une mise à jour système a tout recassé. L'enfer des dépendances ne se règle pas à la main." },
+            { "label": "Compiler dans un conteneur basé sur l'image officielle GCC : le même environnement de build partout", "points": 10, "target": "s2", "feedback": "+10 — Alex s'illumine : une image Docker, c'est le même compilateur et les mêmes bibliothèques sur tous les postes. Le problème « ça marche sur ma machine » disparaît." },
+            { "label": "Acheter à tout le monde le même modèle de laptop", "points": -10, "target": "s2", "feedback": "−10 — Coûteux, lent… et le problème n'est pas le matériel, c'est l'environnement logiciel. Alex sourit jaune." }
           ]
         },
         "s2": {
-          "text": "« Maintenant, anime », ordonne l'Intendante. Le cocon que vous touchez doit devenir une instance vivante et isolée. Comment procédez-vous ?",
+          "text": "Le conteneur GCC est adopté. Sur votre machine, vous tapez la commande de build. Alex passe derrière vous et regarde votre écran. Quelle commande lui montrez-vous ?",
           "options": [
-            { "label": "Activer l'image : un conteneur naît, instance vivante du modèle", "points": 10, "target": "s3", "feedback": "+10 — Image = modèle immuable, conteneur = instance exécutable. Le cocon s'ouvre dans une gerbe de lumière." },
-            { "label": "Lancer une machine virtuelle complète, avec son propre OS", "points": -5, "target": "s3", "feedback": "−5 — Lourd et déloyal : un conteneur réutilise le noyau de l'hôte, il n'embarque pas d'OS complet. L'Intendante soupire." }
+            { "label": "docker run --rm -v \"$PWD:/src\" -w /src gcc:13 gcc -o tournees main.c", "points": 10, "target": "s3", "feedback": "+10 — Les sources sont montées dans /src, le conteneur compile avec le GCC de l'image, et --rm nettoie après usage. L'exécutable atterrit dans votre dossier, identique sur toutes les machines." },
+            { "label": "docker run gcc:13", "points": -5, "target": "s3", "feedback": "−5 — Sans montage de volume, le conteneur ne voit pas vos sources : il ne trouve pas main.c. Alex pointe le --rm manquant du doigt." },
+            { "label": "gcc -o tournees main.c --container", "points": -5, "target": "s3", "feedback": "−5 — Ce drapeau n'existe pas : on passe par docker run, pas par une option magique du compilateur." }
           ]
         },
         "s3": {
-          "text": "Un parchemin est épinglé sur votre cabine : un programme C qui doit imprimer Hello, World! — mais chaque forge du vaisseau compile différemment. Le vieux Mekao propose deux voies.",
+          "text": "Mercredi, nouveau rebondissement : le client veut aussi faire tourner l'outil sur un vieux serveur Linux minimaliste posé à l'arrière-boutique de la poissonnerie. Alex grimace : « Il n'y a rien installé dessus. Et je ne veux pas y casser quoi que ce soit. » Que faites-vous ?",
           "options": [
-            { "label": "Forger avec l'image officielle GCC du Docker Hub, dans un conteneur", "points": 10, "target": "s4", "feedback": "+10 — Environnement isolé, identique sur toutes les machines : la forge du conteneur ne connaît pas les frontières." },
-            { "label": "Installer GCC directement sur le vaisseau", "points": -5, "target": "s4", "feedback": "−5 — L'enfer des dépendances guette : le voisin installera une autre version, et votre forge ne reproduira plus jamais pareil." }
+            { "label": "Compiler en statique (gcc -static) et livrer le binaire dans une image FROM scratch : rien d'autre que votre programme", "points": 10, "target": "s4", "feedback": "+10 — La compilation statique embarque toutes les bibliothèques dans le binaire ; l'image scratch ne contient que lui. Quelques mégaoctets, aucun risque pour le serveur du client." },
+            { "label": "Installer Ubuntu complet sur le serveur du client, avec tous les outils", "points": -5, "target": "s4", "feedback": "−5 — Le client n'a pas demandé un nouvel OS : vous risquez de casser ce serveur qui fait déjà tourner sa caisse." },
+            { "label": "Recopier à la main les bibliothèques manquantes sur le serveur, une par une", "points": -5, "target": "s4", "feedback": "−5 — Fastidieux et fragile : le static linking fait exactement ce travail, proprement et de façon reproductible." }
           ]
         },
         "s4": {
-          "text": "Mekao relève le pari : « Forge le conteneur le plus léger du vaisseau. Une image FROM scratch — le vide absolu. Ton exécutable devra tout porter seul. » Quelle compilation ?",
+          "text": "Jeudi soir, veille de la démo. Léa, la stagiaire, a voulu aider : elle a reconstruit l'image du serveur… mais avec un binaire compilé SANS -static, lié dynamiquement. Vendredi matin, test sur le serveur de la poissonnerie. Que se passe-t-il ?",
           "options": [
-            { "label": "gcc -o hello main.c -static — embarquer toutes les bibliothèques", "points": 10, "target": "s5", "feedback": "+10 — La liaison statique rend le binaire autonome : plus gros, mais capable de vivre dans le vide." },
-            { "label": "gcc -o hello main.c, comme d'habitude — lié dynamiquement", "points": -5, "target": "s5", "feedback": "−5 — Mekao secoue la tête : le binaire dynamique dépend de bibliothèques absentes du vide. Risque d'accident…" }
+            { "label": "Le conteneur crashe au démarrage : no such file or directory — les bibliothèques dynamiques n'existent pas dans l'image vide", "points": 5, "target": "s5", "feedback": "+5 — Bon diagnostic : dans FROM scratch, il n'y a rien auquel se lier. Un binaire dynamique ne peut pas démarrer. Heureusement, il reste deux heures avant la démo." },
+            { "label": "Tout fonctionne : Docker corrige automatiquement les bibliothèques manquantes", "points": -10, "target": "s5", "feedback": "−10 — Docker ne crée rien : l'image vide reste vide. Le crash est là, et il faut le comprendre vite — la démo est dans deux heures." },
+            { "label": "C'est la faute du serveur du client, réclamer un plus récent", "points": -5, "target": "s5", "feedback": "−5 — Chercher une excuse matérielle à un problème logiciel vous coûte du temps précieux : le diagnostic, c'est la liaison dynamique dans une image vide." }
           ]
         },
         "s5": {
-          "text": "Le conteneur démarre dans le vide… que se passe-t-il ?",
+          "text": "Vous corrigez dans la foulée : recompilation avec -static, rebuild de l'image, le serveur de la poissonnerie fait enfin tourner l'outil. Mais Alex revient avec un dernier problème : « L'affichage du catalogue de la démo met trois secondes à charger — la base est relancée à chaque rafraîchissement. Le client va trouver ça lent. » Que proposez-vous ?",
           "options": [
-            { "label": "Le binaire statique s'exécute : Hello, World! rayonne depuis l'image la plus légère du vaisseau", "points": 10, "target": "s6", "feedback": "+10 — Quelques moctets contre des centaines : le vide l'emporte. Mekao sourit pour la première fois." },
-            { "label": "Le binaire dynamique s'effondre : no such file or directory", "points": 0, "target": "s6", "feedback": "Le conteneur meurt en silence : dans scratch, sans bibliothèques, un binaire dynamique ne trouve rien à quoi se lier. Mekao note soigneusement l'échec — et la leçon." }
+            { "label": "Ralentir la démo en ne cliquant qu'une fois, pour que ça passe inaperçu", "points": -10, "target": "s6", "feedback": "−10 — Camoufler un problème technique pendant une démo client : ça finit toujours par se voir. Alex ne validera jamais ça." },
+            { "label": "Mettre le catalogue en cache dans Redis, lancé en conteneur : docker run -d -p 6379:6379 --name cache-catalogue redis:alpine", "points": 10, "target": "s6", "feedback": "+10 — Un cache en mémoire clé-valeur, lancé en service d'arrière-plan (-d), exposé sur son port. Trois secondes vont tomber à quelques millisecondes." },
+            { "label": "Demander au client d'acheter un serveur plus puissant", "points": -5, "target": "s6", "feedback": "−5 — Le problème n'est pas la puissance : c'est le recalcul à chaque affichage. Un cache règle ça pour quelques dizaines de kilooctets de RAM." }
           ]
         },
         "s6": {
-          "text": "La Grande Bibliothécaire vous tire par la manche : « Derrière cette porte sommeille Redis, l'esprit de mémoire vive. Réveille-le dans un conteneur, en service d'arrière-plan, joignable sur le port 1337. » Quelle incantation ?",
+          "text": "Le conteneur Redis tourne en arrière-plan. Reste à prouver que le cache répond, avant que le client n'arrive dans une heure. Comment testez-vous ?",
           "options": [
-            { "label": "docker run -d -p 1337:6379 --name my-redis redis:alpine", "points": 10, "target": "s7", "feedback": "+10 — -d pour vivre en arrière-plan, -p 1337:6379 pour relier le port du vaisseau à celui de l'esprit. La porte s'entrouvre." },
-            { "label": "docker run redis, dans un terminal occupé", "points": -5, "target": "s7", "feedback": "−5 — Sans -d ni -p : l'esprit occupe votre terminal, meurt à la fermeture de la fenêtre, et personne ne peut l'atteindre." }
+            { "label": "docker exec -it cache-catalogue redis-cli, puis SET demo:catalogue ok / GET demo:catalogue", "points": 10, "target": "s7", "feedback": "+10 — exec ouvre une session dans le conteneur, SET écrit une clé de test, GET la relit : le cache répond en une milliseconde. L'affichage du catalogue passera à la vitesse de l'éclair." },
+            { "label": "Redémarrer le conteneur Redis et espérer que le catalogue se mette en cache tout seul", "points": -5, "target": "s7", "feedback": "−5 — Un cache ne fait rien tout seul : c'est l'application qui doit lui parler. Un test manuel avec redis-cli prouve que la voie est libre." },
+            { "label": "Attendre la démo pour voir en conditions réelles", "points": -5, "target": "s7", "feedback": "−5 — Tester en direct devant le client, c'est le meilleur moyen de découvrir un problème devant lui. Toujours vérifier avant." }
           ]
         },
         "s7": {
-          "text": "Le conteneur vit en arrière-plan. Comment lui parler ?",
+          "text": "Une heure avant la démo, Léa revient, gênée : « Pour la comm', j'ai chargé une image de fond d'écran trouvée sur un forum… Je l'ai construite avec un Dockerfile du même forum. » Alex blêmit. Que faites-vous ?",
           "options": [
-            { "label": "docker exec -it my-redis redis-cli", "points": 10, "target": "s8", "feedback": "+10 — exec ouvre une session interactive dans le conteneur : vous voilà face à l'esprit de mémoire." },
-            { "label": "Crier depuis le vaisseau, l'esprit finira bien par entendre", "points": -5, "target": "s8", "feedback": "−5 — Les murmures ne traversent pas les cloisons de Docker. La Bibliothécaire vous pousse vers le cristal de connexion." }
+            { "label": "Scanner l'image avec le scan intégré de Docker (ou Trivy), et la remplacer par une image officielle vérifiée", "points": 15, "target": "s8", "feedback": "+15 — Le scan révèle une couche suspecte. Image purgée, remplacée par une source officielle : la démo aura bien lieu, sans cadeau empoisonné pour le client." },
+            { "label": "La garder : le forum avait beaucoup de téléchargements positifs", "points": -15, "target": "s8", "feedback": "−15 — La popularité d'un forum n'est pas un contrôle de sécurité. L'image embarque un script douteux — Alex le découvre à la démo, devant le client. Très mauvais pour la réputation de l'agence." },
+            { "label": "L'utiliser, mais seulement pour la démo, et l'auditer ensuite", "points": -5, "target": "s8", "feedback": "−5 — « Après » rime souvent avec « jamais » : ce qui part en démo finit en production. Scanner maintenant coûte deux minutes." }
           ]
         },
         "s8": {
-          "text": "Face à l'esprit, vous éprouvez le cache. Quelle formule prouve qu'il répond ?",
-          "options": [
-            { "label": "SET kata:hero \"Yaal\" puis GET kata:hero — la clé jaillit du néant", "points": 10, "target": "s9", "feedback": "+10 — SET écrit, GET lit : le cache du Cetacea vit. La Bibliothécaire note votre nom dans son registre." },
-            { "label": "GET puis SET, dans cet ordre", "points": -5, "target": "s9", "feedback": "−5 — On ne lit pas une clé qui n'existe pas encore : l'esprit renvoie nil et vous dévisage avec dédain." }
-          ]
-        },
-        "s9": {
-          "text": "L'alarme retentit : l'image du marchand, achetée en début d'aventure, rôde toujours dans les couloirs du vaisseau. L'Intendante exige une décision immédiate.",
-          "options": [
-            { "label": "Scanner l'image suspecte avec le rituel Trivy, et la purger des registres", "points": 15, "target": "s10", "feedback": "+15 — Le scan révèle une porte dérobée cachée dans une couche obscure. L'image est purgée, l'équipage applaudit votre prudence." },
-            { "label": "La déployer quand même — après tout, personne n'a rien signalé", "points": -15, "target": "s10", "feedback": "−15 — L'ombre s'installe dans les couloirs du vaisseau. Des cristaux disparaissent des cales… et votre réputation avec eux." },
-            { "label": "Attendre le prochain koroc d'inspection pour trancher", "points": -5, "target": "s10", "feedback": "−5 — L'Intendante grince des dents : en sécurité, attendre, c'est déjà céder du terrain." }
-          ]
-        },
-        "s10": {
           "ending": "win",
-          "text": "La Chambre des Images s'illumine. Le cycle complet — Dockerfile → image → conteneur → service → persistance du cache — s'accomplit sous vos yeux. L'Intendante prononce les mots que tout·e apprenti·e attend : « Le vaisseau te reconnaît, Yaal. »"
+          "text": "15h00. Le patron de la poissonnerie regarde l'appli calculer ses tournées en une seconde, le catalogue s'afficher instantanément, et l'outil tourner sur son vieux serveur d'arrière-boutique sans rien casser. Alex vous tape sur l'épaule : « La semaine prochaine, on s'attaque à la mise en prod. » Le contrat tombe le lundi suivant."
         }
       }
     },
     {
       "id": "livre-2",
-      "title": "Livre II — La Forge des Golems",
+      "title": "Livre II — La nuit où la prod a tout oublié",
       "katas": "004-run-sqlsrv-service · 005-host-node-app · 006-create-web-api · 007-create-node-app-with-docker-compose",
-      "intro": "Le grand livre de comptes du Cetacea a perdu toutes ses pages ; l'esprit SQL Edge a tout oublié. Puis l'Archiviste exigera un golem, la Guilde des Orfèvres un sceptre, et le maître de chapelle un orchestre. Quatre épreuves, une seule forge : la vôtre.",
+      "intro": "Six mois plus tard. Vous travaillez maintenant chez Sardine, une startup de réservation de tables pour les restaurants du Vieux-Port. L'appli cartonne un vendredi soir… jusqu'à ce que la base de données des réservations se vide toute seule à 2h du matin. Vous êtes de garde. Les réservations des clients s'évaporent — et les restorerateurs appellent.",
       "start": "s1",
       "grades": [
-        { "min": 75, "label": "Maître forgeron du Cetacea", "emoji": "🏆" },
-        { "min": 45, "label": "Forgeron·ne confirmé·e — la forge chante bien", "emoji": "🥈" },
-        { "min": 15, "label": "Apprenti·e à la main sûre… parfois", "emoji": "🥉" },
-        { "min": -999, "label": "Les golems demandent un autre artisan", "emoji": "⚓" }
+        { "min": 75, "label": "Le CTO vous confie la plateforme de prod", "emoji": "🏆" },
+        { "min": 45, "label": "Garde réussie — l'équipe vous doit une bière", "emoji": "🥈" },
+        { "min": 15, "label": "L'incident est clos, mais l'équipe a eu chaud", "emoji": "🥉" },
+        { "min": -999, "label": "Le CTO repasse en mode firefighting ce week-end…", "emoji": "⚓" }
       ],
       "sections": {
         "s1": {
-          "text": "Catastrophe : le grand livre de comptes, gardé par l'esprit SQL Edge, est vierge. On a relancé le conteneur, et pouf, plus rien. L'Intendante grince des dents : pourquoi les données ont-elles disparu ?",
+          "text": "2h07. Le téléphone sonne : un restaurateur hurle que toutes ses réservations du samedi ont disparu. Vous consultez les logs : le conteneur de la base a redémarré à 1h58 (manque de mémoire), et… il est revenu vide. Pourquoi les données ont-elles disparu ?",
           "options": [
-            { "label": "Par défaut, les données d'un conteneur ne sont pas persistées", "points": 10, "target": "s2", "feedback": "+10 — Juste : tout ce qui s'écrit dans le système de fichiers du conteneur meurt avec lui. La leçon est gravée." },
-            { "label": "L'esprit SQL est ventripotent et les a mangées", "points": -5, "target": "s2", "feedback": "−5 — L'esprit proteste avec dignité. Le coupable est l'absence de volume, pas son appétit." }
+            { "label": "La base a un bug : elle efface tout à chaque redémarrage", "points": -5, "target": "s2", "feedback": "−5 — La base n'a aucun bug : elle écrit juste dans le système de fichiers de son conteneur — qui est éphémère par défaut. Ce qui meurt avec le conteneur, c'est tout ce qui y a été écrit." },
+            { "label": "Par défaut, les données d'un conteneur ne sont pas persistées : un redémarrage complet (re-création) perd tout ce qui n'est pas dans un volume", "points": 10, "target": "s2", "feedback": "+10 — Exact. Le conteneur a été recréé par l'orchestrateur, avec un système de fichiers neuf. Sans volume, aucune donnée ne survit. L'incident est diagnostiqué à 2h15." }
           ]
         },
         "s2": {
-          "text": "Deux remèdes s'offrent à vous pour la première gardienne, sur le port 1433. Que choisissez-vous ?",
+          "text": "2h20. Il faut restaurer le service ET garantir que ça n'arrive plus. Comment relancez-vous la base des réservations ?",
           "options": [
-            { "label": "docker run -d -p 1433:1433 -v sqldata:/var/opt/mssql --name sql1 mcr.microsoft.com/azure-sql-edge", "points": 10, "target": "s3", "feedback": "+10 — Le volume nommé sqldata range les données dans la zone gérée par Docker : elles survivront au conteneur." },
-            { "label": "docker run -d -p 1433:1433 --name sql1 mcr.microsoft.com/azure-sql-edge — sans volume, on verra", "points": -5, "target": "s3", "feedback": "−5 — Sans volume, rien ne survit. L'Intendante note déjà la prochaine catastrophe dans son carnet." }
+            { "label": "docker run -d -p 1433:1433 -v sardine-sql:/var/opt/mssql --name sql-resa mcr.microsoft.com/azure-sql-edge", "points": 10, "target": "s3", "feedback": "+10 — Le volume nommé sardine-sql range les données dans la zone gérée par Docker : au prochain redémarrage — ou à la prochaine recréation — les réservations seront toujours là." },
+            { "label": "docker run -d -p 1433:1433 --name sql-resa mcr.microsoft.com/azure-sql-edge, et on recréera les données perdues", "points": -5, "target": "s3", "feedback": "−5 — Recréer les données à la main à 2h du matin, c'est une nuit blanche… et le même crash la nuit suivante. Sans volume, rien ne change." },
+            { "label": "Faire une sauvegarde du conteneur avec docker cp toutes les heures", "points": -5, "target": "s3", "feedback": "−5 — Un rituel de sauvegarde manuel à heure fixe, tenu par un humain fatigué : c'est exactement le genre de solution qui lâche un vendredi soir. Le volume existe pour ça." }
           ]
         },
         "s3": {
-          "text": "Épreuve du feu : vous inscrivez une page dans le livre, détruisez le conteneur, puis le relancez avec les mêmes options. Que constatez-vous ?",
+          "text": "3h00. La base est relancée avec son volume, la dernière sauvegarde du soir est restaurée : la plupart des réservations sont de retour. Le CTO, réveillé par l'incident, pose une question qui fâche : « Et si ça re-crash, on re-perd tout ? » Que répondez-vous ?",
           "options": [
-            { "label": "Avec le volume sqldata, la page a survécu à la mort du conteneur", "points": 10, "target": "s4", "feedback": "+10 — Les données vivent hors du conteneur : l'art de la persistance Docker n'a plus de secret pour vous. L'Intendante raye votre nom du registre des suspect·es." },
-            { "label": "Sans volume, tout s'évapore à nouveau — la catastrophe se répète", "points": 0, "target": "s4", "feedback": "Le conteneur repart, la page s'évapore : ce qui vit DANS le conteneur meurt avec lui. Leçon coûteuse, mais leçon." }
+            { "label": "Non : maintenant, les données vivent dans le volume sardine-sql, hors du conteneur — recréer le conteneur ne les effacera plus", "points": 10, "target": "s4", "feedback": "+10 — C'est toute la différence entre conteneur (jetable) et volume (durable). Vous pouvez détruire et recréer le conteneur à volonté : les réservations restent." },
+            { "label": "Si, probablement — on ne peut rien garantir avant une refonte complète", "points": -5, "target": "s4", "feedback": "−5 — Trop pessimiste : le volume résout précisément ça. Savoir expliquer ce qui est désormais garanti fait partie du métier." },
+            { "label": "On saura vendredi prochain, en conditions réelles", "points": -5, "target": "s4", "feedback": "−5 — « On saura en production » n'est pas une réponse d'ingénieur : un test de destruction/recréation du conteneur le prouve en deux minutes." }
           ]
         },
         "s4": {
-          "text": "L'Archiviste dépose un app.js vivant sur votre établi. « Façonne-lui un golem : Dockerfile, image, conteneur — joignable depuis le vaisseau. » Première pierre ?",
+          "text": "Lundi, réunion post-incident. L'équipe décide de conteneuriser aussi l'appli de réservation (celle qui tourne encore à la main sur le serveur du bureau, et que personne n'ose toucher). Karim, le dev principal, écrit le Dockerfile. Première ligne ?",
           "options": [
-            { "label": "FROM node:20-slim — version 20, variante slim, légère et sobre", "points": 10, "target": "s5", "feedback": "+10 — Les tags portent version et variante : slim embarque moins, pèse moins, expose moins. Parfait socle de golem." },
-            { "label": "FROM ubuntu:20.04, puis installer Node à la main", "points": -5, "target": "s5", "feedback": "−5 — Golem boursouflé : l'image officielle node fait déjà ce travail parfaitement." }
+            { "label": "FROM node:20-slim — version fixée, variante légère", "points": 10, "target": "s5", "feedback": "+10 — Tag précis (pas de latest), variante slim : image plus petite, moins de dépendances à maintenir, base connue de toute l'équipe." },
+            { "label": "FROM ubuntu:latest, et installer Node à la main dans le Dockerfile", "points": -5, "target": "s5", "feedback": "−5 — Réinventer l'image officielle node à chaque build : plus long, plus fragile, et latest finira par tout casser un matin sans prévenir." },
+            { "label": "FROM scratch, comme la dernière fois", "points": -5, "target": "s5", "feedback": "−5 — Scratch était bon pour un binaire statique ; une appli Node a besoin de son runtime. Chaque image à sa base." }
           ]
         },
         "s5": {
-          "text": "Deuxième et troisième pierres : faire entrer l'app, puis lui ordonner de vivre.",
+          "text": "Karim vous montre son Dockerfile : WORKDIR /app, COPY package*.json ./, RUN npm ci… puis il hésite entre deux instructions pour démarrer l'appli. Que lui conseillez-vous ?",
           "options": [
-            { "label": "WORKDIR /app, COPY app.js ., puis CMD [\"node\", \"app.js\"]", "points": 10, "target": "s6", "feedback": "+10 — WORKDIR fixe la demeure, COPY amène l'app, CMD ordonne de vivre au démarrage du conteneur." },
-            { "label": "RUN node app.js — et que ça marche", "points": -5, "target": "s6", "feedback": "−5 — RUN s'exécute à la CONSTRUCTION de l'image : l'app a tourné pendant le build, et le golem est né vide et immobile." }
+            { "label": "RUN node server.js — pour lancer l'appli dès la construction", "points": -5, "target": "s6", "feedback": "−5 — RUN s'exécute au build : l'appli tournerait PENDANT la construction de l'image, et le conteneur final partirait vide." },
+            { "label": "CMD [\"node\", \"server.js\"] — l'appli démarre quand le conteneur démarre", "points": 10, "target": "s6", "feedback": "+10 — CMD définit la commande de lancement du conteneur. Le build prépare, le run exécute : chacun son rôle." }
           ]
         },
         "s6": {
-          "text": "Le golem respire dans son atelier. Comment l'ouvrir au vaisseau sur le port 3000 ?",
+          "text": "L'appli est construite, le conteneur démarre. Reste à l'ouvrir au monde : l'équipe veut y accéder depuis les navigateurs du bureau et depuis les tests automatisés. Karim tape la commande de lancement ?",
           "options": [
-            { "label": "docker run -d -p 3000:3000 --name golem-node mon-image-node", "points": 10, "target": "s7", "feedback": "+10 — -d pour l'arrière-plan, -p pour publier le port. L'Archiviste frappe le golem du plat de la main : « Not bad. »" },
-            { "label": "docker run -d --name golem-node mon-image-node, sans -p", "points": -5, "target": "s7", "feedback": "−5 — Sans -p, le port est muré à l'intérieur du conteneur : golem muet, vaisseau sourd." }
+            { "label": "docker run -d --name resa-app sardine-resa", "points": -5, "target": "s7", "feedback": "−5 — Sans -p, le port écoute à l'intérieur du conteneur uniquement : personne n'atteint l'appli depuis l'extérieur." },
+            { "label": "docker run -d -p 8080:8080 --name resa-app sardine-resa", "points": 10, "target": "s7", "feedback": "+10 — -p publie le port du conteneur sur la machine : navigateurs et tests accèdent à l'appli sur localhost:8080. Karim grave la commande dans le README." }
           ]
         },
         "s7": {
-          "text": "La Guilde des Orfèvres vous mène à l'atelier Visuel : un sceptre .NET 8.0, une Web API qui refuse de quitter l'établi. « Le support Docker, en trois coups de burin. »",
+          "text": "La semaine suivante, l'équipe intégrée à la comptabilité livre son API de facturation — un projet .NET que Julie a écrit dans Visual Studio. Il faut le conteneuriser aussi, mais l'image ne doit pas embarquer tout l'atelier. Quelle approche ?",
           "options": [
-            { "label": "Clic droit → Add → Docker Support : laisser l'atelier générer le Dockerfile multi-étages", "points": 10, "target": "s8", "feedback": "+10 — Visual Studio façonne un Dockerfile à étages, adapté au projet : OS cible, distribution, framework." },
-            { "label": "Un Dockerfile d'un seul bloc, avec le SDK complet dedans", "points": -5, "target": "s8", "feedback": "−5 — Sceptre plombé : des centaines de moctets d'outils inutiles au runtime, une surface d'attaque béante." }
+            { "label": "Générer le Dockerfile depuis Visual Studio (Add → Docker Support) : un Dockerfile multi-étages, SDK pour compiler, runtime pour exécuter", "points": 10, "target": "s8", "feedback": "+10 — L'étage sdk:8.0 compile et publie ; l'étage aspnet:8.0 (base) ne fait qu'exécuter. L'image finale contient l'API, pas les outils : plus légère, plus sûre." },
+            { "label": "Un Dockerfile d'un seul bloc avec le SDK complet, plus simple à lire", "points": -5, "target": "s8", "feedback": "−5 — L'image finale embarquerait des centaines de mégaoctets d'outils inutiles au runtime. Le multi-stage n'est pas plus compliqué — et il est là pour ça." },
+            { "label": "Ne pas conteneuriser l'API, elle tourne déjà bien sur le poste de Julie", "points": -10, "target": "s8", "feedback": "−10 — « Le poste de Julie » n'est pas une plateforme de prod. L'API doit tourner comme les autres services : dans un conteneur reproductible." }
           ]
         },
         "s8": {
-          "text": "Le burin hésite : deux étages se font face — FROM aspnet:8.0 AS base et FROM sdk:8.0 AS build. Qui fait quoi ?",
+          "text": "Vendredi, la plateforme compte trois conteneurs lancés à la main : l'appli de résa, la base SQL, l'API de facturation. Et ce matin, le nouveau stagiaire a relancé la base SANS le volume (il a copié la commande sur un vieux post-it). L'incident failli se reproduire. Que décidez-vous ?",
           "options": [
-            { "label": "base est le socle d'exécution minimal ; build l'atelier qui compile et publie", "points": 10, "target": "s9", "feedback": "+10 — On construit lourd dans build, on livre léger depuis base : le SDK reste sur l'établi, l'image finale ne prend que le nécessaire." },
-            { "label": "Les deux étages fusionnent dans l'image finale, à titre de secours", "points": -5, "target": "s9", "feedback": "−5 — Non : chaque étage est indépendant, et l'image finale n'embarque que l'étage désigné." }
+            { "label": "Tout décrire dans un docker-compose.yml : services, ports, volumes — une seule commande pour lancer la plateforme entière", "points": 10, "target": "s9", "feedback": "+10 — Plus de post-it, plus de commandes recopiées à la main : le fichier compose est versionné dans le dépôt git, relu en revue de code, et lance tout d'un docker compose up -d." },
+            { "label": "Imprimer un post-it corrigé et plus visible", "points": -10, "target": "s9", "feedback": "−10 — La solution post-it vient de provoquer l'incident. Un fichier versionné dans le dépôt, relu en revue, bat n'importe quel post-it." },
+            { "label": "Interdire au stagiaire de relancer les conteneurs", "points": -5, "target": "s9", "feedback": "−5 — Le problème n'est pas le stagiaire : c'est le rituel fragile. Rendre la procédure infaillible vaut mieux que blâmer les gens." }
           ]
         },
         "s9": {
-          "text": "Le maître de chapelle déplie une partition à deux voix : le golem Node et l'esprit Redis doivent jouer ensemble. « Un pupitre unique, une seule partition. »",
+          "text": "Le compose.yml prend forme. Julie demande : « Mon API de facturation doit joindre la base SQL — j'écris quoi comme nom d'hôte dans ma chaîne de connexion ? »",
           "options": [
-            { "label": "Un docker-compose.yml qui décrit les services, puis docker compose up -d", "points": 10, "target": "s10", "feedback": "+10 — Compose crée et démarre tous les services d'une seule commande — réseau inclus. Le maître sourit." },
-            { "label": "Un script Bash qui enchaîne les docker run à la main", "points": -5, "target": "s10", "feedback": "−5 — Chef de chœur épuisé : ordre à respecter, options à ressaisir, rien de reproductible entre deux machines." }
+            { "label": "localhost — tout tourne sur la même machine", "points": -5, "target": "s10", "feedback": "−5 — localhost, dans le conteneur de l'API, désigne le conteneur de l'API : il ne verra jamais la base. Chaque conteneur a son propre monde." },
+            { "label": "Le nom du service dans le compose.yml — Compose crée un réseau où les services se joignent par leur nom", "points": 10, "target": "s10", "feedback": "+10 — Server=sql-resa dans la chaîne de connexion : le nom du service est stable, contrairement aux adresses IP qui changent à chaque lancement." }
           ]
         },
         "s10": {
-          "text": "Dans la partition, à quel nom le golem joint-il l'esprit Redis ?",
+          "text": "Dernier choix avant le test complet : la nouvelle plateforme Compose est prête, mais c'est la pause déjeuner, et Karim hésite à lancer le test. Que faites-vous ?",
           "options": [
-            { "label": "Au nom du service redis — Compose résout les services par leur nom", "points": 10, "target": "s11", "feedback": "+10 — redis://redis:6379 : le nom du service est stable, contrairement aux adresses IP qui changent à chaque lever de rideau." },
-            { "label": "À localhost — tout est dans la même machine après tout", "points": -5, "target": "s11", "feedback": "−5 — localhost, dans le conteneur du golem, désigne le conteneur du golem : on ne se parle pas à soi-même." }
+            { "label": "docker compose up -d --build, puis vérifier chaque service : appli, base, facturation — et détruire/recréer la base pour prouver que les données tiennent", "points": 10, "target": "s11", "feedback": "+10 — Une commande pour tout lancer, et le test de destruction/recréation prouve que l'incident de vendredi dernier ne peut plus se reproduire. Karim joint le résultat au ticket." },
+            { "label": "Attendre lundi pour tester, à tête reposée", "points": -5, "target": "s11", "feedback": "−5 — Le risque de lundi : personne ne teste, et le premier « test » se fera en prod. Un test maintenant prend dix minutes." },
+            { "label": "Lancer, mais sans --build, avec les vieilles images qui traînent", "points": -5, "target": "s11", "feedback": "−5 — Sans --build, vous testez d'anciennes images : le test ne prouvera rien sur le travail actuel de l'équipe." }
           ]
         },
         "s11": {
           "ending": "win",
-          "text": "L'orchestre s'élève : la gardienne SQL veille sur ses volumes, le golem répond sur son port, le sceptre rayonne en trois étages, et la partition Compose bat la mesure. La forge du Cetacea chante votre nom, Yaal."
+          "text": "Le test passe : la plateforme entière se lance d'une commande, la base survit à une destruction/recréation, l'API facture, l'appli répond. Le CTO clôt l'incident de vendredi avec cette note : « La prod ne peut plus 'tout oublier'. » Et le stagiaire, lui, a enfin supprimé le post-it."
         }
       }
     },
     {
       "id": "livre-3",
-      "title": "Livre III — Les Murmures du Réseau",
+      "title": "Livre III — L'audit",
       "katas": "008-create-web-api-with-docker-compose · 008bis-dissociate-project-and-solution · 009-chroot-node-app-and-security",
-      "intro": "Une ombre glisse entre les conteneurs du Cetacea. Le vase de Sothis doit être dressé, le ziggourat de la solution réaménagé, et les murmures traqués un à un. C'est le tome de la maîtrise — chaque négligence coûte des cristaux, chaque bon réflexe en rapporte.",
+      "intro": "Sardine signe enfin avec un gros client : une chaîne d'hôtels qui veut réserver des tables dans tous ses restaurants. Mais avant de signer, leur équipe sécurité passe la plateforme à la loupe — audit en trois jours. Chaque négligence comptera ; chaque bonne pratique rapporte. La liste des points est longue, et le temps court.",
       "start": "s1",
       "grades": [
-        { "min": 75, "label": "L'ombre ne reviendra plus — Maître DevOps du Cetacea", "emoji": "🏆" },
-        { "min": 45, "label": "Gardien·ne confirmé·e du réseau", "emoji": "🥈" },
-        { "min": 15, "label": "L'ombre a glissé, mais vous tiendrez la porte", "emoji": "🥉" },
-        { "min": -999, "label": "Les murmures ont gagné… cette fois", "emoji": "⚓" }
+        { "min": 75, "label": "Audit passé sans réserve — le contrat est signé", "emoji": "🏆" },
+        { "min": 45, "label": "Audit passé avec réserves mineures — le contrat tient", "emoji": "🥈" },
+        { "min": 15, "label": "Audit ajourné : reprise dans un mois", "emoji": "🥉" },
+        { "min": -999, "label": "La chaîne d'hôtels signe chez le concurrent…", "emoji": "⚓" }
       ],
       "sections": {
         "s1": {
-          "text": "Le vase de Sothis, relique .NET, doit être exposé au vaisseau — par la partition Compose. L'image n'existe sur aucun registre : il faut la construire depuis le Dockerfile du projet. Quelle entrée ?",
+          "text": "Jour 1, 9h. L'auditrice, Nadia, pose la première question : « Montrez-moi comment votre plateforme démarre. » Karim ouvre le dépôt : tout est dans le compose.yml, sauf la nouvelle API des cartes de fidélité — Julie l'a construite à la main, hors du fichier, parce que « l'image n'était pas encore prête sur le registre ». Que faites-vous ?",
           "options": [
-            { "label": "build: . — Compose construira l'image depuis le contexte du Dockerfile", "points": 10, "target": "s2", "feedback": "+10 — build: construit ; image: ne fait que tirer une image existante. Le vase est enforgeable." },
-            { "label": "image: sothis:latest, en espérant qu'elle existe quelque part", "points": -5, "target": "s2", "feedback": "−5 — Vase introuvable dans les registres : il faudra bien le construire. La prêtresse marque un point de retard." }
+            { "label": "Ajouter le service au compose.yml avec build: . — l'API se construit depuis son Dockerfile, au même titre que les autres", "points": 10, "target": "s2", "feedback": "+10 — build: construit l'image depuis le contexte du Dockerfile ; image: ne fait que tirer une image existante. Toute la plateforme tient maintenant dans un seul fichier versionné." },
+            { "label": "Pousser l'image sur le registre en urgence, puis la référencer avec image:, sans toucher au compose.yml", "points": -5, "target": "s2", "feedback": "−5 — Ça peut se faire, mais en urgence à 9h devant l'auditrice, c'est une décision à la va-vite — et le fichier compose restera incomplet." },
+            { "label": "Expliquer à Nadia que cette API est « un cas particulier » qui démarre à la main", "points": -10, "target": "s2", "feedback": "−10 — Pour un auditeur sécurité, « un service qui démarre à la main » est exactement ce qu'il cherche : une procédure non maîtrisée, non reproductible." }
           ]
         },
         "s2": {
-          "text": "Le vase écoute en interne sur le port 8080 (.NET 8) ; le vaisseau doit l'atteindre sur le port 3000. Et sa base SQL, comment la joindre ?",
+          "text": "Nadia pointe l'écran : « Votre API de fidélité est en .NET 8 — elle écoute en interne sur le port 8080. Vous publiez quoi, et sur quoi ? » Karim regarde la section ports: du compose.yml.",
           "options": [
-            { "label": "ports: \"3000:8080\", et la base joignable au nom du service db", "points": 10, "target": "s3", "feedback": "+10 — Mappage hôte:conteneur, et résolution par nom de service via le réseau Compose : Server=db dans la chaîne de connexion." },
-            { "label": "ports: \"8080:3000\", et la base joignable à localhost", "points": -5, "target": "s3", "feedback": "−5 — Mappage inversé (hôte:conteneur !) et localhost désigne le conteneur du vase lui-même. Le vase reste noir." }
+            { "label": "\"8080:8080\" — même port dedans et dehors, et la base est jointe au nom du service, pas par une IP codée en dur", "points": 10, "target": "s3", "feedback": "+10 — Publication claire et résolution par nom de service : Nadia coche la case « configuration maîtrisée ». (Un mappage externe différent serait possible, mais pas d'IP en dur.)" },
+            { "label": "\"8080:3000\", en espérant que Docker s'adapte", "points": -5, "target": "s3", "feedback": "−5 — Le format est hôte:conteneur : ici vous publierez le port interne… sur le mauvais port externe. Devant un auditeur, mieux vaut être sûr de l'ordre." },
+            { "label": "Aucun port publié : Nadia n'a qu'à se connecter depuis l'intérieur du réseau", "points": -5, "target": "s3", "feedback": "−5 — L'API doit être joignable par les clients : ne rien publier n'est pas une réponse d'audit, c'est un service caché." }
           ]
         },
         "s3": {
-          "text": "Comment dressez-vous le vase, sa base, le réseau et les volumes d'un seul geste ?",
+          "text": "Jour 1, 16h. Nadia découvre le dépôt : le projet de fidélité est au milieu de la solution, mélangé avec les scripts d'exploitation, et son .csproj n'est plus là où le fichier de solution (.sln) le croit. « Comment reconstruisez-vous tout ça de zéro ? » Julie avoue qu'elle déplace souvent ses projets et corrige à la main. Que faites-vous ?",
           "options": [
-            { "label": "docker compose up -d --build", "points": 10, "target": "s4", "feedback": "+10 — Une commande : construction, réseau, ports, volumes, ordre de démarrage. Le vase rayonne sur localhost:3000." },
-            { "label": "docker build puis docker run, un par un, à la main", "points": -5, "target": "s4", "feedback": "−5 — Ça fonctionne une fois. Mais aucune partition n'est gravée : rien de reproductible pour l'équipage suivant." }
+            { "label": "Réorganiser proprement : déplacer le projet dans son propre dossier, retirer le lien mort dans la solution (Remove), le rattacher (Add → Existing Project…), et vérifier le chemin relatif dans le .sln", "points": 10, "target": "s4", "feedback": "+10 — Un dépôt que n'importe qui peut reconstruire de zéro : c'est précisément ce que l'audit évalue. Le .sln n'est qu'un fichier texte — on vérifie ses chemins, pas seulement « ça marche chez Julie »." },
+            { "label": "Copier le projet aux deux endroits pour que tout le monde trouve son chemin", "points": -10, "target": "s4", "feedback": "−10 — Deux copies, deux vérités divergentes : Nadia note aussitôt « sources non maîtrisées » dans son rapport." },
+            { "label": "Laisser tel quel : Julie sait où sont les fichiers, elle", "points": -10, "target": "s4", "feedback": "−10 — « Ça marche chez Julie » est l'anti-pattern exact que l'audit traque. Le dépôt doit se reconstruire sans la présence d'une personne précise." }
           ]
         },
         "s4": {
-          "text": "Le ziggourat s'effrite : le projet Web API doit déménager dans sa propre aile — sans briser la solution, ni le Dockerfile, ni le compose.yml. Premier geste dans Visual Studio ?",
+          "text": "Jour 2, 10h. Les dépendances npm de l'appli de réservation datent de dix-huit mois. Nadia lance son propre outil d'analyse : trois vulnérabilités connues, dont une critique dans une librairie de gestion des sessions. Que faites-vous ?",
           "options": [
-            { "label": "Retirer l'ancien lien (Remove), puis Add → Existing Project… depuis le nouvel emplacement", "points": 10, "target": "s5", "feedback": "+10 — La solution pointe vers l'ancienne aile : on retire le lien mort, on rattache le projet à sa nouvelle adresse." },
-            { "label": "Copier le projet aux deux endroits, pour être sûr·e", "points": -5, "target": "s5", "feedback": "−5 — Deux copies, deux vérités divergentes : bientôt des modifications dans l'une, un build dans l'autre." }
+            { "label": "Mettre à jour les dépendances, vérifier avec npm audit que les vulnérabilités disparaissent, et rebâtir l'image", "points": 10, "target": "s5", "feedback": "+10 — Une dépendance vulnérable, c'est une porte connue et cataloguée (CVE) : les attaquants la trouvent avant vous. Mise à jour + audit = porte fermée." },
+            { "label": "Attendre la prochaine maintenance planifiée, dans six semaines", "points": -15, "target": "s5", "feedback": "−15 — Une vulnérabilité critique sur les sessions, cible nº1 des attaquants. Six semaines en exposure devant un audit sécurité : Nadia le notera en rouge." },
+            { "label": "La downgrader vers une version plus ancienne « qui n'avait pas ce problème »", "points": -5, "target": "s5", "feedback": "−5 — Une version plus ancienne a presque toujours ses propres vulnérabilités — mieux cataloguées encore. On met à jour, on ne recule pas." }
           ]
         },
         "s5": {
-          "text": "La prêtresse du ziggourat vous tend le .sln ouvert dans un éditeur de texte. Que vérifiez-vous ?",
+          "text": "Jour 2, 14h. Nadia scanne les images de la plateforme. L'image de l'appli de réservation contient tout un tas d'outils de build (compilateurs, SDK, gestionnaires de paquets) qui ne servent plus à rien au runtime. Que faites-vous ?",
           "options": [
-            { "label": "Que le chemin relatif du projet pointe vers le nouvel emplacement", "points": 10, "target": "s6", "feedback": "+10 — Le .sln n'est qu'un fichier texte : le chemin doit rejoindre la nouvelle aile. Visual Studio le recoud souvent — on doit savoir vérifier à la main." },
-            { "label": "Rien : Visual Studio a toujours raison", "points": -5, "target": "s6", "feedback": "−5 — Foi aveuglante : l'outil recoud le plus souvent le lien, pas toujours — et le .sln reste vérifiable à la main." }
+            { "label": "Réécrire le Dockerfile en multi-stage : le premier étage compile avec le SDK, le second ne contient que le runtime et l'appli", "points": 10, "target": "s6", "feedback": "+10 — Construire lourd, livrer léger : l'image finale maigrit de plusieurs centaines de mégaoctets, et chaque outil supprimé est une faille en moins." },
+            { "label": "Garder les outils : on ne sait jamais si l'équipe en aura besoin pour déboguer en prod", "points": -10, "target": "s6", "feedback": "−10 — Déboguer en prod avec les outils de build embarqués est une pratique que tout auditeur sécurité déconseille : c'est une attaque assistée." },
+            { "label": "Supprimer les outils à la main dans le conteneur après le build", "points": -5, "target": "s6", "feedback": "−5 — Impossible de « nettoyer » un conteneur en production : il est immuable. Le nettoyage se fait à la construction — d'où le multi-stage." }
           ]
         },
         "s6": {
-          "text": "Le mur final du ziggourat : le Dockerfile et le compose.yml référencent l'ancien contexte de build — le build échoue avec fichier introuvable. Que faites-vous ?",
+          "text": "Jour 2, 17h. Nadia jette un œil à la base de l'image : l'appli hérite d'une distribution complète, avec des dizaines de paquets système jamais utilisés. Que choisissez-vous pour la prochaine image ?",
           "options": [
-            { "label": "J'ajuste le contexte build: du compose.yml et les chemins COPY du Dockerfile", "points": 10, "target": "s7", "feedback": "+10 — Déplacer un projet, c'est recoudre TOUS les liens : .sln, Dockerfile, Compose. Rien ne se répare tout seul en DevOps." },
-            { "label": "J'attends : ils se répareront tout seuls", "points": -5, "target": "s7", "feedback": "−5 — Les chemins d'origine pointent dans le vide. Des murmures s'échappent des couloirs du ziggourat…" }
+            { "label": "Une base minimale (variante slim) : moins de paquets, moins de surface d'attaque", "points": 10, "target": "s7", "feedback": "+10 — Chaque paquet inutile est une vulnérabilité potentière de plus à surveiller et patcher. La base minimale réduit le problème à l'essentiel." },
+            { "label": "La distribution complète : Nadia peut scroller plus vite avec tout d'installé", "points": -5, "target": "s7", "feedback": "−5 — Elle scrollera en effet — et y trouvera plus de vulnérabilités à noter. La richesse de la base se paie en surface d'attaque." }
           ]
         },
         "s7": {
-          "text": "L'ombre rôde. Le Conseil mandate : auditez le golem de Node. Première écoute : les dépendances de l'application murmurent. Que faites-vous ?",
+          "text": "Jour 3, 11h. Le dernier point de l'audit, et le plus embarrassant : l'appli de réservation tourne en root dans son conteneur. « Si quelqu'un compromet votre appli, il a les droits maximaux du conteneur », résume Nadia. Comment corrigez-vous ?",
           "options": [
-            { "label": "Les mettre à jour et traquer les vulnérabilités connues (npm audit)", "points": 10, "target": "s8", "feedback": "+10 — Une dépendance vulnérable, c'est une porte laissée ouverte : les attaquants murmurent dans les bibliothèques négligées." },
-            { "label": "Ignorer les murmures : l'application fonctionne", "points": -15, "target": "s8", "feedback": "−15 — L'ombre a trouvé la porte. Des cristaux s'échappent des cales pendant que vous détournez le regard." },
-            { "label": "Attendre le prochain audit de routine", "points": -5, "target": "s8", "feedback": "−5 — En sécurité, attendre, c'est céder du terrain. Le Conseil note votre hésitation." }
+            { "label": "Ajouter USER node dans le Dockerfile : l'appli tourne avec un utilisateur dédié, sans droits superflus", "points": 15, "target": "s8", "feedback": "+15 — Le principe du moindre privilège appliqué aux conteneurs : l'attaquant qui entre n'obtient que les droits de l'appli, pas la couronne. Nadia coche sa dernière case." },
+            { "label": "Laisser root : c'est plus simple, et de toute façon « c'est un conteneur »", "points": -15, "target": "s8", "feedback": "−15 — « C'est un conteneur » ne protège de rien : root dans un conteneur reste un utilisateur tout-puissant dans son monde. Nadia note : refus d'appliquer le moindre privilège." },
+            { "label": "Changer le mot de passe root dans l'image", "points": -5, "target": "s8", "feedback": "−5 — Le problème n'est pas le mot de passe, c'est l'identité : l'appli ne doit pas ÊTRE root, point." }
           ]
         },
         "s8": {
-          "text": "Deuxième écoute : l'image elle-même. Comment traquer ses failles ?",
+          "text": "Jour 3, 17h. Nadia ferme son ordinateur et résume : dépendances à jour, image multi-stage maigre, base minimale, utilisateur non-root, dépôt reconstruisible de zéro, plateforme entièrement décrite dans le compose.yml. Reste une question, la dernière, qu'elle pose en regardant Julie : « Votre base SQL est relancée par le pipeline chaque nuit. Où vivent les données ? »",
           "options": [
-            { "label": "Un scan dédié — Trivy, Clair, ou le scan intégré de Docker", "points": 10, "target": "s9", "feedback": "+10 — Les vulnérabilités connues sont cataloguées (CVE) ; les outils croisent ces catalogues avec les versions exactes de votre image." },
-            { "label": "Lire le Dockerfile à voix basse et conclure qu'il va bien", "points": -5, "target": "s9", "feedback": "−5 — Confiance sans contrôle : une lecture à voix basse ne remplace pas un scan automatisé." }
+            { "label": "Dans un volume nommé, déclaré dans le compose.yml — le pipeline peut recréer le conteneur, les données restent", "points": 10, "target": "s9", "feedback": "+10 — La leçon du Livre II, versionnée dans le dépôt : le volume est déclaré dans le compose.yml, relu en revue de code, et testé par la destruction/recréation. Nadia sourit pour la première fois de l'audit." },
+            { "label": "Dans le conteneur : le pipeline ne le recrée jamais complètement", "points": -10, "target": "s9", "feedback": "−10 — « Il ne le recrée jamais » : trois mots qui déclenchent exactement le genre d'incident qu'un audit doit prévenir. Nadia fronce les sourcils." },
+            { "label": "Sur le poste de Julie, sauvegardé chaque soir", "points": -10, "target": "s9", "feedback": "−10 — Les données de production sur un poste de travail : c'est une piste dans le rapport d'audit, et pas dans la bonne colonne." }
           ]
         },
         "s9": {
-          "text": "Le scan crie : la base du golem est trop riche, l'ombre y trouve mille prises. Quel socle choisissez-vous ?",
-          "options": [
-            { "label": "node:20-slim — base minimale, surface d'attaque réduite", "points": 10, "target": "s10", "feedback": "+10 — Moins de logiciels embarqués, moins de prises pour l'ombre. L'image maigrit, la sécurité grossit." },
-            { "label": "node:20 complet — on ne sait jamais ce qu'il faudra plus tard", "points": -5, "target": "s10", "feedback": "−5 — Plus une image embarque de logiciels, plus elle offre de prises à l'ombre." }
-          ]
-        },
-        "s10": {
-          "text": "Dernier murmure, le plus grave : dans le conteneur, l'application tourne en root. Si l'ombre prend l'app, elle prend la couronne. Que faites-vous ?",
-          "options": [
-            { "label": "USER node — un utilisateur dédié non-root, avec les droits sur ses seuls répertoires", "points": 15, "target": "s11", "feedback": "+15 — Le multi-stage nettoie le tailleur ; USER node lui retire la couronne. L'ombre ne trouve plus de prise." },
-            { "label": "Laisser root : c'est plus simple pour les permissions", "points": -15, "target": "s11", "feedback": "−15 — Root dans le conteneur, c'est la couronne offerte à quiconque franchit la porte. L'ombre sourit dans le noir." }
-          ]
-        },
-        "s11": {
           "ending": "win",
-          "text": "Dépendances à jour, image scannée, base slim, multi-stage, utilisateur non-root : l'ombre glisse sur le golem réfigé et ne trouve plus aucune prise. Le réseau du Cetacea se tait, enfin. Le Conseil se lève à votre passage, Yaal."
+          "text": "Vendredi, le rapport d'audit tombe : aucune réserve bloquante. La chaîne d'hôtels signe le contrat, et son service sécurité cite la plateforme Sardine en exemple interne. Le CTO imprime la première page et l'affiche au mur de la salle de pause. Le post-it, lui, a bel et bien disparu."
         }
       }
     }
