@@ -57,11 +57,20 @@ button { font: inherit; }
 #ending {
   display: flex; flex-direction: column; align-items: center; gap: 0.3rem;
   text-align: center; margin-top: 1rem; padding: 1.25rem;
-  background: rgba(63,182,201,0.1); border: 1px solid var(--accent); border-radius: 10px;
-  font-family: system-ui, sans-serif;
+  border-radius: 10px; font-family: system-ui, sans-serif;
+  border: 1px solid var(--accent); background: rgba(63,182,201,0.1);
 }
+#ending.lose { border-color: var(--lose); background: rgba(224,99,92,0.1); }
 #ending .emoji { font-size: 2.2rem; }
 #ending span:last-child { color: var(--muted); }
+.delta {
+  position: fixed; top: 4.5rem; right: 2rem; font-family: system-ui, sans-serif;
+  font-size: 1.3rem; font-weight: bold; opacity: 0; pointer-events: none;
+  transition: opacity 0.4s, transform 0.4s;
+}
+.delta.show { opacity: 1; transform: translateY(8px); }
+.delta.gain { color: var(--win); }
+.delta.loss { color: var(--lose); }
 #menu { display: flex; flex-direction: column; gap: 0.8rem; max-width: 46rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; }
 .book {
   display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
@@ -79,14 +88,15 @@ button { font: inherit; }
 <body>
 <header>
   <h1>⚓ Les Katanomans</h1>
-  <p class="subtitle">Une suite de livres dont vous êtes le héros, inspirée des katas Docker du vaisseau <em>Cetacea</em></p>
-  <p class="subtitle">Les bonnes réponses sont les bonnes commandes Docker — chaque étape rapporte des points.</p>
+  <p class="subtitle">Trois livres à embranchements, inspirés des katas Docker du vaisseau <em>Cetacea</em></p>
+  <p class="subtitle">Chaque choix fait avancer l'aventure — et rapporte ou coûte des cristaux 💎</p>
 </header>
 
 <div class="hud">
   <span id="progress"></span>
   <span id="score"></span>
 </div>
+<div id="score-delta" class="delta" aria-hidden="true"></div>
 
 <nav id="menu" aria-label="Bibliothèque des tomes"></nav>
 

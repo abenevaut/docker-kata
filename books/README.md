@@ -1,8 +1,8 @@
 # Les Katanomans — une suite de livres dont vous êtes le héros
 
-Une série de livres-jeux en français, un par kata Docker du dépôt. Chaque aventure
-reprend le concept pédagogique du kata correspondant : les bonnes réponses sont
-les bonnes commandes Docker, et chaque étape rapporte des points.
+Trois livres-jeux à embranchements, en français, couvrant l'ensemble des katas
+Docker du dépôt. Chaque choix fait avancer l'aventure et rapporte ou coûte des
+cristaux (bonus/malus) ; la graduation finale dépend du score accumulé.
 
 Vous êtes **Yaal**, apprenti·e DevOps du vaisseau *Cetacea*.
 
@@ -11,13 +11,20 @@ Vous êtes **Yaal**, apprenti·e DevOps du vaisseau *Cetacea*.
 Le dossier [`web/`](web/) contient la version jouable :
 
 - [`web/index.html`](web/index.html) — la page unique, avec le thème intégré
-- [`web/engine.js`](web/engine.js) — le moteur du workflow (texte → réponses → points → graduation)
-- [`web/workflow.json`](web/workflow.json) — les 11 aventures au format JSON
+- [`web/engine.js`](web/engine.js) — le moteur du livre-jeu (graphe narratif, bonus/malus, graduation)
+- [`web/workflow.json`](web/workflow.json) — les 3 livres au format JSON
 
-Chaque tome est un parcours guidé : une narration, une question par étape, des
-points pour la bonne réponse (avec une explication pédagogique en cas d'erreur),
-et une graduation finale selon le score — de « ⚓ Apprenti à retravailler » à
-« 🏆 Maître DevOps du Cetacea ».
+| Livre | Katas couverts | Épreuves |
+|---|---|---|
+| **I — L'Éveil du Vaisseau** | `000` → `003` | Dockerfile, image/conteneur, binaire isolé, `FROM scratch`, service Redis |
+| **II — La Forge des Golems** | `004` → `007` | Volumes, Dockerfile Node, multi-stage .NET, Docker Compose |
+| **III — Les Murmures du Réseau** | `008`, `008bis`, `009` | Compose + Web API, structure solution, sécurité |
+
+Chaque livre est un parcours à embranchements d'une dizaine de sections :
+chaque choix oriente l'histoire, gagne des cristaux (bonne décision, jusqu'à
++15) ou en perd (mauvaise piste, jusqu'à −15), avec un feedback pédagogique à
+chaque fois. La graduation va de « ⚓ le vaisseau hésite… » à « 🏆 Maître DevOps
+du Cetacea ».
 
 Comme le moteur charge `workflow.json` via `fetch`, servez le dossier `web/`
 plutôt que d'ouvrir le fichier directement, par exemple :

@@ -1,8 +1,8 @@
-/* Les Katanomans — moteur de workflow (texte → réponses → points → graduation) */
+/* Les Katanomans — moteur de livre-jeu à graphe narratif avec bonus/malus */
 (function () {
   'use strict';
 
-  var state = { workflow: null, step: 0, score: 0, max: 0, answered: false };
+  var state = { workflow: null, book: null, section: null, score: 0, pendingTarget: null };
 
   var elMenu = document.getElementById('menu');
   var elGame = document.getElementById('game');
@@ -16,6 +16,7 @@
   var elProgress = document.getElementById('progress');
   var elScore = document.getElementById('score');
   var elEnding = document.getElementById('ending');
+  var elDelta = document.getElementById('score-delta');
 
   function h(tag, cls, text) {
     var node = document.createElement(tag);
@@ -24,11 +25,23 @@
     return node;
   }
 
+  function sectionNumber(id) {
+    var keys = Object.keys(state.book.sections);
+    return keys.indexOf(id) + 1;
+  }
+
   function updateHud() {
-    var book = state.book;
-    var total = book.steps.length;
-    elProgress.textContent = 'Étape ' + Math.min(state.step + 1, total) + ' / ' + total;
-    elScore.textContent = 'Score : ' + state.score + ' / ' + state.max;
+    elProgress.textContent = state.section && state.section.ending
+      ? 'Épilogue'
+      : '§ ' + sectionNumber(state.current) + ' / ' + Object.keys(state.book.sections).length;
+    elScore.textContent = '💎 Cristaux : ' + state.score;
+  }
+
+  function flashDelta(points) {
+    if (!elDelta) return;
+    elDelta.textContent = (points > 0 ? '+' : '') + points + ' 💎';
+    elDelta.className = points >= 0 ? 'delta show gain' : 'delta show loss';
+    setTimeout(function () { elDelta.className = 'delta'; }, 1600);
   }
 
   function showMenu() {
@@ -39,108 +52,87 @@
 
   function startBook(book) {
     state.book = book;
-    state.step = 0;
     state.score = 0;
-    state.max = 0;
-    book.steps.forEach(function (s) {
-      s.options.forEach(function (o) {
-        if (o.points) state.max += o.points;
-      });
-    });
+    state.current = book.start;
     elMenu.hidden = true;
     elGame.hidden = false;
     elBookTitle.textContent = book.title;
-    elKata.textContent = 'inspiré du kata ' + book.kata;
+    elKata.textContent = 'inspiré des katas ' + book.katas;
     elIntro.textContent = book.intro;
     elEnding.hidden = true;
-    renderStep();
+    goto(book.start);
   }
 
-  function renderStep() {
-    state.answered = false;
-    var step = state.book.steps[state.step];
-    elStepText.textContent = step.text;
-    elStepCode.hidden = !step.code;
-    if (step.code) elStepCode.querySelector('code').textContent = step.code;
+  function goto(id) {
+    state.current = id;
+    var sec = state.book.sections[id];
+    state.section = sec;
+    elStepText.textContent = sec.text;
+    elStepCode.hidden = !sec.code;
+    if (sec.code) elStepCode.querySelector('code').textContent = sec.code;
     elOptions.innerHTML = '';
     elFeedback.hidden = true;
     elFeedback.className = 'feedback';
     elEnding.hidden = true;
 
-    step.options.forEach(function (opt) {
-      var btn = h('button', 'choice', opt.label);
-      btn.addEventListener('click', function () { answer(opt, btn); });
-      elOptions.appendChild(btn);
-    });
+    if (sec.ending) {
+      renderEnding(sec);
+    } else {
+      sec.options.forEach(function (opt) {
+        var btn = h('button', 'choice', opt.label);
+        btn.addEventListener('click', function () { choose(opt); });
+        elOptions.appendChild(btn);
+      });
+    }
     updateHud();
     window.scrollTo(0, 0);
   }
 
-  function answer(opt, btn) {
-    if (state.answered) return;
-    var step = state.book.steps[state.step];
-
-    if (!opt.correct) {
-      elFeedback.hidden = false;
-      elFeedback.className = 'feedback wrong';
-      elFeedback.textContent = opt.feedback || 'Raté — réfléchissez encore.';
-      btn.disabled = true;
-      btn.classList.add('rejected');
-      return;
-    }
-
-    state.answered = true;
-    state.score += opt.points || 0;
-    elFeedback.hidden = false;
-    elFeedback.className = 'feedback right';
-    elFeedback.textContent = '✔ +' + (opt.points || 0) + ' points — ' + opt.feedback;
+  function choose(opt) {
+    var pts = opt.points || 0;
+    state.score += pts;
+    flashDelta(pts);
     updateHud();
 
     elOptions.innerHTML = '';
-    var nextBtn = h('button', 'choice continue',
-      state.step + 1 < state.book.steps.length ? 'Continuer…' : 'Voir la graduation…');
+    elFeedback.hidden = false;
+    elFeedback.className = 'feedback ' + (pts >= 0 ? 'right' : 'wrong');
+    elFeedback.textContent = opt.feedback || '';
+
+    state.pendingTarget = opt.target;
+    var nextBtn = h('button', 'choice continue', 'Continuer…');
     nextBtn.addEventListener('click', function () {
-      state.step++;
-      if (state.step < state.book.steps.length) {
-        renderStep();
-      } else {
-        renderEnding();
-      }
+      goto(state.pendingTarget);
     });
     elOptions.appendChild(nextBtn);
+    nextBtn.focus();
   }
 
-  function renderEnding() {
-    var book = state.book;
-    var pct = state.max ? Math.round((state.score / state.max) * 100) : 0;
-    var g = state.workflowGradesFor(pct);
+  function grade() {
+    var grades = state.book.grades;
+    for (var i = 0; i < grades.length; i++) {
+      if (state.score >= grades[i].min) return grades[i];
+    }
+    return grades[grades.length - 1];
+  }
 
-    elProgress.textContent = 'Terminé';
-    elScore.textContent = 'Score final : ' + state.score + ' / ' + state.max + ' (' + pct + ' %)';
-    elStepText.textContent = book.ending;
-    elStepCode.hidden = true;
-    elOptions.innerHTML = '';
-    elFeedback.hidden = true;
+  function renderEnding(sec) {
+    var g = grade();
+    var win = sec.ending === 'win';
     elEnding.hidden = false;
-    elEnding.innerHTML = '<span class="emoji">' + g.emoji + '</span><strong>' + g.label +
-      '</strong><span>' + state.score + ' / ' + state.max + ' points — ' + pct + ' %</span>';
+    elEnding.className = win ? 'ending win' : 'ending lose';
+    elEnding.innerHTML =
+      '<span class="emoji">' + g.emoji + '</span>' +
+      '<strong>' + g.label + '</strong>' +
+      '<span>' + state.score + ' cristaux</span>';
 
-    var replay = h('button', 'choice continue', '↻ Rejouer ce tome');
-    replay.addEventListener('click', function () { startBook(book); });
+    var replay = h('button', 'choice continue', '↻ Rejouer ce livre');
+    replay.addEventListener('click', function () { startBook(state.book); });
     var back = h('button', 'choice', '⚓ Retour à la bibliothèque');
     back.addEventListener('click', showMenu);
     elOptions.appendChild(replay);
     elOptions.appendChild(back);
-    window.scrollTo(0, 0);
   }
-
-  state.workflowGradesFor = function (pct) {
-    var grades = state.workflow.grades;
-    for (var i = 0; i < grades.length; i++) {
-      if (pct >= grades[i].min) return grades[i];
-    }
-    return grades[grades.length - 1];
-  };
 
   fetch('workflow.json')
     .then(function (r) {
@@ -152,9 +144,9 @@
       data.books.forEach(function (book) {
         var a = h('a', 'book');
         var left = h('span');
-        left.appendChild(h('span', 'num', book.id.replace('tome-', 'Tome ')));
+        left.appendChild(h('span', 'num', book.title.split('— ')[0].trim()));
         left.appendChild(document.createTextNode(' — ' + book.title.split('— ')[1]));
-        var right = h('span', 'kata-ref', book.kata);
+        var right = h('span', 'kata-ref', book.katas.split(' · ').length + ' katas');
         a.appendChild(left);
         a.appendChild(right);
         a.href = '#';
