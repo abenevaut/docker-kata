@@ -1,4 +1,4 @@
-/* Les Pirates des Dockeribes — moteur de livre-jeu à graphe narratif avec bonus/malus */
+/* Mille Dockers ! — moteur de livre-jeu à graphe narratif avec bonus/malus */
 (function () {
   'use strict';
 

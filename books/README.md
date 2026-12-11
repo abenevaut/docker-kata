@@ -1,4 +1,4 @@
-# ☠️ Les Pirates des Dockeribes
+# ☠️ Mille Dockers !
 
 Trois livres-jeux à embranchements, en français : des contextes applicatifs
 **différents de ceux des katas** (Go, Python, Java — pas Node ni .NET), mais des
