@@ -14,23 +14,43 @@ body {
   margin: 0; font-family: Georgia, serif; background: var(--bg); color: var(--text);
   line-height: 1.65;
 }
-header { text-align: center; padding: 1.5rem 1rem 0.5rem; }
-h1 { margin: 0.4rem 0 0.2rem; font-size: 1.6rem; letter-spacing: 0.02em; }
-.subtitle { color: var(--muted); margin: 0; font-style: italic; }
+header { text-align: center; padding: 1.2rem 1rem 0.5rem; }
+h1 { margin: 0.4rem 0 0.2rem; font-size: 1.5rem; letter-spacing: 0.02em; }
+.subtitle { color: var(--muted); margin: 0; font-style: italic; font-size: 0.92rem; }
 .hud {
-  display: flex; justify-content: space-between; gap: 1rem;
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem;
   font-family: system-ui, sans-serif; font-size: 0.85rem; color: var(--muted);
   max-width: 42rem; margin: 0.8rem auto 0; padding: 0 1.25rem;
 }
 .hud strong { color: var(--accent); }
-main { max-width: 42rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; }
+.hud .back-link { color: var(--accent); text-decoration: none; }
+[hidden] { display: none !important; }
+
+/* Bibliothèque : cartes dépliables */
+#menu { display: flex; flex-direction: column; gap: 0.8rem; max-width: 46rem; margin: 0 auto; padding: 1rem 1.25rem 2rem; }
+.book {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+  transition: border-color 0.15s;
+}
+.book:hover { border-color: var(--accent); }
+.book-head {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+  padding: 0.9rem 1.2rem; cursor: pointer; user-select: none;
+}
+.book-head .num { color: var(--accent); font-family: system-ui, sans-serif; }
+.book-head .kata-ref { color: var(--muted); font-size: 0.85rem; font-style: italic; }
+.book-head .chevron { color: var(--muted); transition: transform 0.2s; }
+.book.open .chevron { transform: rotate(90deg); }
+.book-detail { padding: 0 1.2rem 1.2rem; }
+.book-detail .intro { font-style: italic; color: var(--text); margin: 0 0 1rem; }
+.kata-tag { color: var(--muted); font-style: italic; font-size: 0.85rem; margin: 0 0 0.6rem; }
+
+/* Jeu : une seule carte */
+main { max-width: 42rem; margin: 0 auto; padding: 1rem 1.25rem 2.5rem; }
 .card {
   background: var(--panel); border-radius: 10px; padding: 1.25rem 1.5rem;
   box-shadow: 0 4px 14px rgba(0,0,0,0.35);
 }
-.card + .card { margin-top: 1rem; }
-.kata-tag { color: var(--muted); font-style: italic; font-size: 0.9rem; margin: 0 0 0.8rem; }
-.intro { font-style: italic; }
 .step-text { margin: 0; }
 pre {
   background: #0a1422; border: 1px solid var(--border); border-radius: 8px;
@@ -48,6 +68,7 @@ button { font: inherit; }
 .choice:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
 .choice.rejected { border-color: var(--lose); opacity: 0.5; }
 .choice.continue { border-color: var(--accent); color: var(--accent); font-weight: bold; }
+.choice.start { border-color: var(--accent); color: var(--accent); font-weight: bold; }
 .feedback {
   margin: 1rem 0 0; padding: 0.75rem 1rem; border-radius: 8px;
   font-family: system-ui, sans-serif; font-size: 0.95rem;
@@ -71,41 +92,32 @@ button { font: inherit; }
 .delta.show { opacity: 1; transform: translateY(8px); }
 .delta.gain { color: var(--win); }
 .delta.loss { color: var(--lose); }
-#menu { display: flex; flex-direction: column; gap: 0.8rem; max-width: 46rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; }
-.book {
-  display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
-  background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
-  padding: 0.9rem 1.2rem; text-decoration: none; color: var(--text);
-  transition: border-color 0.15s, transform 0.1s;
-}
-.book:hover { border-color: var(--accent); transform: translateX(6px); }
-.book .num { color: var(--accent); font-family: system-ui, sans-serif; }
-.book .kata-ref { color: var(--muted); font-size: 0.85rem; font-style: italic; }
 .error { color: var(--lose); }
-[hidden] { display: none !important; }
+
+@media (max-width: 600px) {
+  header h1 { font-size: 1.25rem; }
+  .card { padding: 1rem 1.1rem; }
+  .delta { top: 3.5rem; right: 1rem; }
+}
 </style>
 </head>
 <body>
 <header>
   <h1>⚓ Les Katanomans</h1>
-  <p class="subtitle">Trois livres à embranchements, inspirés des katas Docker du vaisseau <em>Cetacea</em></p>
+  <p class="subtitle">Trois livres à embranchements, inspirés des katas Docker</p>
   <p class="subtitle">Chaque choix fait avancer l'aventure — et rapporte ou coûte des cristaux 💎</p>
 </header>
 
-<div class="hud">
+<div class="hud" id="hud" hidden>
+  <a class="back-link" id="back" href="#menu">← Bibliothèque</a>
   <span id="progress"></span>
   <span id="score"></span>
 </div>
 <div id="score-delta" class="delta" aria-hidden="true"></div>
 
-<nav id="menu" aria-label="Bibliothèque des tomes"></nav>
+<nav id="menu" aria-label="Bibliothèque des livres"></nav>
 
 <main id="game" hidden>
-  <div class="card">
-    <h2 id="book-title"></h2>
-    <p class="kata-tag" id="book-kata"></p>
-    <p class="intro" id="intro"></p>
-  </div>
   <div class="card">
     <p class="step-text" id="step-text"></p>
     <pre id="step-code" hidden><code></code></pre>
