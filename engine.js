@@ -2,13 +2,12 @@
 (function () {
   'use strict';
 
-  var state = { workflow: null, book: null, section: null, score: 0, pendingTarget: null };
+  var state = { workflow: null, book: null, section: null, score: 0, pendingTarget: null, current: null };
 
   var elMenu = document.getElementById('menu');
   var elGame = document.getElementById('game');
-  var elBookTitle = document.getElementById('book-title');
-  var elKata = document.getElementById('book-kata');
-  var elIntro = document.getElementById('intro');
+  var elHud = document.getElementById('hud');
+  var elBack = document.getElementById('back');
   var elStepText = document.getElementById('step-text');
   var elStepCode = document.getElementById('step-code');
   var elOptions = document.getElementById('options');
@@ -26,28 +25,45 @@
   }
 
   function sectionNumber(id) {
-    var keys = Object.keys(state.book.sections);
-    return keys.indexOf(id) + 1;
+    return Object.keys(state.book.sections).indexOf(id) + 1;
   }
 
   function updateHud() {
     elProgress.textContent = state.section && state.section.ending
       ? 'Épilogue'
       : '§ ' + sectionNumber(state.current) + ' / ' + Object.keys(state.book.sections).length;
-    elScore.textContent = '💎 Cristaux : ' + state.score;
+    elScore.textContent = '💎 ' + state.score;
   }
 
   function flashDelta(points) {
     if (!elDelta) return;
     elDelta.textContent = (points > 0 ? '+' : '') + points + ' 💎';
-    elDelta.className = points >= 0 ? 'delta show gain' : 'delta show loss';
+    elDelta.className = 'delta show ' + (points >= 0 ? 'gain' : 'loss');
     setTimeout(function () { elDelta.className = 'delta'; }, 1600);
   }
 
   function showMenu() {
     state.book = null;
     elGame.hidden = true;
+    elHud.hidden = true;
     elMenu.hidden = false;
+    closeAllBooks();
+  }
+
+  function closeAllBooks() {
+    [].forEach.call(elMenu.querySelectorAll('.book.open'), function (b) {
+      b.classList.remove('open');
+      b.querySelector('.book-detail').hidden = true;
+    });
+  }
+
+  function toggleBook(bookCard) {
+    var wasOpen = bookCard.classList.contains('open');
+    closeAllBooks();
+    if (!wasOpen) {
+      bookCard.classList.add('open');
+      bookCard.querySelector('.book-detail').hidden = false;
+    }
   }
 
   function startBook(book) {
@@ -56,22 +72,9 @@
     state.current = book.start;
     elMenu.hidden = true;
     elGame.hidden = false;
-    elBookTitle.textContent = book.title;
-    elKata.textContent = 'inspiré des katas ' + book.katas;
-    elIntro.textContent = book.intro;
+    elHud.hidden = false;
     elEnding.hidden = true;
     goto(book.start);
-  }
-
-  function shuffle(arr) {
-    var copy = arr.slice();
-    for (var i = copy.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var tmp = copy[i];
-      copy[i] = copy[j];
-      copy[j] = tmp;
-    }
-    return copy;
   }
 
   function goto(id) {
@@ -96,7 +99,17 @@
       });
     }
     updateHud();
-    window.scrollTo(0, 0);
+  }
+
+  function shuffle(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
+    }
+    return copy;
   }
 
   function choose(opt) {
@@ -129,14 +142,14 @@
 
   function renderEnding(sec) {
     var g = grade();
-    var win = sec.ending === 'win';
     elEnding.hidden = false;
-    elEnding.className = win ? 'ending win' : 'ending lose';
+    elEnding.className = sec.ending === 'win' ? 'ending win' : 'ending lose';
     elEnding.innerHTML =
       '<span class="emoji">' + g.emoji + '</span>' +
       '<strong>' + g.label + '</strong>' +
       '<span>' + state.score + ' cristaux</span>';
 
+    elOptions.innerHTML = '';
     var replay = h('button', 'choice continue', '↻ Rejouer ce livre');
     replay.addEventListener('click', function () { startBook(state.book); });
     var back = h('button', 'choice', '⚓ Retour à la bibliothèque');
@@ -144,6 +157,8 @@
     elOptions.appendChild(replay);
     elOptions.appendChild(back);
   }
+
+  elBack.addEventListener('click', function (e) { e.preventDefault(); showMenu(); });
 
   fetch('workflow.json')
     .then(function (r) {
@@ -153,19 +168,34 @@
     .then(function (data) {
       state.workflow = data;
       data.books.forEach(function (book) {
-        var a = h('a', 'book');
+        var card = h('div', 'book');
+
+        var head = h('div', 'book-head');
         var left = h('span');
         left.appendChild(h('span', 'num', book.title.split('— ')[0].trim()));
         left.appendChild(document.createTextNode(' — ' + book.title.split('— ')[1]));
+        head.appendChild(left);
         var right = h('span', 'kata-ref', book.katas.split(' · ').length + ' katas');
-        a.appendChild(left);
-        a.appendChild(right);
-        a.href = '#';
-        a.addEventListener('click', function (e) {
-          e.preventDefault();
+        right.appendChild(document.createTextNode(' '));
+        right.appendChild(h('span', 'chevron', '›'));
+        head.appendChild(right);
+        card.appendChild(head);
+
+        var detail = h('div', 'book-detail');
+        detail.hidden = true;
+        detail.appendChild(h('p', 'kata-tag', 'inspiré des katas ' + book.katas));
+        detail.appendChild(h('p', 'intro', book.intro));
+        var startBtn = h('button', 'choice start', 'Commencer ce livre…');
+        startBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
           startBook(book);
         });
-        elMenu.appendChild(a);
+        detail.appendChild(startBtn);
+        card.appendChild(detail);
+
+        head.addEventListener('click', function () { toggleBook(card); });
+
+        elMenu.appendChild(card);
       });
     })
     .catch(function (err) {
