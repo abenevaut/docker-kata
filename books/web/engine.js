@@ -171,14 +171,12 @@
         var card = h('div', 'book');
 
         var head = h('div', 'book-head');
-        var left = h('span');
-        left.appendChild(h('span', 'num', book.title.split('— ')[0].trim()));
-        left.appendChild(document.createTextNode(' — ' + book.title.split('— ')[1]));
-        head.appendChild(left);
-        var right = h('span', 'kata-ref', book.katas.split(' · ').length + ' katas');
-        right.appendChild(document.createTextNode(' '));
-        right.appendChild(h('span', 'chevron', '›'));
-        head.appendChild(right);
+        head.appendChild(h('span', 'num', String(data.books.indexOf(book) + 1)));
+        var titles = h('span', 'titles');
+        titles.appendChild(h('span', 'book-title', book.title.split('— ')[1].trim()));
+        titles.appendChild(h('span', 'hook', book.hook || ''));
+        head.appendChild(titles);
+        head.appendChild(h('span', 'chevron', '›'));
         card.appendChild(head);
 
         var detail = h('div', 'book-detail');

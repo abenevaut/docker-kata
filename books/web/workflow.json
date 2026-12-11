@@ -7,73 +7,195 @@
       "intro": "Vous voilà développeur·euse chez Crevette & Fils, la plus vieille criée de Concarneau. La direction veut moderniser : un outil de prédiction des marées (écrit en Go, personne ne sait pourquoi), un compteur d'enchères en temps réel, et une direction qui veut tout voir en demo jeudi. Le vocabulaire Docker, vous l'avez déjà croisé — maintenant, il faut l'utiliser, avec les vraies commandes.",
       "start": "s1",
       "grades": [
-        { "min": 55, "label": "La démo de jeudi fait mouche — Crevette & Fils entre dans le XXIe siècle", "emoji": "🏆" },
-        { "min": 35, "label": "L'outil tourne, la direction respire", "emoji": "🥈" },
-        { "min": 10, "label": "La démo passera, mais Nolwenn garde un œil sur vos commandes", "emoji": "🥉" },
-        { "min": -999, "label": "Le comptable suggère de revenir au papier et au crayon", "emoji": "⚓" }
+        {
+          "min": 55,
+          "label": "La démo de jeudi fait mouche — Crevette & Fils entre dans le XXIe siècle",
+          "emoji": "🏆"
+        },
+        {
+          "min": 35,
+          "label": "L'outil tourne, la direction respire",
+          "emoji": "🥈"
+        },
+        {
+          "min": 10,
+          "label": "La démo passera, mais Nolwenn garde un œil sur vos commandes",
+          "emoji": "🥉"
+        },
+        {
+          "min": -999,
+          "label": "Le comptable suggère de revenir au papier et au crayon",
+          "emoji": "⚓"
+        }
       ],
       "sections": {
         "s1": {
           "text": "L'outil de marées est un binaire Go qui doit être reconstruit par toute l'équipe — le développeur de Brest, la stagiaire de Quimper, et vous sur votre vieux laptop. Aujourd'hui, chacun obtient un binaire différent. Que proposez-vous pour que tout le monde produise exactement le même ?",
           "options": [
-            { "label": "Dockeriser le build : docker run --rm -v \"$(pwd):/src\" -w /src golang:1.22 go build -o maree . — le compilateur et les dépendances viennent de l'image, identiques pour tous", "points": 10, "target": "s2", "feedback": "+10 — L'image golang:1.22 embarque la chaîne de compilation au complet ; le montage -v expose vos sources au conteneur, qui rend le binaire dans votre dossier. Même Go, mêmes dépendances, même binaire — à Brest, à Quimper et sur votre vieux laptop." },
-            { "label": "Installer la même version de Go sur les trois machines, à la main, avec un tutoriel", "points": -5, "target": "s2", "feedback": "−5 — Le tutoriel vieillira mal : une mise à jour système de la stagiaire, et vous voilà à debuguer des versions de Go divergentes. Le conteneur, lui, ne se met pas à jour en cachette." },
-            { "label": "Nolwenn compile sur sa machine et envoie le binaire par e-mail à toute l'équipe", "points": -10, "target": "s2", "feedback": "−10 — « Le binaire de Nolwenn » est exactement le genre de dépendance à une seule personne que le passage aux conteneurs est censé éliminer. Et les pièces jointes .exe, ça finit bloqué par le pare-feu du courtier en marée." }
+            {
+              "label": "Dockeriser le build : docker run --rm -v \"$(pwd):/src\" -w /src golang:1.22 go build -o maree . — le compilateur et les dépendances viennent de l'image, identiques pour tous",
+              "points": 10,
+              "target": "s2",
+              "feedback": "+10 — L'image golang:1.22 embarque la chaîne de compilation au complet ; le montage -v expose vos sources au conteneur, qui rend le binaire dans votre dossier. Même Go, mêmes dépendances, même binaire — à Brest, à Quimper et sur votre vieux laptop."
+            },
+            {
+              "label": "Installer la même version de Go sur les trois machines, à la main, avec un tutoriel",
+              "points": -5,
+              "target": "s2",
+              "feedback": "−5 — Le tutoriel vieillira mal : une mise à jour système de la stagiaire, et vous voilà à debuguer des versions de Go divergentes. Le conteneur, lui, ne se met pas à jour en cachette."
+            },
+            {
+              "label": "Nolwenn compile sur sa machine et envoie le binaire par e-mail à toute l'équipe",
+              "points": -10,
+              "target": "s2",
+              "feedback": "−10 — « Le binaire de Nolwenn » est exactement le genre de dépendance à une seule personne que le passage aux conteneurs est censé éliminer. Et les pièces jointes .exe, ça finit bloqué par le pare-feu du courtier en marée."
+            }
           ]
         },
         "s2": {
           "text": "Le binaire fonctionne. Maintenant, la direction veut le distribuer à la flotte de tablettes des acheteurs, via une image Docker minuscule — l'image vide, scratch, a été validée. Mais un binaire Go lié dynamiquement n'y survivrait pas. Quelle commande de build produit un binaire qui peut vivre dans une image vide ?",
           "options": [
-            { "label": "CGO_ENABLED=0 go build -o maree . — sans liaison à la libc du système, le binaire embarque tout ce dont il a besoin", "points": 10, "target": "s3", "feedback": "+10 — CGO_ENABLED=0 force une compilation sans appels C : le binaire Go devient statique, autonome, et peut tourner dans une image FROM scratch — le vide absolu, quelques mégaoctets." },
-            { "label": "go build -o maree . — comme d'habitude, Docker s'occupera du reste", "points": -5, "target": "s3", "feedback": "−5 — Le build par défaut reste dynamique : il suppose les bibliothèques de la machine hôte, et une image vide n'en contient… aucune. Le conteneur planterait au premier démarrage." },
-            { "label": "go build -o maree . --standalone, pour le rendre autonome", "points": -5, "target": "s3", "feedback": "−5 — Ce drapeau n'existe pas : l'autonomie d'un binaire Go s'obtient avec CGO_ENABLED=0 (ou -ldflags selon le cas), pas par une option magique." }
+            {
+              "label": "CGO_ENABLED=0 go build -o maree . — sans liaison à la libc du système, le binaire embarque tout ce dont il a besoin",
+              "points": 10,
+              "target": "s3",
+              "feedback": "+10 — CGO_ENABLED=0 force une compilation sans appels C : le binaire Go devient statique, autonome, et peut tourner dans une image FROM scratch — le vide absolu, quelques mégaoctets."
+            },
+            {
+              "label": "go build -o maree . — comme d'habitude, Docker s'occupera du reste",
+              "points": -5,
+              "target": "s3",
+              "feedback": "−5 — Le build par défaut reste dynamique : il suppose les bibliothèques de la machine hôte, et une image vide n'en contient… aucune. Le conteneur planterait au premier démarrage."
+            },
+            {
+              "label": "go build -o maree . --standalone, pour le rendre autonome",
+              "points": -5,
+              "target": "s3",
+              "feedback": "−5 — Ce drapeau n'existe pas : l'autonomie d'un binaire Go s'obtient avec CGO_ENABLED=0 (ou -ldflags selon le cas), pas par une option magique."
+            }
           ]
         },
         "s3": {
           "text": "Le Dockerfile de l'outil arrive sur votre écran, et la stagiaire de Quimper bute sur la dernière ligne : faut-il RUN ou CMD pour lancer le binaire de marées au démarrage du conteneur ?",
           "options": [
-            { "label": "CMD [\"/maree\"] — la commande s'exécute quand le conteneur démarre", "points": 10, "target": "s4", "feedback": "+10 — CMD définit le processus de démarrage du conteneur : à chaque docker run, le binaire s'exécute. Le Dockerfile prépare, le conteneur exécute." },
-            { "label": "RUN [\"/maree\"] — autant le lancer pendant la construction de l'image", "points": -5, "target": "s4", "feedback": "−5 — RUN s'exécute au build : le binaire tournerait une fois pendant la construction de l'image, puis le conteneur partirait sans processus à démarrer. RUN construit l'image, CMD la fait vivre." },
-            { "label": "ENTRYPOINT et CMD sont équivalents à FROM, autant mettre RUN et voir", "points": -10, "target": "s4", "feedback": "−10 — Chaque instruction a un rôle précis : FROM choisit la base, RUN construit, CMD démarre. « Et voir » n'est pas une stratégie de Dockerfile." }
+            {
+              "label": "CMD [\"/maree\"] — la commande s'exécute quand le conteneur démarre",
+              "points": 10,
+              "target": "s4",
+              "feedback": "+10 — CMD définit le processus de démarrage du conteneur : à chaque docker run, le binaire s'exécute. Le Dockerfile prépare, le conteneur exécute."
+            },
+            {
+              "label": "RUN [\"/maree\"] — autant le lancer pendant la construction de l'image",
+              "points": -5,
+              "target": "s4",
+              "feedback": "−5 — RUN s'exécute au build : le binaire tournerait une fois pendant la construction de l'image, puis le conteneur partirait sans processus à démarrer. RUN construit l'image, CMD la fait vivre."
+            },
+            {
+              "label": "ENTRYPOINT et CMD sont équivalents à FROM, autant mettre RUN et voir",
+              "points": -10,
+              "target": "s4",
+              "feedback": "−10 — Chaque instruction a un rôle précis : FROM choisit la base, RUN construit, CMD démarre. « Et voir » n'est pas une stratégie de Dockerfile."
+            }
           ]
         },
         "s4": {
           "text": "Mercredi, rebondissement : le comptable a reconstruit l'image « pour aider » — avec un binaire compilé via un simple go build, sans CGO_ENABLED=0. Sur la tablette de test, le conteneur s'arrête instantanément. Quel est votre diagnostic ?",
           "options": [
-            { "label": "Le binaire est lié dynamiquement, et l'image scratch ne contient aucune bibliothèque système : rien auquel se lier, crash au démarrage", "points": 5, "target": "s5", "feedback": "+5 — Diagnostiqué : no such file or directory dans une image vide est le symptôme classique d'un binaire non statique. Il reste un jour pour recompiler proprement." },
-            { "label": "La tablette de test est trop ancienne pour Docker", "points": -5, "target": "s5", "feedback": "−5 — Chercher une excuse matérielle à un problème de liaison : la tablette est parfaitement capable de faire tourner un conteneur — c'est le binaire qui n'a rien auquel se lier." },
-            { "label": "CMD et RUN ont été intervertis, c'est tout", "points": -5, "target": "s5", "feedback": "−5 — Les instructions du Dockerfile sont correctes : le crash vient du binaire lui-même, lié dynamiquement dans une image vide. Le diagnostic précis, c'est déjà la moitié du correctif." }
+            {
+              "label": "Le binaire est lié dynamiquement, et l'image scratch ne contient aucune bibliothèque système : rien auquel se lier, crash au démarrage",
+              "points": 5,
+              "target": "s5",
+              "feedback": "+5 — Diagnostiqué : no such file or directory dans une image vide est le symptôme classique d'un binaire non statique. Il reste un jour pour recompiler proprement."
+            },
+            {
+              "label": "La tablette de test est trop ancienne pour Docker",
+              "points": -5,
+              "target": "s5",
+              "feedback": "−5 — Chercher une excuse matérielle à un problème de liaison : la tablette est parfaitement capable de faire tourner un conteneur — c'est le binaire qui n'a rien auquel se lier."
+            },
+            {
+              "label": "CMD et RUN ont été intervertis, c'est tout",
+              "points": -5,
+              "target": "s5",
+              "feedback": "−5 — Les instructions du Dockerfile sont correctes : le crash vient du binaire lui-même, lié dynamiquement dans une image vide. Le diagnostic précis, c'est déjà la moitié du correctif."
+            }
           ]
         },
         "s5": {
           "text": "Jeudi, veille de la démo : les enchères en temps réel arrivent. Le compteur doit vivre dans un service d'arrière-plan, un cache en mémoire de type Memcached (le consultant adore les choses simples). Il doit être joignable depuis les postes des auctionneurs sur le port 11777 de la machine hôte. Quelle commande le lance ?",
           "options": [
-            { "label": "docker run -d -p 11777:11211 --name criee-cache memcached:alpine", "points": 10, "target": "s6", "feedback": "+10 — -d pour le service en arrière-plan, -p 11777:11211 publie le port interne de Memcached (11211) sur le port 11777 de l'hôte, --name pour le nommer. Les auctionneurs pointent leur poste sur localhost:11777." },
-            { "label": "docker run memcached:alpine — dans le terminal de la demo, ça donnera un effet de suspense", "points": -5, "target": "s6", "feedback": "−5 — Sans -d, le service occupe le terminal et meurt à la fermeture de la fenêtre ; sans -p, aucun poste ne peut le joindre. Le suspense, oui — la demo, non." },
-            { "label": "docker pull memcached:alpine, on l'utilisera directement depuis la registry", "points": -5, "target": "s6", "feedback": "−5 — Pull ne fait que télécharger l'image : aucun conteneur, aucun service, aucun port. Pour faire vivre le cache, il faut run." }
+            {
+              "label": "docker run -d -p 11777:11211 --name criee-cache memcached:alpine",
+              "points": 10,
+              "target": "s6",
+              "feedback": "+10 — -d pour le service en arrière-plan, -p 11777:11211 publie le port interne de Memcached (11211) sur le port 11777 de l'hôte, --name pour le nommer. Les auctionneurs pointent leur poste sur localhost:11777."
+            },
+            {
+              "label": "docker run memcached:alpine — dans le terminal de la demo, ça donnera un effet de suspense",
+              "points": -5,
+              "target": "s6",
+              "feedback": "−5 — Sans -d, le service occupe le terminal et meurt à la fermeture de la fenêtre ; sans -p, aucun poste ne peut le joindre. Le suspense, oui — la demo, non."
+            },
+            {
+              "label": "docker pull memcached:alpine, on l'utilisera directement depuis la registry",
+              "points": -5,
+              "target": "s6",
+              "feedback": "−5 — Pull ne fait que télécharger l'image : aucun conteneur, aucun service, aucun port. Pour faire vivre le cache, il faut run."
+            }
           ]
         },
         "s6": {
           "text": "Le cache tourne. L'appli d'enchères des auctionneurs, elle, tourne sur la machine hôte et doit lui parler. Quelle adresse lui configurez-vous ?",
           "options": [
-            { "label": "localhost:11777 — le port publié sur l'hôte par le -p", "points": 10, "target": "s7", "feedback": "+10 — C'est tout le rôle du mapping -p 11777:11211 : ce qui parle à l'hôte sur 11777 atteint le service du conteneur sur 11211. L'appli de l'hôte vise le port publié, pas le port interne." },
-            { "label": "localhost:11211 — c'est le port officiel de Memcached après tout", "points": -5, "target": "s7", "feedback": "−5 — 11211 vit à l'intérieur du conteneur : depuis la machine hôte, c'est 11777 qui a été publié. Confondre port interne et port publié, c'est le bug classique des veilles de démo." },
-            { "label": "0.0.0.0:11211 — on ouvre tout, ça marchera bien", "points": -5, "target": "s7", "feedback": "−5 — L'adresse d'ouverture ne change rien au fait que le port publié sur l'hôte est 11777 : on ne contourne pas un mapping en tapant plus fort dessus." }
+            {
+              "label": "localhost:11777 — le port publié sur l'hôte par le -p",
+              "points": 10,
+              "target": "s7",
+              "feedback": "+10 — C'est tout le rôle du mapping -p 11777:11211 : ce qui parle à l'hôte sur 11777 atteint le service du conteneur sur 11211. L'appli de l'hôte vise le port publié, pas le port interne."
+            },
+            {
+              "label": "localhost:11211 — c'est le port officiel de Memcached après tout",
+              "points": -5,
+              "target": "s7",
+              "feedback": "−5 — 11211 vit à l'intérieur du conteneur : depuis la machine hôte, c'est 11777 qui a été publié. Confondre port interne et port publié, c'est le bug classique des veilles de démo."
+            },
+            {
+              "label": "0.0.0.0:11211 — on ouvre tout, ça marchera bien",
+              "points": -5,
+              "target": "s7",
+              "feedback": "−5 — L'adresse d'ouverture ne change rien au fait que le port publié sur l'hôte est 11777 : on ne contourne pas un mapping en tapant plus fort dessus."
+            }
           ]
         },
         "s7": {
           "text": "Une heure avant la démo, le consultant — toujours lui — avoue avoir construit une image « accélérateur d'enchères » à partir d'un Dockerfile trouvé sur un forum de trading d'occasion, « avec plein de votes positifs ». Il voudrait la lancer pendant la démo, sur la même machine que le cache. Que faites-vous ?",
           "options": [
-            { "label": "Scanner l'image avant tout (docker scan ou trivy image), et refuser de la lancer sans verdict — le cache officiel suffit pour la démo", "points": 15, "target": "s8", "feedback": "+15 — Le scan révèle un script de minage tapi dans une couche obscure. Les votes positifs d'un forum ne sont pas un contrôle qualité : une image inconnue, ça se scanne, ça s'isole, et ça ne se lance pas une heure avant une démo." },
-            { "label": "La lancer : les votes positifs du forum, c'est déjà une vérification de la communauté", "points": -15, "target": "s8", "feedback": "−15 — La popularité n'est pas un scan. L'image tourne pendant toute la démo — et le vendredi, la facture d'électricité de la criée fait un bond inexpliqué de 340 %. Le consultant, introuvable." },
-            { "label": "La lancer en mode détaché, comme le cache — au moins ce sera discret", "points": -5, "target": "s8", "feedback": "−5 — -d rend le minage discret, pas inoffensif : le mode arrière-plan n'a jamais été un contrôle de sécurité. Scanner l'image était l'opération de dix minutes." }
+            {
+              "label": "Scanner l'image avant tout (docker scan ou trivy image), et refuser de la lancer sans verdict — le cache officiel suffit pour la démo",
+              "points": 15,
+              "target": "s8",
+              "feedback": "+15 — Le scan révèle un script de minage tapi dans une couche obscure. Les votes positifs d'un forum ne sont pas un contrôle qualité : une image inconnue, ça se scanne, ça s'isole, et ça ne se lance pas une heure avant une démo."
+            },
+            {
+              "label": "La lancer : les votes positifs du forum, c'est déjà une vérification de la communauté",
+              "points": -15,
+              "target": "s8",
+              "feedback": "−15 — La popularité n'est pas un scan. L'image tourne pendant toute la démo — et le vendredi, la facture d'électricité de la criée fait un bond inexpliqué de 340 %. Le consultant, introuvable."
+            },
+            {
+              "label": "La lancer en mode détaché, comme le cache — au moins ce sera discret",
+              "points": -5,
+              "target": "s8",
+              "feedback": "−5 — -d rend le minage discret, pas inoffensif : le mode arrière-plan n'a jamais été un contrôle de sécurité. Scanner l'image était l'opération de dix minutes."
+            }
           ]
         },
         "s8": {
           "ending": "win",
           "text": "Jeudi, 15h. Les acheteurs enchérissent en temps réel sur le cache détaché, l'outil de marées tourne sur les tablettes dans son image de quelques mégaoctets, et le binaire de Quimper est identique à celui de Brest au octet près. Le directeur de Crevette & Fils lève son verre de muscadet : « On dirait une criée du futur. » Le consultant, lui, a été convié à scanner ses images avant d'en parler — à perpétuité."
         }
-      }
+      },
+      "hook": "Un binaire Go, une image vide et une démo jeudi : la criée la plus moderne de Bretagne ne peut plus attendre."
     },
     {
       "id": "livre-2",
@@ -82,89 +204,241 @@
       "intro": "Balise, coopérative de coursiers à vélo de Rennes. Leur appli de dispatch, Balise-Dispatch, est une API Python (FastAPI) reliée à une base PostgreSQL. Vous êtes de garde la nuit du samedi — et à 2h47, le téléphone sonne : les livreurs ne voient plus AUCUNE de leurs courses passées.",
       "start": "s1",
       "grades": [
-        { "min": 65, "label": "La coop dort sur ses deux oreilles — la plateforme est entre de bonnes mains", "emoji": "🏆" },
-        { "min": 40, "label": "Incident clos, données à l'abri — la garde se termine bien", "emoji": "🥈" },
-        { "min": 15, "label": "La nuit s'en sort, mais le bilan de lundi sera serré", "emoji": "🥉" },
-        { "min": -999, "label": "Le serveur repart en mode mémorisation collective", "emoji": "⚓" }
+        {
+          "min": 65,
+          "label": "La coop dort sur ses deux oreilles — la plateforme est entre de bonnes mains",
+          "emoji": "🏆"
+        },
+        {
+          "min": 40,
+          "label": "Incident clos, données à l'abri — la garde se termine bien",
+          "emoji": "🥈"
+        },
+        {
+          "min": 15,
+          "label": "La nuit s'en sort, mais le bilan de lundi sera serré",
+          "emoji": "🥉"
+        },
+        {
+          "min": -999,
+          "label": "Le serveur repart en mode mémorisation collective",
+          "emoji": "⚓"
+        }
       ],
       "sections": {
         "s1": {
           "text": "2h47. Les logs de la nuit racontent : à 2h12, le conteneur PostgreSQL a manqué de mémoire, a été recréé automatiquement… et il est revenu neuf. Toutes les courses des douze dernières heures ont disparu. Pourquoi ?",
           "options": [
-            { "label": "Le conteneur recréé repart avec un système de fichiers flambant neuf : sans volume, rien de ce qui a été écrit dedans ne survit à la recréation", "points": 10, "target": "s2", "feedback": "+10 — C'est LE réflexe à avoir : un conteneur est jetable par conception, et ce qui doit durer — une base de données, des courses de vélo — vit dans un volume, hors du conteneur." },
-            { "label": "PostgreSQL a un bug de nettoyage nocturne, il faut en informer le support", "points": -5, "target": "s2", "feedback": "−5 — Le bug n'est pas dans PostgreSQL : il est dans la façon de le lancer. Sans volume, chaque recréation repart de zéro — support ou pas support." },
-            { "label": "Les livreurs ont trop rafraîchi l'appli, ça a vidé le cache", "points": -10, "target": "s2", "feedback": "−10 — Les rafraîchissements ne vident rien : les courses vivaient dans le système de fichiers du conteneur, et c'est la recréation du conteneur qui les a emportées. Diagnostiquer à l'emporte-pièce à 3h du matin coûte des heures." }
+            {
+              "label": "Le conteneur recréé repart avec un système de fichiers flambant neuf : sans volume, rien de ce qui a été écrit dedans ne survit à la recréation",
+              "points": 10,
+              "target": "s2",
+              "feedback": "+10 — C'est LE réflexe à avoir : un conteneur est jetable par conception, et ce qui doit durer — une base de données, des courses de vélo — vit dans un volume, hors du conteneur."
+            },
+            {
+              "label": "PostgreSQL a un bug de nettoyage nocturne, il faut en informer le support",
+              "points": -5,
+              "target": "s2",
+              "feedback": "−5 — Le bug n'est pas dans PostgreSQL : il est dans la façon de le lancer. Sans volume, chaque recréation repart de zéro — support ou pas support."
+            },
+            {
+              "label": "Les livreurs ont trop rafraîchi l'appli, ça a vidé le cache",
+              "points": -10,
+              "target": "s2",
+              "feedback": "−10 — Les rafraîchissements ne vident rien : les courses vivaient dans le système de fichiers du conteneur, et c'est la recréation du conteneur qui les a emportées. Diagnostiquer à l'emporte-pièce à 3h du matin coûte des heures."
+            }
           ]
         },
         "s2": {
           "text": "3h05. La sauvegarde de la veille à 22h est le seul espoir pour une partie des courses. Il faut relancer la base — correctement cette fois — sur le port 5433 de la machine hôte, avec les données dans un volume Docker nommé balise-data. Quelle commande ?",
           "options": [
-            { "label": "docker run -d -p 5433:5432 -v balise-data:/var/lib/postgresql/data -e POSTGRES_PASSWORD=... --name balise-db postgres:16", "points": 10, "target": "s3", "feedback": "+10 — Le volume nommé balise-data range les données du serveur PostgreSQL (répertoire /var/lib/postgresql/data) hors du conteneur ; -p 5433:5432 publie le service sur le port 5433. À la prochaine recréation, les données seront toujours là." },
-            { "label": "docker run -d -p 5433:5432 --name balise-db postgres:16 — plus le volume cette fois, promis, on l'ajoutera plus tard", "points": -10, "target": "s3", "feedback": "−10 — « Plus tard », à 3h du matin, c'est la nuit prochaine. Sans -v, vous venez de relancer exactement la même bombe à retardement qui vient d'exploser." },
-            { "label": "docker volume create balise-data, puis on s'occupera du run", "points": -5, "target": "s3", "feedback": "−5 — Créer le volume ne suffit pas : il faut le MONTER dans le conteneur au run avec -v, sinon il restera aussi vide que la base du liveur de 2h12." }
+            {
+              "label": "docker run -d -p 5433:5432 -v balise-data:/var/lib/postgresql/data -e POSTGRES_PASSWORD=... --name balise-db postgres:16",
+              "points": 10,
+              "target": "s3",
+              "feedback": "+10 — Le volume nommé balise-data range les données du serveur PostgreSQL (répertoire /var/lib/postgresql/data) hors du conteneur ; -p 5433:5432 publie le service sur le port 5433. À la prochaine recréation, les données seront toujours là."
+            },
+            {
+              "label": "docker run -d -p 5433:5432 --name balise-db postgres:16 — plus le volume cette fois, promis, on l'ajoutera plus tard",
+              "points": -10,
+              "target": "s3",
+              "feedback": "−10 — « Plus tard », à 3h du matin, c'est la nuit prochaine. Sans -v, vous venez de relancer exactement la même bombe à retardement qui vient d'exploser."
+            },
+            {
+              "label": "docker volume create balise-data, puis on s'occupera du run",
+              "points": -5,
+              "target": "s3",
+              "feedback": "−5 — Créer le volume ne suffit pas : il faut le MONTER dans le conteneur au run avec -v, sinon il restera aussi vide que la base du liveur de 2h12."
+            }
           ]
         },
         "s3": {
           "text": "3h30, la sauvegarde est restaurée dans le volume. Avant de rendormir tout le monde, le cofondateur, réveillé par l'incident, pose LA question : « Tu me garantisses quoi, là ? » Que lui répondez-vous ?",
           "options": [
-            { "label": "« Garantie vérifiable : je détruis le conteneur (docker rm -f balise-db), je le relance à l'identique avec le même -v — et les données sont toujours là. Le conteneur est jetable, le volume, non. » — et vous le faites sous ses yeux", "points": 10, "target": "s4", "feedback": "+10 — Une garantie démontrée à 3h30 vaut tous les discours : destruction et recréation du conteneur, données intactes. Le volume survit au conteneur — c'est toute la différence entre jetable et durable." },
-            { "label": "« Rien n'est garanti en informatique, on verra à l'usage »", "points": -5, "target": "s4", "feedback": "−5 — On peut garantir des choses en Docker, et le prouver en deux commandes : rm -f puis run avec le même -v. « On verra » n'a jamais rassuré un cofondateur réveillé à 3h." },
-            { "label": "« La base est relancée, c'est déjà ça — la prochaine nuit dira si ça tient »", "points": -10, "target": "s4", "feedback": "−10 — Attendre la prochaine nuit pour vérifier une garantie qu'un test de dix secondes démontre : c'est exactement le plan qui a échoué à 2h12." }
+            {
+              "label": "« Garantie vérifiable : je détruis le conteneur (docker rm -f balise-db), je le relance à l'identique avec le même -v — et les données sont toujours là. Le conteneur est jetable, le volume, non. » — et vous le faites sous ses yeux",
+              "points": 10,
+              "target": "s4",
+              "feedback": "+10 — Une garantie démontrée à 3h30 vaut tous les discours : destruction et recréation du conteneur, données intactes. Le volume survit au conteneur — c'est toute la différence entre jetable et durable."
+            },
+            {
+              "label": "« Rien n'est garanti en informatique, on verra à l'usage »",
+              "points": -5,
+              "target": "s4",
+              "feedback": "−5 — On peut garantir des choses en Docker, et le prouver en deux commandes : rm -f puis run avec le même -v. « On verra » n'a jamais rassuré un cofondateur réveillé à 3h."
+            },
+            {
+              "label": "« La base est relancée, c'est déjà ça — la prochaine nuit dira si ça tient »",
+              "points": -10,
+              "target": "s4",
+              "feedback": "−10 — Attendre la prochaine nuit pour vérifier une garantie qu'un test de dix secondes démontre : c'est exactement le plan qui a échoué à 2h12."
+            }
           ]
         },
         "s4": {
           "text": "Lundi, réunion post-incident : l'API de dispatch Balise-Dispatch (FastAPI) doit être conteneurisée à son tour — elle tourne encore « à la main » sur le serveur du bureau. Vous écrivez le Dockerfile sur grand écran. Dernière ligne : quelle instruction fait tourner l'API quand le conteneur démarre ?",
           "options": [
-            { "label": "CMD [\"uvicorn\", \"balise.main:app\", \"--host\", \"0.0.0.0\"]", "points": 10, "target": "s5", "feedback": "+10 — CMD lance uvicorn au démarrage du conteneur, toutes interfaces (--host 0.0.0.0) pour que le service soit joignable depuis l'extérieur du conteneur. Après WORKDIR, COPY requirements.txt et pip install, l'image est prête." },
-            { "label": "RUN [\"uvicorn\", \"balise.main:app\"] — on lance l'API pendant la construction de l'image, gain de temps", "points": -5, "target": "s5", "feedback": "−5 — L'API tournerait pendant le build, puis l'image livrée ne contiendrait aucun processus de démarrage : le conteneur partirait muet. RUN construit, CMD vit." },
-            { "label": "CMD [\"python\", \"-m\", \"idle\"] — on ouvrira l'API à la main dans le conteneur", "points": -10, "target": "s5", "feedback": "−10 — Ouvrir l'API « à la main » à chaque conteneur, c'est réinventer le serveur du bureau, en pire. Le conteneur doit démarrer son service tout seul — c'est à ça que sert CMD." }
+            {
+              "label": "CMD [\"uvicorn\", \"balise.main:app\", \"--host\", \"0.0.0.0\"]",
+              "points": 10,
+              "target": "s5",
+              "feedback": "+10 — CMD lance uvicorn au démarrage du conteneur, toutes interfaces (--host 0.0.0.0) pour que le service soit joignable depuis l'extérieur du conteneur. Après WORKDIR, COPY requirements.txt et pip install, l'image est prête."
+            },
+            {
+              "label": "RUN [\"uvicorn\", \"balise.main:app\"] — on lance l'API pendant la construction de l'image, gain de temps",
+              "points": -5,
+              "target": "s5",
+              "feedback": "−5 — L'API tournerait pendant le build, puis l'image livrée ne contiendrait aucun processus de démarrage : le conteneur partirait muet. RUN construit, CMD vit."
+            },
+            {
+              "label": "CMD [\"python\", \"-m\", \"idle\"] — on ouvrira l'API à la main dans le conteneur",
+              "points": -10,
+              "target": "s5",
+              "feedback": "−10 — Ouvrir l'API « à la main » à chaque conteneur, c'est réinventer le serveur du bureau, en pire. Le conteneur doit démarrer son service tout seul — c'est à ça que sert CMD."
+            }
           ]
         },
         "s5": {
           "text": "Le Dockerfile contient déjà la ligne EXPOSE 8000. La stagiaire lance l'API : docker run balise-dispatch — et depuis son navigateur, rien ne répond sur localhost:8000. Pourquoi ?",
           "options": [
-            { "label": "EXPOSE ne fait que documenter : c'est -p 8000:8000 au docker run qui publie réellement le port sur la machine hôte", "points": 10, "target": "s6", "feedback": "+10 — Piège classique : EXPOSE est une documentation à destination des humains (et de quelques outils de liaison), pas une publication. Sans -p, le port reste muré à l'intérieur du conteneur." },
-            { "label": "EXPOSE est cassé dans cette version de Docker, il faut le remplacer par OPEN", "points": -5, "target": "s6", "feedback": "−5 — Il n'existe pas d'instruction OPEN : EXPOSE fonctionne très bien — comme documentation. La publication, c'est -p au moment du run." },
-            { "label": "Le navigateur de la stagiaire est mal configuré", "points": -10, "target": "s6", "feedback": "−10 — Accuser le navigateur à la première tentative, c'est l'anti-diagnostic : le port n'a jamais été publié sur l'hôte, aucun navigateur n'y pourra rien." }
+            {
+              "label": "EXPOSE ne fait que documenter : c'est -p 8000:8000 au docker run qui publie réellement le port sur la machine hôte",
+              "points": 10,
+              "target": "s6",
+              "feedback": "+10 — Piège classique : EXPOSE est une documentation à destination des humains (et de quelques outils de liaison), pas une publication. Sans -p, le port reste muré à l'intérieur du conteneur."
+            },
+            {
+              "label": "EXPOSE est cassé dans cette version de Docker, il faut le remplacer par OPEN",
+              "points": -5,
+              "target": "s6",
+              "feedback": "−5 — Il n'existe pas d'instruction OPEN : EXPOSE fonctionne très bien — comme documentation. La publication, c'est -p au moment du run."
+            },
+            {
+              "label": "Le navigateur de la stagiaire est mal configuré",
+              "points": -10,
+              "target": "s6",
+              "feedback": "−10 — Accuser le navigateur à la première tentative, c'est l'anti-diagnostic : le port n'a jamais été publié sur l'hôte, aucun navigateur n'y pourra rien."
+            }
           ]
         },
         "s6": {
           "text": "L'API vit, mais le scan de l'image fait hurler le responsable sécurité : l'image de production embarque gcc, les en-têtes Python et tout l'outillage nécessaire à compiler psycopg2 — pour un service qui ne compilera plus jamais rien en production. Quelle structure de Dockerfile livrez-vous ?",
           "options": [
-            { "label": "Deux étages : FROM python:3.12-slim AS builder compile et installe les dépendances ; l'étage final FROM python:3.12-slim ne copie que l'application et les dépendances déjà construites", "points": 10, "target": "s7", "feedback": "+10 — Le multi-stage : l'étage builder garde gcc et tout son arsenal pour construire, l'étage final n'hérite QUE du résultat — une image de production maigre, sans outils de build, donc sans failles de build." },
-            { "label": "Un seul étage avec tout : gcc pourra resservir pour déboguer en production", "points": -10, "target": "s7", "feedback": "−10 — Les outils de compilation en production, c'est une attaque assistée : quiconque entre dans le conteneur trouve un atelier complet. On ne débogue pas avec l'image de prod — on reconstruit." },
-            { "label": "Installer les dépendances sans gcc en espérant que psycopg2 se débrouille", "points": -5, "target": "s7", "feedback": "−5 — Sans gcc, pas de compilation de psycopg2 : le build échouera. La solution n'est pas de fuir les outils de build, mais de les garder dans un étage séparé." }
+            {
+              "label": "Deux étages : FROM python:3.12-slim AS builder compile et installe les dépendances ; l'étage final FROM python:3.12-slim ne copie que l'application et les dépendances déjà construites",
+              "points": 10,
+              "target": "s7",
+              "feedback": "+10 — Le multi-stage : l'étage builder garde gcc et tout son arsenal pour construire, l'étage final n'hérite QUE du résultat — une image de production maigre, sans outils de build, donc sans failles de build."
+            },
+            {
+              "label": "Un seul étage avec tout : gcc pourra resservir pour déboguer en production",
+              "points": -10,
+              "target": "s7",
+              "feedback": "−10 — Les outils de compilation en production, c'est une attaque assistée : quiconque entre dans le conteneur trouve un atelier complet. On ne débogue pas avec l'image de prod — on reconstruit."
+            },
+            {
+              "label": "Installer les dépendances sans gcc en espérant que psycopg2 se débrouille",
+              "points": -5,
+              "target": "s7",
+              "feedback": "−5 — Sans gcc, pas de compilation de psycopg2 : le build échouera. La solution n'est pas de fuir les outils de build, mais de les garder dans un étage séparé."
+            }
           ]
         },
         "s7": {
           "text": "La plateforme compte désormais trois services : l'API de dispatch, la base PostgreSQL, et un worker d'analyse des trajets. Chaque service a sa commande docker run — un mur de post-its dans la régie, déjà annoté « attention à l'ordre, ne pas oublier le -v de la base ». Le cofondateur soupire : « Et si quelqu'un se trompe ? » Que proposez-vous ?",
           "options": [
-            { "label": "Un docker-compose.yml décrivant les trois services (image, ports, volumes, variables) — un seul docker compose up -d lance tout, dans le bon ordre, avec les bons drapeaux", "points": 10, "target": "s8", "feedback": "+10 — Tout le mur de post-its devient un fichier versionné dans le dépôt git, relu en revue de code, lancé en une commande. Les erreurs de recopie de commandes disparaissent avec les post-it." },
-            { "label": "Un document wiki bien illustré avec les trois commandes dans l'ordre", "points": -5, "target": "s8", "feedback": "−5 — Le wiki illustré, c'est le mur de post-its en ligne : toujours des commandes recopiées à la main, toujours la même erreur de recopie possible — juste mieux documentée." },
-            { "label": "Un script shell start-tout.sh qui enchaîne les trois docker run", "points": -10, "target": "s8", "feedback": "−10 — Le script shell recopie les commandes pour vous — un progrès — mais il reste hors du dépôt de la plateforme, sans gestion des erreurs, et personne ne verra jamais un -v manquant dans un diff. Compose est fait pour ça." }
+            {
+              "label": "Un docker-compose.yml décrivant les trois services (image, ports, volumes, variables) — un seul docker compose up -d lance tout, dans le bon ordre, avec les bons drapeaux",
+              "points": 10,
+              "target": "s8",
+              "feedback": "+10 — Tout le mur de post-its devient un fichier versionné dans le dépôt git, relu en revue de code, lancé en une commande. Les erreurs de recopie de commandes disparaissent avec les post-it."
+            },
+            {
+              "label": "Un document wiki bien illustré avec les trois commandes dans l'ordre",
+              "points": -5,
+              "target": "s8",
+              "feedback": "−5 — Le wiki illustré, c'est le mur de post-its en ligne : toujours des commandes recopiées à la main, toujours la même erreur de recopie possible — juste mieux documentée."
+            },
+            {
+              "label": "Un script shell start-tout.sh qui enchaîne les trois docker run",
+              "points": -10,
+              "target": "s8",
+              "feedback": "−10 — Le script shell recopie les commandes pour vous — un progrès — mais il reste hors du dépôt de la plateforme, sans gestion des erreurs, et personne ne verra jamais un -v manquant dans un diff. Compose est fait pour ça."
+            }
           ]
         },
         "s8": {
           "text": "Dans le docker-compose.yml, le worker d'analyse doit lire la base PostgreSQL, service déclaré sous le nom balise-db. Quelle valeur mettez-vous dans sa variable DB_HOST ?",
           "options": [
-            { "label": "balise-db — Compose crée un réseau où chaque service est joignable par le nom déclaré dans le fichier", "points": 10, "target": "s9", "feedback": "+10 — Le nom du service devient une adresse stable à l'intérieur du réseau Compose : DB_HOST=balise-db fonctionnera à chaque lancement, contrairement à une adresse IP qui change." },
-            { "label": "localhost — tout tourne sur la même machine après tout", "points": -5, "target": "s9", "feedback": "−5 — Chaque conteneur a son propre localhost : depuis le worker, localhost, c'est le worker. La base est sur une autre machine logique — balise-db, par son nom." },
-            { "label": "L'adresse IP du conteneur, trouvée avec docker inspect et notée dans le fichier", "points": -5, "target": "s9", "feedback": "−5 — L'adresse IP d'un conteneur change à chaque recréation : la noter, c'est graver dans le marbre un numéro qui sera faux dès le prochain lancement. Le nom du service, lui, ne change jamais." }
+            {
+              "label": "balise-db — Compose crée un réseau où chaque service est joignable par le nom déclaré dans le fichier",
+              "points": 10,
+              "target": "s9",
+              "feedback": "+10 — Le nom du service devient une adresse stable à l'intérieur du réseau Compose : DB_HOST=balise-db fonctionnera à chaque lancement, contrairement à une adresse IP qui change."
+            },
+            {
+              "label": "localhost — tout tourne sur la même machine après tout",
+              "points": -5,
+              "target": "s9",
+              "feedback": "−5 — Chaque conteneur a son propre localhost : depuis le worker, localhost, c'est le worker. La base est sur une autre machine logique — balise-db, par son nom."
+            },
+            {
+              "label": "L'adresse IP du conteneur, trouvée avec docker inspect et notée dans le fichier",
+              "points": -5,
+              "target": "s9",
+              "feedback": "−5 — L'adresse IP d'un conteneur change à chaque recréation : la noter, c'est graver dans le marbre un numéro qui sera faux dès le prochain lancement. Le nom du service, lui, ne change jamais."
+            }
           ]
         },
         "s9": {
           "text": "Vendredi, validation finale : la plateforme compose est prête. Le cofondateur veut LA preuve que l'incident de 2h47 ne peut plus se reproduire. Que faites-vous ?",
           "options": [
-            { "label": "docker compose up -d --build, puis docker compose down et docker compose up -d : tout se relance proprement, et les courses de test inscrites entre-temps sont toujours dans la base — volume et compose font leur travail", "points": 10, "target": "s10", "feedback": "+10 — La preuve complète : une commande pour lancer la plateforme, un cycle down/up pour simuler un crash complet, et les données qui survivent. Le post-it des -v oubliés a vécu." },
-            { "label": "Lancer la plateforme et attendre la nuit de samedi, l'arbitre du réel", "points": -10, "target": "s10", "feedback": "−10 — Après un incident à 2h47, attendre la nuit suivante pour valider le correctif : c'est le plan de la nuit précédente, avec un samedi en plus." },
-            { "label": "docker compose up -d, sans --build — avec les images déjà présentes, ça ira plus vite", "points": -5, "target": "s10", "feedback": "−5 — Sans --build, vous validez la plateforme avec d'anciennes images : la preuve ne portera pas sur le travail de la semaine. La validation, comme la démo, se fait sur l'état réel." }
+            {
+              "label": "docker compose up -d --build, puis docker compose down et docker compose up -d : tout se relance proprement, et les courses de test inscrites entre-temps sont toujours dans la base — volume et compose font leur travail",
+              "points": 10,
+              "target": "s10",
+              "feedback": "+10 — La preuve complète : une commande pour lancer la plateforme, un cycle down/up pour simuler un crash complet, et les données qui survivent. Le post-it des -v oubliés a vécu."
+            },
+            {
+              "label": "Lancer la plateforme et attendre la nuit de samedi, l'arbitre du réel",
+              "points": -10,
+              "target": "s10",
+              "feedback": "−10 — Après un incident à 2h47, attendre la nuit suivante pour valider le correctif : c'est le plan de la nuit précédente, avec un samedi en plus."
+            },
+            {
+              "label": "docker compose up -d, sans --build — avec les images déjà présentes, ça ira plus vite",
+              "points": -5,
+              "target": "s10",
+              "feedback": "−5 — Sans --build, vous validez la plateforme avec d'anciennes images : la preuve ne portera pas sur le travail de la semaine. La validation, comme la démo, se fait sur l'état réel."
+            }
           ]
         },
         "s10": {
           "ending": "win",
           "text": "Samedi suivant, 2h47. Le téléphone de garde reste silencieux — la plateforme tourne, la base vit dans son volume, les services se connaissent par leurs noms, et tout se lance en une commande. Le cofondateur écrit dans le journal de bord : « Nuit paisible. À l'ancienne aussi, on savait dormir — mais pas comme ça. » Le mur de post-its, lui, a été définitivement décollé — et encadré, pour le musée de la coop."
         }
-      }
+      },
+      "hook": "2h47 : le conteneur de la base est reparti à neuf — et les courses des coursiers avec lui. Vous êtes de garde."
     },
     {
       "id": "livre-3",
@@ -173,80 +447,212 @@
       "intro": "Ciné Ravel, chaîne de 40 salles indépendantes, a enfin un service de réservation en ligne : Kiosque, une API Java (Spring Boot). Un investisseur institutionnel veut signer — mais son équipe sécurité passe la plateforme à l'audit pendant trois jours avant le signature. Chaque décision compte, les mauvaises hantent le rapport final.",
       "start": "s1",
       "grades": [
-        { "min": 60, "label": "Audit passé sans réserve — la signature a lieu vendredi", "emoji": "🏆" },
-        { "min": 40, "label": "Audit passé avec réserves mineures — le dossier avance", "emoji": "🥈" },
-        { "min": 15, "label": "Audit ajourné : nouveau rendez-vous en septembre", "emoji": "🥉" },
-        { "min": -999, "label": "L'investisseur signe chez le concurrent, qui a peut-être un audit moins auditant", "emoji": "⚓" }
+        {
+          "min": 60,
+          "label": "Audit passé sans réserve — la signature a lieu vendredi",
+          "emoji": "🏆"
+        },
+        {
+          "min": 40,
+          "label": "Audit passé avec réserves mineures — le dossier avance",
+          "emoji": "🥈"
+        },
+        {
+          "min": 15,
+          "label": "Audit ajourné : nouveau rendez-vous en septembre",
+          "emoji": "🥉"
+        },
+        {
+          "min": -999,
+          "label": "L'investisseur signe chez le concurrent, qui a peut-être un audit moins auditant",
+          "emoji": "⚓"
+        }
       ],
       "sections": {
         "s1": {
           "text": "Jour 1, 9h. L'auditeur, M. Weber, demande : « Montrez-moi comment Kiosque démarre. » Dans le docker-compose.yml de la plateforme, l'API est absente : l'architecte la lance « à la main » avec un docker run mémorisé, parce que l'image n'est pas sur le registre — elle doit se construire depuis le dépôt. Que faites-vous ?",
           "options": [
-            { "label": "Ajouter le service au compose.yml avec build: ./kiosque-api — l'image se construit depuis son Dockerfile au lancement de la plateforme", "points": 10, "target": "s2", "feedback": "+10 — build: fait construire l'image par Compose au premier up (et à chaque --build) ; image: ne sert qu'à tirer une image déjà construite. La plateforme entière tient désormais dans un seul fichier — aucune procédure mémorisée." },
-            { "label": "Pousser l'urgence sur le registre, puis la référencer avec image: kiosque:latest", "points": -5, "target": "s2", "feedback": "−5 — Ça se peut faire — mais à 9h devant l'auditeur, la question n'est pas la technique de livraison : c'est pourquoi l'API échappe au seul fichier qui décrit la plateforme. Et latest ne dit rien de ce que contient l'image." },
-            { "label": "Expliquer à M. Weber que l'API est « un cas particulier » lancé à la main par l'architecte", "points": -10, "target": "s2", "feedback": "−10 — Pour un auditeur, « lancé à la main par une personne » est l'aveu exact qu'il cherche : une procédure non maîtrisée, non reproductible, dépendante d'un seul homme. Ce genre de phrase coûte une page entière de rapport." }
+            {
+              "label": "Ajouter le service au compose.yml avec build: ./kiosque-api — l'image se construit depuis son Dockerfile au lancement de la plateforme",
+              "points": 10,
+              "target": "s2",
+              "feedback": "+10 — build: fait construire l'image par Compose au premier up (et à chaque --build) ; image: ne sert qu'à tirer une image déjà construite. La plateforme entière tient désormais dans un seul fichier — aucune procédure mémorisée."
+            },
+            {
+              "label": "Pousser l'urgence sur le registre, puis la référencer avec image: kiosque:latest",
+              "points": -5,
+              "target": "s2",
+              "feedback": "−5 — Ça se peut faire — mais à 9h devant l'auditeur, la question n'est pas la technique de livraison : c'est pourquoi l'API échappe au seul fichier qui décrit la plateforme. Et latest ne dit rien de ce que contient l'image."
+            },
+            {
+              "label": "Expliquer à M. Weber que l'API est « un cas particulier » lancé à la main par l'architecte",
+              "points": -10,
+              "target": "s2",
+              "feedback": "−10 — Pour un auditeur, « lancé à la main par une personne » est l'aveu exact qu'il cherche : une procédure non maîtrisée, non reproductible, dépendante d'un seul homme. Ce genre de phrase coûte une page entière de rapport."
+            }
           ]
         },
         "s2": {
           "text": "M. Weber regarde l'écran : Kiosque, en Spring Boot, écoute en interne sur le port 8080. La chaîne veut le publier sur le port 4000 de la machine hôte. Que doit contenir la section ports: du service kiosque ?",
           "options": [
-            { "label": "\"4000:8080\" — à gauche le port de l'hôte, à droite celui du conteneur", "points": 10, "target": "s3", "feedback": "+10 — Le format est hôte:conteneur : les clients de Ciné Ravel atteindront l'API sur le port 4000 de la machine, qui conduira au 8080 de Kiosque. Inverser les deux est LE piège classique." },
-            { "label": "\"8080:4000\" — on liste toujours le conteneur en premier", "points": -5, "target": "s3", "feedback": "−5 — Ordre inversé : cette ligne publierait le port 8080 du conteneur sur le port 4000 de l'hôte… en croyant l'inverse. Résultat : l'API injoignable sur 4000, et un audit qui commence mal." },
-            { "label": "Pas de section ports: — l'API est joignable par le réseau de la plateforme", "points": -5, "target": "s3", "feedback": "−5 — Joignable depuis les autres services, peut-être — mais pas depuis les clients, qui sont la raison d'être de Kiosque. Un audit ne récompense pas les services invisibles." }
+            {
+              "label": "\"4000:8080\" — à gauche le port de l'hôte, à droite celui du conteneur",
+              "points": 10,
+              "target": "s3",
+              "feedback": "+10 — Le format est hôte:conteneur : les clients de Ciné Ravel atteindront l'API sur le port 4000 de la machine, qui conduira au 8080 de Kiosque. Inverser les deux est LE piège classique."
+            },
+            {
+              "label": "\"8080:4000\" — on liste toujours le conteneur en premier",
+              "points": -5,
+              "target": "s3",
+              "feedback": "−5 — Ordre inversé : cette ligne publierait le port 8080 du conteneur sur le port 4000 de l'hôte… en croyant l'inverse. Résultat : l'API injoignable sur 4000, et un audit qui commence mal."
+            },
+            {
+              "label": "Pas de section ports: — l'API est joignable par le réseau de la plateforme",
+              "points": -5,
+              "target": "s3",
+              "feedback": "−5 — Joignable depuis les autres services, peut-être — mais pas depuis les clients, qui sont la raison d'être de Kiosque. Un audit ne récompense pas les services invisibles."
+            }
           ]
         },
         "s3": {
           "text": "Jour 1, 16h. M. Weber veut reconstruire la plateforme de zéro sur son laptop : « Je clone le dépôt, je lance quoi ? » Or le dépôt a été réorganisé la semaine passée : le module kiosque-api a été déplacé dans un sous-dossier — et le build de l'auditeur échoue : le contexte du service pointe encore vers l'ancien emplacement. Que faites-vous ?",
           "options": [
-            { "label": "Corriger tous les chemins devenus faux : le build: du service dans le compose.yml, et les COPY du Dockerfile — puis vérifier de bout en bout qu'un clone frais, un docker compose up --build, suffit à reconstruire", "points": 10, "target": "s4", "feedback": "+10 — Déplacer un dossier, c'est recoudre tous les liens : le contexte de build, les COPY, les chemins de modules. La vraie preuve, c'est l'ordinateur vierge de l'auditeur qui reconstruit tout d'une commande — et il vient de la fournir." },
-            { "label": "Renvoyer l'ancien dossier à son emplacement d'origine, en plus du nouveau", "points": -10, "target": "s4", "feedback": "−10 — Deux exemplaires du même module : l'auditeur note aussitôt « sources dupliquées — quelle version fait foi ? ». C'est exactement ce qu'un audit de restructuration traque en priorité." },
-            { "label": "Dire à M. Weber de corriger les chemins sur son laptop, chacun gère sa machine", "points": -10, "target": "s4", "feedback": "−10 — Demander à l'auditeur de corriger le dépôt pour que ça marche chez lui : le dépôt est la référence commune, et s'il ne se construit pas tel quel, c'est lui qui est en défaut — pas l'auditeur." }
+            {
+              "label": "Corriger tous les chemins devenus faux : le build: du service dans le compose.yml, et les COPY du Dockerfile — puis vérifier de bout en bout qu'un clone frais, un docker compose up --build, suffit à reconstruire",
+              "points": 10,
+              "target": "s4",
+              "feedback": "+10 — Déplacer un dossier, c'est recoudre tous les liens : le contexte de build, les COPY, les chemins de modules. La vraie preuve, c'est l'ordinateur vierge de l'auditeur qui reconstruit tout d'une commande — et il vient de la fournir."
+            },
+            {
+              "label": "Renvoyer l'ancien dossier à son emplacement d'origine, en plus du nouveau",
+              "points": -10,
+              "target": "s4",
+              "feedback": "−10 — Deux exemplaires du même module : l'auditeur note aussitôt « sources dupliquées — quelle version fait foi ? ». C'est exactement ce qu'un audit de restructuration traque en priorité."
+            },
+            {
+              "label": "Dire à M. Weber de corriger les chemins sur son laptop, chacun gère sa machine",
+              "points": -10,
+              "target": "s4",
+              "feedback": "−10 — Demander à l'auditeur de corriger le dépôt pour que ça marche chez lui : le dépôt est la référence commune, et s'il ne se construit pas tel quel, c'est lui qui est en défaut — pas l'auditeur."
+            }
           ]
         },
         "s4": {
           "text": "Jour 2, 10h. L'analyse des dépendances de Kiosque révèle qu'une bibliothèque de journalisation, présente depuis deux ans, contient une vulnérabilité critique bien connue et cataloguée. Le développeur qui l'avait ajoutée est parti depuis. Que faites-vous ?",
           "options": [
-            { "label": "Mettre à jour la dépendance vers la version corrigée, relancer l'analyse de vulnérabilités pour vérifier qu'elle disparaît, et rebâtir l'image", "points": 10, "target": "s5", "feedback": "+10 — Une vulnérabilité cataloguée (CVE) dans une dépendance, c'est une porte dont l'adresse est publique : les attaquants la trouvent avant vous. Mettre à jour + revérifier + rebâtir : la porte fermée, et la preuve qu'elle l'est." },
-            { "label": "Programmer la mise à jour à la prochaine maintenance, dans six semaines — on est en pleine exploitation", "points": -15, "target": "s5", "feedback": "−15 — Une vulnérabilité critique de journalisation, ce sont souvent des données en clair dans les logs — et le système de réservation contient des noms, des e-mails et des cartes. Six semaines d'exposition en pleine négociation d'investissement : M. Weber surlignera en rouge." },
-            { "label": "Revenir à une version encore plus ancienne de la bibliothèque, d'avant l'introduction de la faille", "points": -5, "target": "s5", "feedback": "−5 — Les versions anciennes ont leurs propres failles — souvent mieux cataloguées encore. On met à jour vers le présent corrigé, on ne recule pas vers le passé." }
+            {
+              "label": "Mettre à jour la dépendance vers la version corrigée, relancer l'analyse de vulnérabilités pour vérifier qu'elle disparaît, et rebâtir l'image",
+              "points": 10,
+              "target": "s5",
+              "feedback": "+10 — Une vulnérabilité cataloguée (CVE) dans une dépendance, c'est une porte dont l'adresse est publique : les attaquants la trouvent avant vous. Mettre à jour + revérifier + rebâtir : la porte fermée, et la preuve qu'elle l'est."
+            },
+            {
+              "label": "Programmer la mise à jour à la prochaine maintenance, dans six semaines — on est en pleine exploitation",
+              "points": -15,
+              "target": "s5",
+              "feedback": "−15 — Une vulnérabilité critique de journalisation, ce sont souvent des données en clair dans les logs — et le système de réservation contient des noms, des e-mails et des cartes. Six semaines d'exposition en pleine négociation d'investissement : M. Weber surlignera en rouge."
+            },
+            {
+              "label": "Revenir à une version encore plus ancienne de la bibliothèque, d'avant l'introduction de la faille",
+              "points": -5,
+              "target": "s5",
+              "feedback": "−5 — Les versions anciennes ont leurs propres failles — souvent mieux cataloguées encore. On met à jour vers le présent corrigé, on ne recule pas vers le passé."
+            }
           ]
         },
         "s5": {
           "text": "Jour 2, 14h. M. Weber scanne les images de la plateforme. L'image de Kiosque pèse 820 Mo : le JDK complet, Maven, les sources, les outils de build. « Vous livrez l'atelier entier avec la sculpture », commente-t-il. Que faites-vous ?",
           "options": [
-            { "label": "Un Dockerfile multi-étages : FROM maven AS build compile le jar ; FROM eclipse-temurin:17-jre n'embarque que le JRE et le jar — l'atelier reste hors de l'image finale", "points": 10, "target": "s6", "feedback": "+10 — Construire avec l'atelier, livrer l'œuvre seule : le multi-stage isole Maven, le JDK et les sources dans l'étage de build ; l'image finale n'a qu'un JRE et le jar. Des centaines de mégaoctets — et de failles potentielles — en moins." },
-            { "label": "Garder le JDK complet : M. Weber pourra débugger l'API directement dans le conteneur", "points": -10, "target": "s6", "feedback": "−10 — Un conteneur de production qui embarque tout l'outillage de développement : pour un auditeur, c'est une attaque assistée. On ne débugge pas dans l'image de prod — on reconstruit, on reproduit ailleurs." },
-            { "label": "Nettoyer l'image à la main après le build avec des commandes de suppression", "points": -5, "target": "s6", "feedback": "−5 — Les couches d'une image sont immuables : ce qui a été ajouté dans une couche n'est jamais vraiment retiré par une couche suivante. Le nettoyage se fait par structure — le multi-stage — pas par balayeuse." }
+            {
+              "label": "Un Dockerfile multi-étages : FROM maven AS build compile le jar ; FROM eclipse-temurin:17-jre n'embarque que le JRE et le jar — l'atelier reste hors de l'image finale",
+              "points": 10,
+              "target": "s6",
+              "feedback": "+10 — Construire avec l'atelier, livrer l'œuvre seule : le multi-stage isole Maven, le JDK et les sources dans l'étage de build ; l'image finale n'a qu'un JRE et le jar. Des centaines de mégaoctets — et de failles potentielles — en moins."
+            },
+            {
+              "label": "Garder le JDK complet : M. Weber pourra débugger l'API directement dans le conteneur",
+              "points": -10,
+              "target": "s6",
+              "feedback": "−10 — Un conteneur de production qui embarque tout l'outillage de développement : pour un auditeur, c'est une attaque assistée. On ne débugge pas dans l'image de prod — on reconstruit, on reproduit ailleurs."
+            },
+            {
+              "label": "Nettoyer l'image à la main après le build avec des commandes de suppression",
+              "points": -5,
+              "target": "s6",
+              "feedback": "−5 — Les couches d'une image sont immuables : ce qui a été ajouté dans une couche n'est jamais vraiment retiré par une couche suivante. Le nettoyage se fait par structure — le multi-stage — pas par balayeuse."
+            }
           ]
         },
         "s6": {
           "text": "Jour 2, 17h. Même scan, même image : la base de l'étage final est un JDK complet (eclipse-temurin:17), alors que le runtime JRE suffit largement à faire tourner le jar. Quelle base choisissez-vous pour l'étage final ?",
           "options": [
-            { "label": "eclipse-temurin:17-jre (voire la variante alpine) : le runtime seul, plus petit, moins de paquets à surveiller", "points": 10, "target": "s7", "feedback": "+10 — La surface d'attaque suit le poids : moins de composants dans l'image, moins de vulnérabilités à surveiller et à patcher. Le JRE fait tourner le jar ; le JDK ne lui apporte que des outils dont personne ne veut en prod." },
-            { "label": "Le JDK complet, par sécurité — on ne sait jamais ce dont le jar pourrait avoir besoin", "points": -5, "target": "s7", "feedback": "−5 — « On ne sait jamais », la phrase qui gonfle les images et les audits : le jar tourne sur un JRE, et le JDK ne lui servira jamais qu'à faire de la place aux attaquants." }
+            {
+              "label": "eclipse-temurin:17-jre (voire la variante alpine) : le runtime seul, plus petit, moins de paquets à surveiller",
+              "points": 10,
+              "target": "s7",
+              "feedback": "+10 — La surface d'attaque suit le poids : moins de composants dans l'image, moins de vulnérabilités à surveiller et à patcher. Le JRE fait tourner le jar ; le JDK ne lui apporte que des outils dont personne ne veut en prod."
+            },
+            {
+              "label": "Le JDK complet, par sécurité — on ne sait jamais ce dont le jar pourrait avoir besoin",
+              "points": -5,
+              "target": "s7",
+              "feedback": "−5 — « On ne sait jamais », la phrase qui gonfle les images et les audits : le jar tourne sur un JRE, et le JDK ne lui servira jamais qu'à faire de la place aux attaquants."
+            }
           ]
         },
         "s7": {
           "text": "Jour 3, 11h. Le point qui fâche, et M. Weber le garde pour la fin : le processus de Kiosque tourne en root dans son conteneur. « Si quelqu'un entre dans votre API, il devient root de votre conteneur. Je vous laisse imaginer la suite. » Comment corrigez-vous ?",
           "options": [
-            { "label": "Créer un utilisateur dédié dans le Dockerfile (useradd kiosque) puis USER kiosque avant le CMD : le processus ne détient plus que ses propres droits", "points": 15, "target": "s8", "feedback": "+15 — Le moindre privilège appliqué au conteneur : l'attaquant qui compromet l'API n'hérite que de l'utilisateur kiosque — pas de la couronne. M. Weber coche la case qu'il voulait cocher depuis le début." },
-            { "label": "Laisser root : c'est un conteneur après tout, il est isolé", "points": -15, "target": "s8", "feedback": "−15 — « C'est un conteneur » ne réduit rien aux droits : root d'un conteneur reste un utilisateur tout-puissant dans son monde — et les escalades de privilèges commencent toujours par un root de trop. M. Weber note : refus du moindre privilège. C'est grave." },
-            { "label": "Retirer le mot de passe root dans l'image", "points": -5, "target": "s8", "feedback": "−5 — Le problème n'est pas le mot de passe, c'est l'identité du processus : l'API ne doit pas ÊTRE root. Un root amputé reste root." }
+            {
+              "label": "Créer un utilisateur dédié dans le Dockerfile (useradd kiosque) puis USER kiosque avant le CMD : le processus ne détient plus que ses propres droits",
+              "points": 15,
+              "target": "s8",
+              "feedback": "+15 — Le moindre privilège appliqué au conteneur : l'attaquant qui compromet l'API n'hérite que de l'utilisateur kiosque — pas de la couronne. M. Weber coche la case qu'il voulait cocher depuis le début."
+            },
+            {
+              "label": "Laisser root : c'est un conteneur après tout, il est isolé",
+              "points": -15,
+              "target": "s8",
+              "feedback": "−15 — « C'est un conteneur » ne réduit rien aux droits : root d'un conteneur reste un utilisateur tout-puissant dans son monde — et les escalades de privilèges commencent toujours par un root de trop. M. Weber note : refus du moindre privilège. C'est grave."
+            },
+            {
+              "label": "Retirer le mot de passe root dans l'image",
+              "points": -5,
+              "target": "s8",
+              "feedback": "−5 — Le problème n'est pas le mot de passe, c'est l'identité du processus : l'API ne doit pas ÊTRE root. Un root amputé reste root."
+            }
           ]
         },
         "s8": {
           "text": "Jour 3, 16h. Dernier entretien. M. Weber referme son carnet : « L'API est dans le compose, reconstruisible de zéro, dépendances à jour, image maigre, utilisateur sans privilèges. Reste une question — votre base PostgreSQL. Mon laptop a reconstruit votre plateforme il y a une heure. Les réservations de test que j'y ai créées… où vivent-elles ? »",
           "options": [
-            { "label": "« Dans le volume balise… pardon, kiosque-db-data, déclaré dans le compose.yml : détruisez et relancez les conteneurs, mes réservations de test y seront encore. »", "points": 10, "target": "s9", "feedback": "+10 — La boucle est bouclée : la persistance déclarée dans le même fichier que tout le reste — relue en revue de code, prouvée par la reconstruction de l'auditeur lui-même. C'est la réponse qui clôt un audit." },
-            { "label": "« Dans le conteneur de la base, comme tout le monde »", "points": -10, "target": "s9", "feedback": "−10 — Dans le conteneur, comme au premier jour de la vidéo de démo : la reconstruction de M. Weber vient précisément de détruire le conteneur. S'il croit vos réservations perdues, l'audit se termine en incident — le mauvais sens du terme." },
-            { "label": "« Sur le serveur du bureau, on a une sauvegarde chaque soir »", "points": -5, "target": "s9", "feedback": "−5 — Une sauvegarde nocturne du serveur du bureau n'est pas une stratégie de persistance déclarée : l'auditeur veut entendre le mot volume — et le voir écrit dans le compose.yml." }
+            {
+              "label": "« Dans le volume balise… pardon, kiosque-db-data, déclaré dans le compose.yml : détruisez et relancez les conteneurs, mes réservations de test y seront encore. »",
+              "points": 10,
+              "target": "s9",
+              "feedback": "+10 — La boucle est bouclée : la persistance déclarée dans le même fichier que tout le reste — relue en revue de code, prouvée par la reconstruction de l'auditeur lui-même. C'est la réponse qui clôt un audit."
+            },
+            {
+              "label": "« Dans le conteneur de la base, comme tout le monde »",
+              "points": -10,
+              "target": "s9",
+              "feedback": "−10 — Dans le conteneur, comme au premier jour de la vidéo de démo : la reconstruction de M. Weber vient précisément de détruire le conteneur. S'il croit vos réservations perdues, l'audit se termine en incident — le mauvais sens du terme."
+            },
+            {
+              "label": "« Sur le serveur du bureau, on a une sauvegarde chaque soir »",
+              "points": -5,
+              "target": "s9",
+              "feedback": "−5 — Une sauvegarde nocturne du serveur du bureau n'est pas une stratégie de persistance déclarée : l'auditeur veut entendre le mot volume — et le voir écrit dans le compose.yml."
+            }
           ]
         },
         "s9": {
           "ending": "win",
           "text": "Vendredi, le rapport d'audit arrive : « Plateforme Kiosque — aucune réserve. Le dépôt se reconstruit de zéro en une commande ; l'image de production est maigre et least-privilege ; la persistance est déclarée et démontrée. » La signature a lieu le jour même. M. Weber, en partant, vous laisse sa carte et une phrase : « C'est rare, une plateforme qui se raconte toute seule dans un seul fichier. » L'architecte, lui, a supprimé sa commande docker run mémorisée — et encadré le compose.yml."
         }
-      }
+      },
+      "hook": "Un investisseur, un auditeur, trois jours : la plateforme de réservation de 40 salles passe au peigne fin."
     }
   ]
 }
