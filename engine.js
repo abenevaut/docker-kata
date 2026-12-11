@@ -1,4 +1,4 @@
-/* Le dev dont vous êtes le héros — moteur de livre-jeu à graphe narratif avec bonus/malus */
+/* Les Pirates des Dockeribes — moteur de livre-jeu à graphe narratif avec bonus/malus */
 (function () {
   'use strict';
 
@@ -32,12 +32,12 @@
     elProgress.textContent = state.section && state.section.ending
       ? 'Épilogue'
       : '§ ' + sectionNumber(state.current) + ' / ' + Object.keys(state.book.sections).length;
-    elScore.textContent = '🦪 ' + state.score;
+    elScore.textContent = '🪙 ' + state.score;
   }
 
   function flashDelta(points) {
     if (!elDelta) return;
-    elDelta.textContent = (points > 0 ? '+' : '') + points + ' 🦪';
+    elDelta.textContent = (points > 0 ? '+' : '') + points + ' 🪙';
     elDelta.className = 'delta show ' + (points >= 0 ? 'gain' : 'loss');
     setTimeout(function () { elDelta.className = 'delta'; }, 1600);
   }
@@ -147,12 +147,12 @@
     elEnding.innerHTML =
       '<span class="emoji">' + g.emoji + '</span>' +
       '<strong>' + g.label + '</strong>' +
-      '<span>' + state.score + ' perles</span>';
+      '<span>' + state.score + ' doublons</span>';
 
     elOptions.innerHTML = '';
-    var replay = h('button', 'choice continue', '↻ Rejouer ce livre');
+    var replay = h('button', 'choice continue', '↻ Rembarquer');
     replay.addEventListener('click', function () { startBook(state.book); });
-    var back = h('button', 'choice', '⚓ Retour à la bibliothèque');
+    var back = h('button', 'choice', '☠️ Retour au ponton');
     back.addEventListener('click', showMenu);
     elOptions.appendChild(replay);
     elOptions.appendChild(back);
@@ -183,7 +183,7 @@
         detail.hidden = true;
         detail.appendChild(h('p', 'kata-tag', 'inspiré des katas ' + book.katas));
         detail.appendChild(h('p', 'intro', book.intro));
-        var startBtn = h('button', 'choice start', 'Commencer ce livre…');
+        var startBtn = h('button', 'choice start', 'Embarquer !');
         startBtn.addEventListener('click', function (e) {
           e.stopPropagation();
           startBook(book);
