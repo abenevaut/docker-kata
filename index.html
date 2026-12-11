@@ -34,12 +34,21 @@ h1 { margin: 0.4rem 0 0.2rem; font-size: 1.5rem; letter-spacing: 0.02em; }
 }
 .book:hover { border-color: var(--accent); }
 .book-head {
-  display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
-  padding: 0.9rem 1.2rem; cursor: pointer; user-select: none;
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1rem 1.2rem; cursor: pointer; user-select: none;
 }
-.book-head .num { color: var(--accent); font-family: system-ui, sans-serif; }
-.book-head .kata-ref { color: var(--muted); font-size: 0.85rem; font-style: italic; }
-.book-head .chevron { color: var(--muted); transition: transform 0.2s; }
+.book-head .num {
+  color: var(--accent); font-family: system-ui, sans-serif;
+  font-size: 1.7rem; font-weight: bold; min-width: 1.6rem; text-align: center;
+  opacity: 0.9;
+}
+.book-head .titles { flex: 1; }
+.book-head .book-title { display: block; font-size: 1.05rem; margin: 0; }
+.book-head .hook {
+  display: block; color: var(--muted); font-size: 0.88rem;
+  font-style: italic; margin-top: 0.15rem;
+}
+.book-head .chevron { color: var(--muted); transition: transform 0.2s; font-size: 1.2rem; }
 .book.open .chevron { transform: rotate(90deg); }
 .book-detail { padding: 0 1.2rem 1.2rem; }
 .book-detail .intro { font-style: italic; color: var(--text); margin: 0 0 1rem; }
