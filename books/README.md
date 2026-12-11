@@ -1,9 +1,9 @@
-# Les Katanomans — une suite de livres dont vous êtes le héros
+# Le dev dont vous êtes le héros
 
 Trois livres-jeux à embranchements, en français : des contextes applicatifs
 **différents de ceux des katas** (Go, Python, Java — pas Node ni .NET), mais des
 questions qui portent sur de **vraies commandes et décisions Docker** propres à
-chaque histoire. Chaque choix rapporte ou coûte des cristaux, l'ordre des
+chaque histoire. Chaque choix rapporte ou coûte des perles 🦪, l'ordre des
 réponses est mélangé à chaque partie, et la graduation finale dépend du score.
 
 ## 🎮 Version interactive
@@ -26,7 +26,7 @@ situations qui n'existent que dans les livres, avec leurs propres ports, noms et
 paramètres.
 
 Chaque livre est un parcours à embranchements d'une dizaine de sections :
-chaque choix oriente l'histoire, gagne des cristaux (bonne décision, jusqu'à
+chaque choix oriente l'histoire, gagne des perles (bonne décision, jusqu'à
 +15) ou en perd (mauvaise piste, jusqu'à −15), avec un feedback pédagogique à
 chaque fois. La graduation finale dépend du score accumulé — de « ⚓ le contrat
 s'envole… » à « 🏆 le meilleur dénouement ».

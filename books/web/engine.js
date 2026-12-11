@@ -1,4 +1,4 @@
-/* Les Katanomans — moteur de livre-jeu à graphe narratif avec bonus/malus */
+/* Le dev dont vous êtes le héros — moteur de livre-jeu à graphe narratif avec bonus/malus */
 (function () {
   'use strict';
 
@@ -32,12 +32,12 @@
     elProgress.textContent = state.section && state.section.ending
       ? 'Épilogue'
       : '§ ' + sectionNumber(state.current) + ' / ' + Object.keys(state.book.sections).length;
-    elScore.textContent = '💎 ' + state.score;
+    elScore.textContent = '🦪 ' + state.score;
   }
 
   function flashDelta(points) {
     if (!elDelta) return;
-    elDelta.textContent = (points > 0 ? '+' : '') + points + ' 💎';
+    elDelta.textContent = (points > 0 ? '+' : '') + points + ' 🦪';
     elDelta.className = 'delta show ' + (points >= 0 ? 'gain' : 'loss');
     setTimeout(function () { elDelta.className = 'delta'; }, 1600);
   }
@@ -147,7 +147,7 @@
     elEnding.innerHTML =
       '<span class="emoji">' + g.emoji + '</span>' +
       '<strong>' + g.label + '</strong>' +
-      '<span>' + state.score + ' cristaux</span>';
+      '<span>' + state.score + ' perles</span>';
 
     elOptions.innerHTML = '';
     var replay = h('button', 'choice continue', '↻ Rejouer ce livre');
